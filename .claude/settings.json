@@ -1,0 +1,80 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "\"$CLAUDE_PROJECT_DIR\"/tools/statusline.sh"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git branch:*)",
+      "Bash(git diff:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(tools/tk:*)",
+      "Bash(tools/check:*)",
+      "Bash(tools/usage_check:*)",
+      "Bash(tools/flow:*)",
+      "Bash(tools/cleanup list)",
+      "Bash(tools/cleanup add:*)",
+      "Bash(git checkout -b:*)",
+      "Bash(git switch:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git mv:*)"
+    ],
+    "deny": [
+      "Bash(git branch --delete:*)",
+      "Bash(git branch --force:*)",
+      "Bash(git branch -C:*)",
+      "Bash(git branch -D:*)",
+      "Bash(git branch -M:*)",
+      "Bash(git branch -f:*)",
+      "Bash(git clean:*)",
+      "Bash(git diff --output:*)",
+      "Bash(git diff --output=*)",
+      "Bash(git log --output:*)",
+      "Bash(git log --output=*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(rm:*)",
+      "Bash(rmdir:*)",
+      "Bash(sudo:*)",
+      "Bash(unlink:*)",
+      "Read(**/*credentials*)",
+      "Read(**/.env)",
+      "Read(**/.env*)",
+      "Read(**/.env.*)",
+      "Read(//**/*credentials*)",
+      "Read(//**/.env*)",
+      "Read(~/**/*credentials*)",
+      "Read(~/.ssh/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/tools/hooks/guard_paths.sh --allow-project-memory"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/tools/hooks/guard_bash.sh"
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/tools/hooks/ticket_boundary.sh",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}

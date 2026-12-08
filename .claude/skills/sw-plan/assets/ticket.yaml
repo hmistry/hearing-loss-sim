@@ -1,0 +1,21 @@
+# tickets/{feature}/T-NNN.yaml. Status changes go through tools/tk only.
+id: T-001
+title: "{imperative title}"
+feature: "{feature-slug}"
+tier: med                    # highest tier of what it implements
+size: S                      # S | M | L (scope, not time)
+depends_on: []
+status: todo                 # todo | doing | review | done | blocked | stale
+note: ""                     # max 140 chars, replaced not appended
+fr: [FR-1]
+spec_ref: "tech_spec.md §3"  # the one section Dev reads
+description: >
+  What to build, with enough context to start without reading the whole spec.
+acceptance:
+  - {id: AC-1, text: "Given ..., when ..., then ..."}
+  - {id: AC-2, text: "Given ..., when ..., then ..."}
+test_requirements:
+  - "unit: ..."
+  - "edge: ..."
+technical_notes: N/A
+out_of_scope: N/A

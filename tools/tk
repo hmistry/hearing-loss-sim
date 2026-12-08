@@ -1,0 +1,7 @@
+#!/bin/bash
+# Shim: runs tools/lib/cli/<this name>.py with the tools' own uv environment
+# (tools/pyproject.toml in an installed project; the sw-flow repo root otherwise).
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ENV="$ROOT/tools"; [ -f "$ENV/pyproject.toml" ] || ENV="$ROOT"
+exec uv run --quiet --project "$ENV" python "$ROOT/tools/lib/cli/$(basename "$0").py" "$@"

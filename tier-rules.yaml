@@ -1,0 +1,6 @@
+signals:
+  critical: [data loss/corruption, security/PII, money, irreversible or destructive action, file moves/renames on user data]
+  high:     [core user flow, public API/contract, migration, concurrency, O(n^2)+ on user-sized input, external side effects]
+  med:      [supporting feature, config, internal tooling]
+  low:      [cosmetic, copy tweaks, easily reversed]
+domain_signals: []   # added per project at Gate 1

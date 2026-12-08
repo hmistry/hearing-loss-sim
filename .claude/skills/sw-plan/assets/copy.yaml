@@ -1,0 +1,5 @@
+# docs/copy.yaml: every user-facing string. Keys are dotted paths used in UI code.
+app:
+  title: "{App name}"
+errors:
+  generic: "Something went wrong. Try again, and if it keeps happening, restart the app."

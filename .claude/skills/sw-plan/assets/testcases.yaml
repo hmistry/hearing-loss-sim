@@ -1,0 +1,9 @@
+# testcases/{feature}.yaml: one entry per case. traces_to: FR ids and/or T-NNN#AC-n.
+# type: unit | acceptance | edge | smoke. status: todo | written | passing | retired.
+cases:
+  - id: TC-001
+    tier: high
+    type: acceptance
+    traces_to: [FR-1]
+    status: todo
+    title: Given {state}, when {action}, then {result}
