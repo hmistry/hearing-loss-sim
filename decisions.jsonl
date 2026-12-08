@@ -1,0 +1,5 @@
+{"id":"D-001","ts":"2026-12-08T19:07","feature":"N/A","step":"proposal","tier":"high","tags":[],"decision":"6 features P0-P3; aid only original>aid>ear; synthetic samples; UI project","why":"user correction"}
+{"id":"D-002","ts":"2026-12-08T19:09","feature":"N/A","step":"prd","tier":"high","tags":[],"decision":"Applied UX+architect review; default profile Age-related; DSP constants go to tech spec","why":"auto-review"}
+{"id":"D-003","ts":"2026-12-08T19:40","feature":"N/A","step":"prd","tier":"high","tags":[],"decision":"11 audiogram bands (+125,750,1500); recording limit 180 s","why":"user change at Gate 1"}
+{"id":"D-004","ts":"2026-12-08T19:47","feature":"N/A","step":"spec_tests","tier":"high","tags":[],"decision":"Per-band flat gain (no interpolation); profile change refits aid gains; Original is scene-scaled","why":"prototype 0.01 dB; reviews"}
+{"id":"D-005","ts":"2026-12-08T20:03","feature":"N/A","step":"tickets","tier":"high","tags":[],"decision":"Order: simulation, audio-input, profiles, audiogram, hearing-aid, extras","why":"skeleton first, then priority, tier"}

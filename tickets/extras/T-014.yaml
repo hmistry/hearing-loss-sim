@@ -1,0 +1,21 @@
+id: T-014
+title: Export WAV
+feature: extras
+tier: med
+size: S
+depends_on:
+- T-013
+status: todo
+note: ''
+fr:
+- FR-10
+spec_ref: "tech_spec.md \xA73 wav.js"
+description: encodeWav and download button for the selected rendered version.
+acceptance:
+- id: AC-1
+  text: Given a selected mode, when exported, then a 16-bit stereo WAV of its render output downloads,
+    unaffected by volume
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: N/A
+out_of_scope: N/A

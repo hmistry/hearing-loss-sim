@@ -1,0 +1,25 @@
+id: T-005
+title: Add sound setup and safety notices
+feature: simulation
+tier: critical
+size: S
+depends_on:
+- T-004
+status: todo
+note: ''
+fr:
+- FR-7
+spec_ref: "tech_spec.md \xA73 samples.js and Player rules"
+description: checkTone, reference voice, setup dialog with skip and reopen, disclaimer, silent-mode help.
+acceptance:
+- id: AC-1
+  text: Given a fresh page, when play is pressed, then no audio sounds before setup is completed or skipped,
+    and opening setup stops playback
+- id: AC-2
+  text: Given setup, when check tones or reference play, then they use fixed levels through limit, regardless
+    of settings
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+- 'edge: invalid and boundary inputs per AC'
+technical_notes: N/A
+out_of_scope: N/A

@@ -1,0 +1,197 @@
+{
+ "counts": {
+  "feature": {
+   "audio-input": 3,
+   "audiogram": 2,
+   "extras": 2,
+   "hearing-aid": 2,
+   "profiles": 1,
+   "simulation": 5
+  },
+  "status": {
+   "todo": 15
+  }
+ },
+ "generated": "2026-12-08T20:03:37Z",
+ "tickets": [
+  {
+   "depends_on": [],
+   "feature": "simulation",
+   "id": "T-001",
+   "path": "tickets/simulation/T-001.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "high",
+   "title": "Implement constants, scene scaling and hearing loss DSP"
+  },
+  {
+   "depends_on": [
+    "T-001"
+   ],
+   "feature": "simulation",
+   "id": "T-002",
+   "path": "tickets/simulation/T-002.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "critical",
+   "title": "Implement limiter and render chain"
+  },
+  {
+   "depends_on": [
+    "T-002"
+   ],
+   "feature": "simulation",
+   "id": "T-003",
+   "path": "tickets/simulation/T-003.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "critical",
+   "title": "Build the walking skeleton page"
+  },
+  {
+   "depends_on": [
+    "T-003"
+   ],
+   "feature": "simulation",
+   "id": "T-004",
+   "path": "tickets/simulation/T-004.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "critical",
+   "title": "Complete the player"
+  },
+  {
+   "depends_on": [
+    "T-004"
+   ],
+   "feature": "simulation",
+   "id": "T-005",
+   "path": "tickets/simulation/T-005.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "critical",
+   "title": "Add sound setup and safety notices"
+  },
+  {
+   "depends_on": [
+    "T-005"
+   ],
+   "feature": "profiles",
+   "id": "T-006",
+   "path": "tickets/profiles/T-006.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "high",
+   "title": "Add hearing profile selection"
+  },
+  {
+   "depends_on": [
+    "T-005"
+   ],
+   "feature": "audio-input",
+   "id": "T-007",
+   "path": "tickets/audio-input/T-007.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "high",
+   "title": "Add noise and sweep samples"
+  },
+  {
+   "depends_on": [
+    "T-007"
+   ],
+   "feature": "audio-input",
+   "id": "T-008",
+   "path": "tickets/audio-input/T-008.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "high",
+   "title": "Load audio files"
+  },
+  {
+   "depends_on": [
+    "T-008"
+   ],
+   "feature": "audio-input",
+   "id": "T-009",
+   "path": "tickets/audio-input/T-009.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "critical",
+   "title": "Record from the microphone"
+  },
+  {
+   "depends_on": [
+    "T-006"
+   ],
+   "feature": "audiogram",
+   "id": "T-010",
+   "path": "tickets/audiogram/T-010.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "high",
+   "title": "Add audiogram number entry in an expandable section"
+  },
+  {
+   "depends_on": [
+    "T-010"
+   ],
+   "feature": "audiogram",
+   "id": "T-011",
+   "path": "tickets/audiogram/T-011.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "high",
+   "title": "Add the editable audiogram chart"
+  },
+  {
+   "depends_on": [
+    "T-010"
+   ],
+   "feature": "hearing-aid",
+   "id": "T-012",
+   "path": "tickets/hearing-aid/T-012.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "critical",
+   "title": "Implement NAL-R fit, compression and aided render"
+  },
+  {
+   "depends_on": [
+    "T-012",
+    "T-011"
+   ],
+   "feature": "hearing-aid",
+   "id": "T-013",
+   "path": "tickets/hearing-aid/T-013.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "critical",
+   "title": "Add hearing aid controls"
+  },
+  {
+   "depends_on": [
+    "T-013"
+   ],
+   "feature": "extras",
+   "id": "T-014",
+   "path": "tickets/extras/T-014.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "med",
+   "title": "Export WAV"
+  },
+  {
+   "depends_on": [
+    "T-013"
+   ],
+   "feature": "extras",
+   "id": "T-015",
+   "path": "tickets/extras/T-015.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "critical",
+   "title": "Add tinnitus simulation"
+  }
+ ]
+}

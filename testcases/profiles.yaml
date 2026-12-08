@@ -1,0 +1,43 @@
+cases:
+- id: TC-008
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-4
+  status: todo
+  title: Six presets are offered with descriptions; age is preselected
+- id: TC-009
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-4
+  status: todo
+  title: Choosing a preset fills both ears; custom values return; playback resumes in place
+- id: TC-067
+  tier: high
+  type: unit
+  traces_to:
+  - T-006#AC-1
+  status: todo
+  title: Given any preset, when chosen, then both ears take its audiogram and playback resumes in place with it
+- id: TC-068
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-006#AC-1
+  status: todo
+  title: Given any preset, when chosen, then both ears take its audiogram and playback resumes in place with it
+- id: TC-069
+  tier: high
+  type: unit
+  traces_to:
+  - T-006#AC-2
+  status: todo
+  title: Given stored custom values, when Custom is reselected, then they return
+- id: TC-070
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-006#AC-2
+  status: todo
+  title: Given stored custom values, when Custom is reselected, then they return

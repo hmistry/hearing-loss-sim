@@ -1,0 +1,87 @@
+cases:
+- id: TC-021
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-8
+  status: todo
+  title: Chart shows both ears with distinct shapes; copy works; above-90 note shows
+- id: TC-022
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-8
+  status: todo
+  title: Editing by keyboard, pointer or number makes profile Custom and changes the next render
+- id: TC-023
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-8
+  status: todo
+  title: Entry rounds to 5; out of range or non-numeric is rejected with a message
+- id: TC-024
+  tier: med
+  type: acceptance
+  traces_to:
+  - FR-12
+  status: todo
+  title: First view shows no dB or audiogram; labelled sections expand to them
+- id: TC-083
+  tier: high
+  type: unit
+  traces_to:
+  - T-010#AC-1
+  status: todo
+  title: Given an entry, when committed, then it rounds to 5, rejects out-of-range or non-numeric, and sets profile Custom
+- id: TC-084
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-010#AC-1
+  status: todo
+  title: Given an entry, when committed, then it rounds to 5, rejects out-of-range or non-numeric, and sets profile Custom
+- id: TC-085
+  tier: high
+  type: unit
+  traces_to:
+  - T-010#AC-2
+  status: todo
+  title: Given the first view, when loaded, then no dB or audiogram shows until the labelled section is opened
+- id: TC-086
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-010#AC-2
+  status: todo
+  title: Given the first view, when loaded, then no dB or audiogram shows until the labelled section is opened
+- id: TC-087
+  tier: high
+  type: unit
+  traces_to:
+  - T-010#AC-3
+  status: todo
+  title: Given copy left or right, when used, then all bands copy; above 90 the cap note shows
+- id: TC-088
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-010#AC-3
+  status: todo
+  title: Given copy left or right, when used, then all bands copy; above 90 the cap note shows
+- id: TC-089
+  tier: high
+  type: unit
+  traces_to:
+  - T-011#AC-1
+  status: todo
+  title: Given the chart, when a point is dragged, touched or keyed, then the selected ear nearest band updates and applies
+    on release
+- id: TC-090
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-011#AC-1
+  status: todo
+  title: Given the chart, when a point is dragged, touched or keyed, then the selected ear nearest band updates and applies
+    on release

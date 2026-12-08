@@ -1,0 +1,23 @@
+id: T-008
+title: Load audio files
+feature: audio-input
+tier: high
+size: S
+depends_on:
+- T-007
+status: todo
+note: ''
+fr:
+- FR-2
+spec_ref: "tech_spec.md \xA75 FR-2"
+description: File input, 48 kHz decode, mono to stereo, checkClip, errors with data-code.
+acceptance:
+- id: AC-1
+  text: Given a WAV, when chosen, then name and duration show and it plays
+- id: AC-2
+  text: Given an unreadable, over-300 s or too-large file, when chosen, then the coded error shows and
+    the previous source stays
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: N/A
+out_of_scope: N/A

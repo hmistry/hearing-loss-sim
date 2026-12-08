@@ -6,7 +6,7 @@ gates:
   feature_every_pct: 25
 copy_review: gate              # off | auto | gate (UI projects only; ignored when project.ui is false)
 project:
-  ui: false                    # true: voice.md + copy.yaml, copy review, style budget
+  ui: true                     # true: voice.md + copy.yaml, copy review, style budget
 # Commit-hook checks, run in order; sw-build sets them when the build starts. Exclude the
 # acceptance tests (they fail until a feature is built; verify runs them). Example:
 #   commands:
@@ -34,7 +34,7 @@ git:
 models:                        # this file governs models: agents have none; skills run `tools/flow model ROLE`
   aliases: { strongest: opus, mid: sonnet, fast: haiku }   # Agent tool names; follow new versions
   roles:
-    planning:      { model: strongest, effort: high }
+    planning:      { model: strongest, effort: medium }
     spec_review:   { model: mid,       effort: medium }
     test_plan:     { model: mid,       effort: medium }
     tickets:       { model: mid,       effort: medium }
@@ -46,7 +46,7 @@ models:                        # this file governs models: agents have none; ski
     copy_review:   { model: fast,      effort: low }
   overrides:
     dev:    { size_S: { model: fast, effort: low }, tier_high: { model: mid, effort: high }, tier_critical: { model: mid, effort: high } }
-    review: { tier_low: script_only, tier_med: { model: mid, effort: medium }, tier_high: { model: strongest, effort: medium }, tier_critical: { model: strongest, effort: high, reviewers: 2 } }
+    review: { tier_low: script_only, tier_med: { model: mid, effort: medium }, tier_high: { model: strongest, effort: medium }, tier_critical: { model: strongest, effort: medium, reviewers: 2 } }
   escalate_on_retry: true      # attempt 3 runs one step up in model or effort
 docs:
   budgets_words: { prd: 1500, tech_spec: 2500, test_plan: 1500, ticket: 250 }

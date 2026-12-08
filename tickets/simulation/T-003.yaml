@@ -1,0 +1,27 @@
+id: T-003
+title: Build the walking skeleton page
+feature: simulation
+tier: critical
+size: M
+depends_on:
+- T-002
+status: todo
+note: ''
+fr:
+- FR-1
+- FR-6
+- FR-7
+spec_ref: "tech_spec.md \xA72 and \xA75 NFR-1"
+description: scripts/build.mjs to dist/hearing-sim.html with CSP and inlined copy.yaml; core/state.js
+  initialSettings; samples.js voice; Blob worker; play and original/loss toggle. Volume starts at 0.25.
+acceptance:
+- id: AC-1
+  text: "Given npm run build, when done, then one HTML file <= 2 MB with the \xA75 CSP exists"
+- id: AC-2
+  text: Given the built file opened offline, when voice sample and play are used, then original and loss
+    play from render output only
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+- 'edge: invalid and boundary inputs per AC'
+technical_notes: 'Style budget: 4 font sizes, 2 input styles, 12 colours.'
+out_of_scope: N/A

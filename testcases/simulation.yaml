@@ -1,0 +1,342 @@
+cases:
+- id: TC-010
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-5
+  status: todo
+  title: 'Tones at all bands, T 20..90, T<L<100: output level matches formula within 5 dB'
+- id: TC-011
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-5
+  status: todo
+  title: Tone at or below T comes out at or below 5 dB HL
+- id: TC-012
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-5
+  status: todo
+  title: 'T<=0 or L>=100: output matches input within 1 dB'
+- id: TC-013
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-5
+  status: todo
+  title: Ears are independent; T above 90 behaves as 90
+- id: TC-014
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-5
+  status: todo
+  title: scaleToScene reaches 50, 65, 80 SPL with one gain and at most 40 dB boost
+- id: TC-015
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-6
+  status: todo
+  title: Switching mode or scene during playback keeps position
+- id: TC-016
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-6
+  status: todo
+  title: Stop, volume, meter and the quiet note are available during playback
+- id: TC-017
+  tier: critical
+  type: acceptance
+  traces_to:
+  - FR-7
+  status: todo
+  title: 'Original and loss with hostile input and max settings: peak <= -1 dBFS, 125 ms RMS <= -10 dBFS'
+- id: TC-018
+  tier: critical
+  type: acceptance
+  traces_to:
+  - FR-7
+  status: todo
+  title: First play shows setup with checks and reference; skip and reopen work; volume starts low
+- id: TC-019
+  tier: critical
+  type: edge
+  traces_to:
+  - FR-7
+  status: todo
+  title: NaN, Infinity, empty and shorter-than-frame audio yield safe output
+- id: TC-020
+  tier: critical
+  type: acceptance
+  traces_to:
+  - FR-7
+  status: todo
+  title: Disclaimer text is visible
+- id: TC-032
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-6
+  status: todo
+  title: A 30 s clip renders in at most 5 s
+- id: TC-033
+  tier: high
+  type: unit
+  traces_to:
+  - T-001#AC-1
+  status: todo
+  title: Given tones at all 11 bands and T 5..90, when simulateLoss runs, then output level follows lossOutputHL within 5
+    dB
+- id: TC-034
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-001#AC-1
+  status: todo
+  title: Given tones at all 11 bands and T 5..90, when simulateLoss runs, then output level follows lossOutputHL within 5
+    dB
+- id: TC-035
+  tier: high
+  type: unit
+  traces_to:
+  - T-001#AC-2
+  status: todo
+  title: Given any audio, when scaleToScene runs, then one gain reaches spl-100 dBFS gated RMS with at most 40 dB boost
+- id: TC-036
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-001#AC-2
+  status: todo
+  title: Given any audio, when scaleToScene runs, then one gain reaches spl-100 dBFS gated RMS with at most 40 dB boost
+- id: TC-037
+  tier: critical
+  type: unit
+  traces_to:
+  - T-002#AC-1
+  status: todo
+  title: Given any input incl. NaN, full-scale and sub-window audio, when limit runs, then peak <= 0.891 and every 6000-sample
+    window RMS <= -10 dBFS
+- id: TC-038
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-002#AC-1
+  status: todo
+  title: Given any input incl. NaN, full-scale and sub-window audio, when limit runs, then peak <= 0.891 and every 6000-sample
+    window RMS <= -10 dBFS
+- id: TC-039
+  tier: critical
+  type: edge
+  traces_to:
+  - T-002#AC-1
+  status: todo
+  title: 'Edge/invalid input: Given any input incl. NaN, full-scale and sub-window audio, when limit runs, then peak <= 0.891
+    and every 6000-sample window RMS <= -10 dBFS'
+- id: TC-040
+  tier: critical
+  type: unit
+  traces_to:
+  - T-002#AC-2
+  status: todo
+  title: Given quiet audio, when limit runs, then it is unchanged
+- id: TC-041
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-002#AC-2
+  status: todo
+  title: Given quiet audio, when limit runs, then it is unchanged
+- id: TC-042
+  tier: critical
+  type: edge
+  traces_to:
+  - T-002#AC-2
+  status: todo
+  title: 'Edge/invalid input: Given quiet audio, when limit runs, then it is unchanged'
+- id: TC-043
+  tier: critical
+  type: unit
+  traces_to:
+  - T-002#AC-3
+  status: todo
+  title: Given a source and settings, when render runs original or loss, then output is scene-scaled and limited and the input
+    is not mutated
+- id: TC-044
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-002#AC-3
+  status: todo
+  title: Given a source and settings, when render runs original or loss, then output is scene-scaled and limited and the input
+    is not mutated
+- id: TC-045
+  tier: critical
+  type: edge
+  traces_to:
+  - T-002#AC-3
+  status: todo
+  title: 'Edge/invalid input: Given a source and settings, when render runs original or loss, then output is scene-scaled
+    and limited and the input is not mutated'
+- id: TC-046
+  tier: critical
+  type: unit
+  traces_to:
+  - T-003#AC-1
+  status: todo
+  title: "Given npm run build, when done, then one HTML file <= 2 MB with the \xA75 CSP exists"
+- id: TC-047
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-003#AC-1
+  status: todo
+  title: "Given npm run build, when done, then one HTML file <= 2 MB with the \xA75 CSP exists"
+- id: TC-048
+  tier: critical
+  type: edge
+  traces_to:
+  - T-003#AC-1
+  status: todo
+  title: "Edge/invalid input: Given npm run build, when done, then one HTML file <= 2 MB with the \xA75 CSP exists"
+- id: TC-049
+  tier: critical
+  type: unit
+  traces_to:
+  - T-003#AC-2
+  status: todo
+  title: Given the built file opened offline, when voice sample and play are used, then original and loss play from render
+    output only
+- id: TC-050
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-003#AC-2
+  status: todo
+  title: Given the built file opened offline, when voice sample and play are used, then original and loss play from render
+    output only
+- id: TC-051
+  tier: critical
+  type: edge
+  traces_to:
+  - T-003#AC-2
+  status: todo
+  title: 'Edge/invalid input: Given the built file opened offline, when voice sample and play are used, then original and
+    loss play from render output only'
+- id: TC-052
+  tier: critical
+  type: unit
+  traces_to:
+  - T-004#AC-1
+  status: todo
+  title: Given playback, when mode or scene changes, then it resumes at the same position after 50 ms fades with one source
+    at a time
+- id: TC-053
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-004#AC-1
+  status: todo
+  title: Given playback, when mode or scene changes, then it resumes at the same position after 50 ms fades with one source
+    at a time
+- id: TC-054
+  tier: critical
+  type: edge
+  traces_to:
+  - T-004#AC-1
+  status: todo
+  title: 'Edge/invalid input: Given playback, when mode or scene changes, then it resumes at the same position after 50 ms
+    fades with one source at a time'
+- id: TC-055
+  tier: critical
+  type: unit
+  traces_to:
+  - T-004#AC-2
+  status: todo
+  title: Given playback, when volume moves, then gain is slider squared, ramped and never above 1
+- id: TC-056
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-004#AC-2
+  status: todo
+  title: Given playback, when volume moves, then gain is slider squared, ramped and never above 1
+- id: TC-057
+  tier: critical
+  type: edge
+  traces_to:
+  - T-004#AC-2
+  status: todo
+  title: 'Edge/invalid input: Given playback, when volume moves, then gain is slider squared, ramped and never above 1'
+- id: TC-058
+  tier: critical
+  type: unit
+  traces_to:
+  - T-004#AC-3
+  status: todo
+  title: Given a render in progress, when cancelled, then playback stops and stale audio is not played as the new setting
+- id: TC-059
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-004#AC-3
+  status: todo
+  title: Given a render in progress, when cancelled, then playback stops and stale audio is not played as the new setting
+- id: TC-060
+  tier: critical
+  type: edge
+  traces_to:
+  - T-004#AC-3
+  status: todo
+  title: 'Edge/invalid input: Given a render in progress, when cancelled, then playback stops and stale audio is not played
+    as the new setting'
+- id: TC-061
+  tier: critical
+  type: unit
+  traces_to:
+  - T-005#AC-1
+  status: todo
+  title: Given a fresh page, when play is pressed, then no audio sounds before setup is completed or skipped, and opening
+    setup stops playback
+- id: TC-062
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-005#AC-1
+  status: todo
+  title: Given a fresh page, when play is pressed, then no audio sounds before setup is completed or skipped, and opening
+    setup stops playback
+- id: TC-063
+  tier: critical
+  type: edge
+  traces_to:
+  - T-005#AC-1
+  status: todo
+  title: 'Edge/invalid input: Given a fresh page, when play is pressed, then no audio sounds before setup is completed or
+    skipped, and opening setup stops playback'
+- id: TC-064
+  tier: critical
+  type: unit
+  traces_to:
+  - T-005#AC-2
+  status: todo
+  title: Given setup, when check tones or reference play, then they use fixed levels through limit, regardless of settings
+- id: TC-065
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-005#AC-2
+  status: todo
+  title: Given setup, when check tones or reference play, then they use fixed levels through limit, regardless of settings
+- id: TC-066
+  tier: critical
+  type: edge
+  traces_to:
+  - T-005#AC-2
+  status: todo
+  title: 'Edge/invalid input: Given setup, when check tones or reference play, then they use fixed levels through limit, regardless
+    of settings'

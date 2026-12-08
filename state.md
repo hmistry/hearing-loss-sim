@@ -1,6 +1,6 @@
 ---
-phase: interview
-gates_approved: []
-updated: 1970-01-01
+phase: tickets
+gates_approved: [prd, spec_tests]
+updated: 2026-12-08
 ---
-Next: Run /sw-run with your idea to start the interview
+Next: Gate 2b: user approves tickets

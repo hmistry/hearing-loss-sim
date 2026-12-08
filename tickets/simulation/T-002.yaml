@@ -1,0 +1,27 @@
+id: T-002
+title: Implement limiter and render chain
+feature: simulation
+tier: critical
+size: M
+depends_on:
+- T-001
+status: todo
+note: ''
+fr:
+- FR-7
+spec_ref: "tech_spec.md \xA73 safety.js, render.js"
+description: safety.js limit() and render.js for modes original and loss. addTinnitus and aided come later.
+acceptance:
+- id: AC-1
+  text: Given any input incl. NaN, full-scale and sub-window audio, when limit runs, then peak <= 0.891
+    and every 6000-sample window RMS <= -10 dBFS
+- id: AC-2
+  text: Given quiet audio, when limit runs, then it is unchanged
+- id: AC-3
+  text: Given a source and settings, when render runs original or loss, then output is scene-scaled and
+    limited and the input is not mutated
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+- 'edge: invalid and boundary inputs per AC'
+technical_notes: N/A
+out_of_scope: N/A

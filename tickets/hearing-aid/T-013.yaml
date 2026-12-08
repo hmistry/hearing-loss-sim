@@ -1,0 +1,24 @@
+id: T-013
+title: Add hearing aid controls
+feature: hearing-aid
+tier: critical
+size: M
+depends_on:
+- T-012
+- T-011
+status: todo
+note: ''
+fr:
+- FR-9
+spec_ref: "tech_spec.md \xA73 UI contract and Player rules"
+description: 'Details section: enable, per-ear gains and ratio, reset, limits note, third mode.'
+acceptance:
+- id: AC-1
+  text: Given edits, when committed, then they apply within limits and reset restores the automatic fit
+- id: AC-2
+  text: Given the aid disabled while selected, when toggled, then mode falls back to loss
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+- 'edge: invalid and boundary inputs per AC'
+technical_notes: N/A
+out_of_scope: N/A

@@ -1,0 +1,28 @@
+id: T-012
+title: Implement NAL-R fit, compression and aided render
+feature: hearing-aid
+tier: critical
+size: M
+depends_on:
+- T-010
+status: todo
+note: ''
+fr:
+- FR-9
+spec_ref: "tech_spec.md \xA73 aid.js"
+description: aid.js, aided mode in render, aid state functions with refit rules. README note on unverified
+  constants.
+acceptance:
+- id: AC-1
+  text: Given audiograms, when nalrGains runs, then values follow the formula, clamp 0..50 and normal
+    ears get 0
+- id: AC-2
+  text: Given aid settings, when applyAid runs on a band-centre tone, then gain follows the compression
+    formula within 2 dB
+- id: AC-3
+  text: Given mode aided, when rendered, then chain is original, aid, loss, limit
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+- 'edge: invalid and boundary inputs per AC'
+technical_notes: N/A
+out_of_scope: N/A

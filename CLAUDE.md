@@ -1,11 +1,12 @@
 # CLAUDE.md
 
 ## Project
-{name}: {one line}. Built with the sw-flow idea-to-build flow: run `/sw-run` to start or resume.
+Hearing Sim: offline single-file page that simulates hearing loss and hearing aids. Built with the sw-flow idea-to-build flow: run `/sw-run` to start or resume.
 
 ## Stack
-Set at Gate 2 from the tech spec (language, framework, test and lint commands). Mirror the
-commands in `flow.config.yaml` `commands:` so the commit hook runs them.
+Vanilla JS ES modules in `src/` (`dsp/`, `core/` pure), built by `npm run build` to `dist/hearing-sim.html`.
+Lint `npx eslint .`; test `node --test "tests/unit/**/*.test.js"`; browser `npx playwright test`.
+Mirror lint and test in `flow.config.yaml` `commands:` so the commit hook runs them.
 
 ## Structure
 ```

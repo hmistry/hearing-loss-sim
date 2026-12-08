@@ -1,0 +1,48 @@
+# Tickets Index
+
+Generated: 2026-12-08T20:03:37Z
+
+## audio-input
+
+| ID | Title | Tier | Size | Status | Depends on |
+|---|---|---|---|---|---|
+| T-007 | Add noise and sweep samples | high | S | todo | T-005 |
+| T-008 | Load audio files | high | S | todo | T-007 |
+| T-009 | Record from the microphone | critical | M | todo | T-008 |
+
+## audiogram
+
+| ID | Title | Tier | Size | Status | Depends on |
+|---|---|---|---|---|---|
+| T-010 | Add audiogram number entry in an expandable section | high | M | todo | T-006 |
+| T-011 | Add the editable audiogram chart | high | M | todo | T-010 |
+
+## extras
+
+| ID | Title | Tier | Size | Status | Depends on |
+|---|---|---|---|---|---|
+| T-014 | Export WAV | med | S | todo | T-013 |
+| T-015 | Add tinnitus simulation | critical | S | todo | T-013 |
+
+## hearing-aid
+
+| ID | Title | Tier | Size | Status | Depends on |
+|---|---|---|---|---|---|
+| T-012 | Implement NAL-R fit, compression and aided render | critical | M | todo | T-010 |
+| T-013 | Add hearing aid controls | critical | M | todo | T-012, T-011 |
+
+## profiles
+
+| ID | Title | Tier | Size | Status | Depends on |
+|---|---|---|---|---|---|
+| T-006 | Add hearing profile selection | high | M | todo | T-005 |
+
+## simulation
+
+| ID | Title | Tier | Size | Status | Depends on |
+|---|---|---|---|---|---|
+| T-001 | Implement constants, scene scaling and hearing loss DSP | high | M | todo | N/A |
+| T-002 | Implement limiter and render chain | critical | M | todo | T-001 |
+| T-003 | Build the walking skeleton page | critical | M | todo | T-002 |
+| T-004 | Complete the player | critical | M | todo | T-003 |
+| T-005 | Add sound setup and safety notices | critical | S | todo | T-004 |

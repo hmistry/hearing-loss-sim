@@ -1,0 +1,142 @@
+cases:
+- id: TC-001
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-1
+  status: todo
+  title: Given a fresh page, when each sample is picked, then it loads and plays
+- id: TC-002
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-1
+  status: todo
+  title: makeSample returns identical 6 s voice, noise and sweep audio on every call
+- id: TC-003
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-2
+  status: todo
+  title: Given a WAV, when chosen, then name and duration show and it plays
+- id: TC-004
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-2
+  status: todo
+  title: Given an unreadable or over-300 s file, then an error shows and previous audio stays
+- id: TC-005
+  tier: critical
+  type: acceptance
+  traces_to:
+  - FR-3
+  status: todo
+  title: Given a granted mic, when recording stops (or hits 180 s), then it is loaded
+- id: TC-006
+  tier: critical
+  type: acceptance
+  traces_to:
+  - FR-3
+  status: todo
+  title: Given denied, missing or silent mic, then a message shows and other inputs work
+- id: TC-007
+  tier: critical
+  type: edge
+  traces_to:
+  - FR-3
+  status: todo
+  title: Mic tracks are stopped after stop, auto-stop and error
+- id: TC-071
+  tier: high
+  type: unit
+  traces_to:
+  - T-007#AC-1
+  status: todo
+  title: Given any sample id, when makeSample runs twice, then results are identical 6 s stereo audio, and the picker loads
+    each
+- id: TC-072
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-007#AC-1
+  status: todo
+  title: Given any sample id, when makeSample runs twice, then results are identical 6 s stereo audio, and the picker loads
+    each
+- id: TC-073
+  tier: high
+  type: unit
+  traces_to:
+  - T-008#AC-1
+  status: todo
+  title: Given a WAV, when chosen, then name and duration show and it plays
+- id: TC-074
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-008#AC-1
+  status: todo
+  title: Given a WAV, when chosen, then name and duration show and it plays
+- id: TC-075
+  tier: high
+  type: unit
+  traces_to:
+  - T-008#AC-2
+  status: todo
+  title: Given an unreadable, over-300 s or too-large file, when chosen, then the coded error shows and the previous source
+    stays
+- id: TC-076
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-008#AC-2
+  status: todo
+  title: Given an unreadable, over-300 s or too-large file, when chosen, then the coded error shows and the previous source
+    stays
+- id: TC-077
+  tier: critical
+  type: unit
+  traces_to:
+  - T-009#AC-1
+  status: todo
+  title: Given permission, when recording stops or reaches 180 s, then it becomes the source and all tracks are stopped
+- id: TC-078
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-009#AC-1
+  status: todo
+  title: Given permission, when recording stops or reaches 180 s, then it becomes the source and all tracks are stopped
+- id: TC-079
+  tier: critical
+  type: edge
+  traces_to:
+  - T-009#AC-1
+  status: todo
+  title: 'Edge/invalid input: Given permission, when recording stops or reaches 180 s, then it becomes the source and all
+    tracks are stopped'
+- id: TC-080
+  tier: critical
+  type: unit
+  traces_to:
+  - T-009#AC-2
+  status: todo
+  title: Given denied, missing, unavailable or silent mic, when recording is tried, then the coded error shows, tracks are
+    stopped and the previous source stays
+- id: TC-081
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-009#AC-2
+  status: todo
+  title: Given denied, missing, unavailable or silent mic, when recording is tried, then the coded error shows, tracks are
+    stopped and the previous source stays
+- id: TC-082
+  tier: critical
+  type: edge
+  traces_to:
+  - T-009#AC-2
+  status: todo
+  title: 'Edge/invalid input: Given denied, missing, unavailable or silent mic, when recording is tried, then the coded error
+    shows, tracks are stopped and the previous source stays'

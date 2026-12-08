@@ -1,0 +1,174 @@
+---
+id: SPEC-hearing-sim
+type: tech_spec
+feature: hearing-sim
+tier: critical
+status: draft
+version: 1
+updated: 2026-12-08
+tags: [ui, audio]
+---
+# Tech spec: Hearing Sim
+
+## 1. Stack
+| Choice | Why | Alternatives considered |
+|---|---|---|
+| Vanilla JS ES modules, no runtime deps | Small single file, nothing to fetch | React/Svelte: no benefit at this size |
+| esbuild + `scripts/build.mjs` → `dist/hearing-sim.html` | Inlines JS, worker, CSS, copy | Hand-written one file: untestable DSP |
+| Offline DSP in a Blob-URL Worker | Deterministic, testable in Node | Web Audio nodes: browser-dependent |
+| `node --test`; Playwright for browser tests; ESLint | Little tooling | Vitest/Jest |
+| devDependencies: esbuild, eslint, @playwright/test, yaml | Lockfile `package-lock.json` | N/A |
+
+Commands: lint `npx eslint .`, test `node --test "tests/unit/**/*.test.js"`, build `npm run build`,
+browser `npx playwright test`. Node 24.
+
+## 2. Architecture
+```
+sample | file | mic → source {L,R @48 kHz} → scene scaling
+   original: ─────────────────────────────→ limiter → player (volume, fades)
+   loss:     → hearing loss ──→ +tinnitus → limiter → player / WAV
+   aided:    → aid → hearing loss → +tinnitus → limiter → player / WAV
+```
+`src/dsp/` and `src/core/` are pure (no DOM, no Web Audio). `src/ui/` holds DOM, decode, mic, playback.
+Walking skeleton: build → voice sample → Age-related → worker render with limiter → toggle and play.
+
+## 3. Interfaces
+<api_design>
+`Audio = {left: Float32Array, right: Float32Array, sampleRate: 48000}`. Functions never mutate input.
+`Thresholds = number[11]` in BANDS order. Invalid arguments throw `RangeError`.
+
+src/dsp/constants.js
+- `BANDS` = [125,250,500,750,1000,1500,2000,3000,4000,6000,8000]
+- `RETSPL` = [45,25.5,11.5,7.5,7,6.5,9,10,9.5,15.5,13] (TDH-39)
+- `FS_SPL` = 100 (a signal of 0 dBFS RMS is 100 dB SPL). Tone level: dB HL = 20·log10(rms) + 100 − RETSPL.
+- `PRESETS` = {normal,mild,moderate,severe,age,noise}: Thresholds (§4)
+
+src/dsp/level.js
+- `scaleToScene(audio, spl /*50|65|80*/) → Audio`: gated RMS (400 ms blocks, drop blocks more than 30 dB
+  below the loudest), both channels together, one gain to reach spl−100 dBFS, boost at most 40 dB.
+
+src/dsp/loss.js
+- `lossOutputHL(L, T) → number | -Infinity`: Tc = min(T,90). Tc ≤ 0 or L ≥ 100: L. L ≤ Tc: -Infinity.
+  Else (L−Tc)·100/(100−Tc).
+- `simulateLoss(audio, {left, right}) → Audio` (same length). STFT 2048, hop 512, periodic Hann for
+  analysis and synthesis, overlap-add divided by summed w². Bins belong to the band whose edges (geometric
+  means of neighbours) hold them; ends extend to 0 and 24 kHz. One level and one gain per band, no
+  interpolation: P_b = Σ|X_k|² (non-DC, non-Nyquist bins ×2) / (N·Σw²), smoothed (attack 5 ms, release
+  50 ms, starts at the first frame's value); L = 10·log10(P_b) + 100 − RETSPL[b]; gain =
+  10^((lossOutputHL(L,T_b) − L)/20), 0 for -Infinity. An ear with all T ≤ 0 is returned unchanged.
+  Tone tests: no scene scaling, tone at a band centre, same T in all bands, measure away from the first
+  and last 250 ms. Levels with L + RETSPL > 100 exceed 1.0 in floats, which is allowed before `limit`.
+
+src/dsp/aid.js
+- `nalrGains(thresholds) → number[11]`: X = 0.05·(H500+H1000+H2000); G = X + 0.31·H + k, clamped 0..50;
+  k = [-17,-17,-8,-3,1,1,-1,-2,-2,-2,-2]. G = 0 where H ≤ 0; all 0 if every H ≤ 20.
+- `applyAid(audio, {left:{gains,ratio}, right:{gains,ratio}}) → Audio`. Same STFT, bands and smoothing,
+  one gain per band. L_spl = 10·log10(P_b) + 100. Kneepoint 50 dB SPL, gain referenced to 65:
+  dB = G + (65 − max(L_spl,50))·(1 − 1/ratio), clamped 0..50. G = 0 gives 0 dB.
+
+src/dsp/safety.js
+- `limit(audio) → Audio`: non-finite samples become 0; hard clamp to ±0.891 (-1 dBFS); then gain
+  reduction, ramped in ahead of the loud part, so that every 6000-sample window at any offset has RMS
+  ≤ -10 dBFS (+0.01 dB) per channel. Shorter audio counts as one window. Quieter audio is unchanged.
+- `addTinnitus(audio, {freq, levelDb, ear}) → Audio`: sine with peak levelDb dBFS. levelDb is clamped to
+  -60..-20 and freq to 1000..10000.
+
+src/dsp/render.js
+- `render(source, settings, mode /*'original'|'loss'|'aided'*/, onProgress?) → Audio`: the §2 chain.
+  All three modes are scene-scaled. Tinnitus is added only if enabled, to loss and aided.
+  `onProgress(fraction 0..1)`. Silent input stays silent.
+
+src/dsp/samples.js
+- `makeSample('voice'|'noise'|'sweep') → Audio`, 6 s, seeded, identical on every call.
+  Voice: pulse train through formants, syllable envelope, high-frequency consonant bursts.
+- `checkTone('left'|'right') → Audio`: 1 s, 1 kHz, -35 dBFS, other channel silent.
+- Check tones and the reference voice (`scaleToScene(makeSample('voice'), 65)`) ignore user settings and
+  pass through `limit` only.
+
+src/core/wav.js
+- `encodeWav(audio) → ArrayBuffer`: 16-bit PCM stereo.
+
+src/core/state.js
+- `initialSettings() → Settings` (§4)
+- `selectProfile(settings, id) → Settings`: preset fills both ears; 'custom' restores `custom`.
+- `setThreshold(settings, ear, bandIndex, value) → Settings`: parses, rounds to 5, throws `RangeError`
+  outside -10..120 or non-numeric; profile becomes 'custom' and `custom` is updated; aid gains refit.
+- `copyEar(settings, from, to) → Settings`; `setAidGain`, `setAidRatio`, `resetAid` likewise.
+- `checkClip(durationSeconds)`: throws `RangeError('file_long')` above 300.
+
+UI contract (browser tests). `data-testid`s: sample-voice, sample-noise, sample-sweep, file-input,
+record, record-elapsed, source-info, error, setup, setup-skip, setup-done, setup-reopen, check-left,
+check-right, reference, profile-{id}, scene-{soft|normal|loud}, mode-{original|loss|aided}, play, stop,
+volume, meter, busy, cancel, quiet-note, audiogram (details), ear-{left|right}, band-{hz}, copy-lr,
+copy-rl, cap-note, disclaimer, aid (details), aid-note, record-level, no-sound-help, profile-desc-{id}, aid-enable, aid-gain-{ear}-{hz}, aid-ratio-{ear}, aid-reset, tinnitus,
+tinnitus-pitch, tinnitus-level, tinnitus-ear, export.
+`window.__hearingSim = {getSettings(), getSource(), getRendered(mode), getPlayback() → {playing, mode,
+position, volume}}`, read-only.
+`error` carries `data-code`: file_read, file_long, memory, mic_denied, mic_missing, mic_unavailable,
+mic_silent, unsupported, value_range, generic. A failed or cancelled load keeps the previous source.
+
+Player rules
+- No audio before setup is completed or skipped; opening setup stops playback. Volume stays 0.25 on skip.
+- Volume slider 0..1 maps to gain slider² (at most 1) with a 50 ms ramp. Play, pause, stop and mode
+  switches fade 50 ms; the old source ends before the new one starts. `play` toggles to pause.
+- Setting changes apply on release, Enter or blur. The newest render supersedes older ones; old audio plays
+  until the new one is ready. Cancel stops playback; stale audio is never played as the new setting.
+- `aid-enable` shows the With hearing aid mode; turning it off while selected falls back to loss.
+- A take with peak below -60 dBFS is `mic_silent`. `quiet-note` shows when the loss render's RMS is more
+  than 30 dB below the original's.
+</api_design>
+
+## 4. Data model
+<data_model>
+Settings = {profile, ears:{left,right: Thresholds}, custom:{left,right}|null, scene: 50|65|80,
+aid:{enabled, left:{gains, ratio 1..3}, right}, tinnitus:{enabled:false, freq:4000, levelDb:-45, ear:'both'}}.
+Default profile 'age', scene 65. Aid gains follow `nalrGains` until edited; any threshold or profile change refits, dropping edits.
+Volume slider 0..1 after the limiter, default 0.25. Nothing is persisted.
+
+| Preset | 125 | 250 | 500 | 750 | 1k | 1.5k | 2k | 3k | 4k | 6k | 8k |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| normal | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| mild | 25 | 25 | 25 | 30 | 30 | 35 | 35 | 40 | 40 | 45 | 45 |
+| moderate | 40 | 40 | 40 | 45 | 45 | 50 | 50 | 55 | 60 | 60 | 65 |
+| severe | 60 | 65 | 70 | 70 | 75 | 75 | 80 | 80 | 85 | 90 | 90 |
+| age | 10 | 10 | 10 | 10 | 15 | 20 | 30 | 45 | 55 | 65 | 70 |
+| noise | 5 | 5 | 5 | 10 | 10 | 10 | 15 | 40 | 60 | 40 | 20 |
+</data_model>
+
+## 5. FR mapping
+| FR | Approach | Section | Tier |
+|---|---|---|---|
+| FR-1 | makeSample | samples | high |
+| FR-2 | `decodeAudioData` in a 48 kHz context; mono copied to both; checkClip | ui, state | high |
+| FR-3 | getUserMedia (processing off), MediaRecorder, 180 s timer, tracks stopped on stop/error | ui | critical |
+| FR-4 | PRESETS, selectProfile | state | high |
+| FR-5 | scaleToScene, simulateLoss | level, loss | high |
+| FR-6 | Cache source and 2 rendered versions (least recently used dropped); restart at position | ui | high |
+| FR-7 | limit in render; setup dialog; 50 ms fades; volume after limiter | safety, ui | critical |
+| FR-8 | SVG chart + number inputs | ui, state | high |
+| FR-9 | nalrGains, applyAid | aid | critical |
+| FR-10 | encodeWav of render output, Blob download | wav | med |
+| FR-11 | addTinnitus | safety | critical |
+| FR-12 | `<details>` sections | ui | med |
+
+NFR-1: CSP `default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src
+'unsafe-inline'; media-src blob:`. Build fails above 2 MB. NFR-4: progress per 100 frames; cancel
+terminates the worker. NFR-5: native controls, visible focus, SVG points keyboard operable.
+Every played or exported buffer is `limit` output. A 30 s render benchmark (≤ 5 s) is an acceptance test.
+Browser tests run Chromium, Firefox, WebKit and a 360 px viewport; phones are checked by hand.
+
+## 6. Risks
+| Risk | Tier | Mitigation |
+|---|---|---|
+| Unsafe level via a path that skips the limiter | critical | Player accepts only render output; test all modes |
+| Per-band flat gain steps at band edges are audible | high | Overlap-add smooths; listening check; tones prototyped at 0.01 dB error |
+| Per-band level reads lower for broadband sound | med | Accepted approximation; disclaimer |
+| 5-min clip exhausts phone memory | med | Cache cap; error message on allocation failure |
+| iOS: file://, silent switch, gesture-only audio | med | Resume context on tap; NFR-3 HTTPS note |
+| NAL-R k at 750/1500 Hz unconfirmed; RETSPL, X and other k match secondary sources only | med | State in README |
+
+## 7. Style budget (UI only)
+font sizes <= 4, input styles <= 2, colors <= 12; UI code in `src`.
+
+## 8. Open questions
+N/A

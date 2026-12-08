@@ -3,4 +3,6 @@ signals:
   high:     [core user flow, public API/contract, migration, concurrency, O(n^2)+ on user-sized input, external side effects]
   med:      [supporting feature, config, internal tooling]
   low:      [cosmetic, copy tweaks, easily reversed]
-domain_signals: []   # added per project at Gate 1
+domain_signals:
+  - "critical: anything that sets output level (limiter, gain, tinnitus tone)"
+  - "high: audiogram-to-audio math (simulation and fitting)"

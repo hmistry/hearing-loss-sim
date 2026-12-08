@@ -1,0 +1,24 @@
+id: T-001
+title: Implement constants, scene scaling and hearing loss DSP
+feature: simulation
+tier: high
+size: M
+depends_on: []
+status: todo
+note: ''
+fr:
+- FR-5
+spec_ref: "tech_spec.md \xA73 constants.js, level.js, loss.js"
+description: "Create src/dsp/constants.js (incl. PRESETS from \xA74), level.js and loss.js as pure functions.\
+  \ Set up eslint config."
+acceptance:
+- id: AC-1
+  text: Given tones at all 11 bands and T 5..90, when simulateLoss runs, then output level follows lossOutputHL
+    within 5 dB
+- id: AC-2
+  text: Given any audio, when scaleToScene runs, then one gain reaches spl-100 dBFS gated RMS with at
+    most 40 dB boost
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: N/A
+out_of_scope: N/A

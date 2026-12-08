@@ -1,0 +1,139 @@
+cases:
+- id: TC-025
+  tier: critical
+  type: acceptance
+  traces_to:
+  - FR-9
+  status: todo
+  title: Aided render equals loss simulation applied to aided original
+- id: TC-026
+  tier: critical
+  type: acceptance
+  traces_to:
+  - FR-9
+  status: todo
+  title: nalrGains matches hand-computed values; clamps 0..50; normal ear gets 0
+- id: TC-027
+  tier: critical
+  type: acceptance
+  traces_to:
+  - FR-9
+  status: todo
+  title: Gain and ratio edits apply within limits; reset restores the fit; limits text shows
+- id: TC-028
+  tier: critical
+  type: edge
+  traces_to:
+  - FR-9
+  status: todo
+  title: Max gain with loud scene stays within FR-7 limits
+- id: TC-091
+  tier: critical
+  type: unit
+  traces_to:
+  - T-012#AC-1
+  status: todo
+  title: Given audiograms, when nalrGains runs, then values follow the formula, clamp 0..50 and normal ears get 0
+- id: TC-092
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-012#AC-1
+  status: todo
+  title: Given audiograms, when nalrGains runs, then values follow the formula, clamp 0..50 and normal ears get 0
+- id: TC-093
+  tier: critical
+  type: edge
+  traces_to:
+  - T-012#AC-1
+  status: todo
+  title: 'Edge/invalid input: Given audiograms, when nalrGains runs, then values follow the formula, clamp 0..50 and normal
+    ears get 0'
+- id: TC-094
+  tier: critical
+  type: unit
+  traces_to:
+  - T-012#AC-2
+  status: todo
+  title: Given aid settings, when applyAid runs on a band-centre tone, then gain follows the compression formula within 2
+    dB
+- id: TC-095
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-012#AC-2
+  status: todo
+  title: Given aid settings, when applyAid runs on a band-centre tone, then gain follows the compression formula within 2
+    dB
+- id: TC-096
+  tier: critical
+  type: edge
+  traces_to:
+  - T-012#AC-2
+  status: todo
+  title: 'Edge/invalid input: Given aid settings, when applyAid runs on a band-centre tone, then gain follows the compression
+    formula within 2 dB'
+- id: TC-097
+  tier: critical
+  type: unit
+  traces_to:
+  - T-012#AC-3
+  status: todo
+  title: Given mode aided, when rendered, then chain is original, aid, loss, limit
+- id: TC-098
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-012#AC-3
+  status: todo
+  title: Given mode aided, when rendered, then chain is original, aid, loss, limit
+- id: TC-099
+  tier: critical
+  type: edge
+  traces_to:
+  - T-012#AC-3
+  status: todo
+  title: 'Edge/invalid input: Given mode aided, when rendered, then chain is original, aid, loss, limit'
+- id: TC-100
+  tier: critical
+  type: unit
+  traces_to:
+  - T-013#AC-1
+  status: todo
+  title: Given edits, when committed, then they apply within limits and reset restores the automatic fit
+- id: TC-101
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-013#AC-1
+  status: todo
+  title: Given edits, when committed, then they apply within limits and reset restores the automatic fit
+- id: TC-102
+  tier: critical
+  type: edge
+  traces_to:
+  - T-013#AC-1
+  status: todo
+  title: 'Edge/invalid input: Given edits, when committed, then they apply within limits and reset restores the automatic
+    fit'
+- id: TC-103
+  tier: critical
+  type: unit
+  traces_to:
+  - T-013#AC-2
+  status: todo
+  title: Given the aid disabled while selected, when toggled, then mode falls back to loss
+- id: TC-104
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-013#AC-2
+  status: todo
+  title: Given the aid disabled while selected, when toggled, then mode falls back to loss
+- id: TC-105
+  tier: critical
+  type: edge
+  traces_to:
+  - T-013#AC-2
+  status: todo
+  title: 'Edge/invalid input: Given the aid disabled while selected, when toggled, then mode falls back to loss'

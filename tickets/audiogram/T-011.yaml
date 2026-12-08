@@ -1,0 +1,21 @@
+id: T-011
+title: Add the editable audiogram chart
+feature: audiogram
+tier: high
+size: M
+depends_on:
+- T-010
+status: todo
+note: ''
+fr:
+- FR-8
+spec_ref: "tech_spec.md \xA75 FR-8"
+description: SVG chart, dB HL downward, ears differ by shape and colour, pointer and keyboard editing.
+acceptance:
+- id: AC-1
+  text: Given the chart, when a point is dragged, touched or keyed, then the selected ear nearest band
+    updates and applies on release
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: N/A
+out_of_scope: N/A

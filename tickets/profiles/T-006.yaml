@@ -1,0 +1,23 @@
+id: T-006
+title: Add hearing profile selection
+feature: profiles
+tier: high
+size: M
+depends_on:
+- T-005
+status: todo
+note: ''
+fr:
+- FR-4
+spec_ref: "tech_spec.md \xA73 state.js and \xA74"
+description: selectProfile and preset cards with descriptions; custom retention.
+acceptance:
+- id: AC-1
+  text: Given any preset, when chosen, then both ears take its audiogram and playback resumes in place
+    with it
+- id: AC-2
+  text: Given stored custom values, when Custom is reselected, then they return
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: N/A
+out_of_scope: N/A

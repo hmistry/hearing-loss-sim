@@ -1,0 +1,73 @@
+cases:
+- id: TC-029
+  tier: med
+  type: acceptance
+  traces_to:
+  - FR-10
+  status: todo
+  title: Downloaded stereo WAV matches the selected rendered version, unaffected by volume
+- id: TC-030
+  tier: critical
+  type: acceptance
+  traces_to:
+  - FR-11
+  status: todo
+  title: Tinnitus is off by default; when on, added to loss and aided only, per ear and pitch
+- id: TC-031
+  tier: critical
+  type: edge
+  traces_to:
+  - FR-11
+  status: todo
+  title: Tinnitus level above -20 dBFS is clamped and output limits still hold
+- id: TC-106
+  tier: med
+  type: unit
+  traces_to:
+  - T-014#AC-1
+  status: todo
+  title: Given a selected mode, when exported, then a 16-bit stereo WAV of its render output downloads, unaffected by volume
+- id: TC-107
+  tier: critical
+  type: unit
+  traces_to:
+  - T-015#AC-1
+  status: todo
+  title: Given tinnitus on, when rendered, then the tone is in loss and aided for the chosen ear only, never in original
+- id: TC-108
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-015#AC-1
+  status: todo
+  title: Given tinnitus on, when rendered, then the tone is in loss and aided for the chosen ear only, never in original
+- id: TC-109
+  tier: critical
+  type: edge
+  traces_to:
+  - T-015#AC-1
+  status: todo
+  title: 'Edge/invalid input: Given tinnitus on, when rendered, then the tone is in loss and aided for the chosen ear only,
+    never in original'
+- id: TC-110
+  tier: critical
+  type: unit
+  traces_to:
+  - T-015#AC-2
+  status: todo
+  title: Given level or pitch out of range, when applied, then it is clamped and output limits still hold
+- id: TC-111
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-015#AC-2
+  status: todo
+  title: Given level or pitch out of range, when applied, then it is clamped and output limits still hold
+- id: TC-112
+  tier: critical
+  type: edge
+  traces_to:
+  - T-015#AC-2
+  status: todo
+  title: 'Edge/invalid input: Given level or pitch out of range, when applied, then it is clamped and output limits still
+    hold'
