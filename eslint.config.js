@@ -2,7 +2,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 
 const readonly = (names) => Object.fromEntries(names.map((name) => [name, 'readonly']));
 const node = readonly(['Buffer', 'URL', 'console', 'process', 'performance', 'setTimeout', 'clearTimeout',
-  'setImmediate', 'structuredClone']);
+  'setImmediate', 'structuredClone', 'Blob', 'Event', 'EventTarget']);
 const browser = readonly([
   'AudioContext', 'Blob', 'MediaRecorder', 'OfflineAudioContext', 'URL', 'Worker', 'console', 'document',
   'navigator', 'performance', 'self', 'setInterval', 'setTimeout', 'clearInterval', 'clearTimeout',

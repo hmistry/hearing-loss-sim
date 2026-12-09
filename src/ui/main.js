@@ -2,6 +2,7 @@
 import { makeSample } from '../dsp/samples.js';
 import { initialSettings } from '../core/state.js';
 import { describeSource, loadAudioFile } from '../core/source.js';
+import { startRecording, stopOnPageHide } from '../core/recorder.js';
 import { LOSS_SHARE } from '../dsp/render.js';
 import { createRenderer } from './renderer.js';
 import { createPlayer } from './player.js';
@@ -13,6 +14,8 @@ const find = (testid) => document.querySelector(`[data-testid="${testid}"]`);
 const tiles = Object.fromEntries(['voice', 'noise', 'sweep'].map((name) => [name, find(`sample-${name}`)]));
 const fileTile = document.querySelector('[data-tile="file"]');
 const filePanel = document.querySelector('[data-file]');
+const recordTile = document.querySelector('[data-tile="record"]');
+const recordPanel = document.querySelector('[data-record]');
 const sourceInfo = find('source-info');
 const buttons = { original: find('mode-original'), loss: find('mode-processed') };
 const scenes = { 50: find('scene-soft'), 65: find('scene-normal'), 80: find('scene-loud') };
@@ -32,6 +35,34 @@ function fail(code) {
   error.textContent = copy.errors[code];
   error.hidden = false;
 }
+
+const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+// The level of a live stream, 0..1, drawn into a <meter>. Failing to draw it never affects the recording.
+function watchLevel(stream, meter) {
+  try {
+    const context = new AudioContext();
+    context.resume();
+    const analyser = context.createAnalyser();
+    context.createMediaStreamSource(stream).connect(analyser);
+    const samples = new Float32Array(analyser.fftSize);
+    let frame = 0;
+    const draw = () => {
+      analyser.getFloatTimeDomainData(samples);
+      meter.value = Math.min(1, samples.reduce((peak, x) => Math.max(peak, Math.abs(x)), 0));
+      frame = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => {
+      cancelAnimationFrame(frame);
+      context.close();
+    };
+  } catch {
+    return () => {};
+  }
+}
+
+const codeOf = (e, fallback = 'generic') => (e instanceof RangeError && e.message in copy.errors ? e.message : fallback);
 
 function start() {
   const url = URL.createObjectURL(new Blob([__WORKER__], { type: 'text/javascript' }));
@@ -92,12 +123,25 @@ function start() {
   const showSource = (label, audio, pressed) => {
     controller.load(audio);
     sourceInfo.textContent = describeSource(label, audio.left.length / audio.sampleRate);
-    for (const [tile, button] of Object.entries({ ...tiles, file: fileTile })) {
+    for (const [tile, button] of Object.entries({ ...tiles, file: fileTile, record: recordTile })) {
       button.setAttribute('aria-pressed', String(tile === pressed));
     }
   };
   let loading = 0; // only the newest choice may replace the source
+  let session = null; // the recording in progress, or being started
+  let panel = null; // the controls of the Record panel while it is open
+  // Another sound was chosen: stop and release the microphone, and close the Record panel.
+  const leaveRecording = () => {
+    if (!panel && !session) return;
+    loading++;
+    session?.cancel();
+    session = null;
+    panel = null;
+    play.disabled = false;
+    recordPanel.replaceChildren();
+  };
   const loadSample = (name) => {
+    leaveRecording();
     loading++;
     showSource(copy.input[name], makeSample(name), name);
   };
@@ -111,16 +155,19 @@ function start() {
   const loadFile = async (file) => {
     if (!file) return;
     error.hidden = true;
+    leaveRecording();
     const request = ++loading;
     try {
       const { name, audio } = await loadAudioFile(file, decode);
       if (request === loading) showSource(name, audio, 'file');
     } catch (e) {
-      if (request === loading) fail(e instanceof RangeError && e.message in copy.errors ? e.message : 'file_read');
+      if (request === loading) fail(codeOf(e, 'file_read'));
     }
   };
   // The picker is made when "Your file" is chosen; from then on the sound card is also a drop target.
   const openFilePanel = () => {
+    leaveRecording();
+    filePanel.hidden = false;
     if (filePanel.firstChild) return;
     const zone = document.createElement('label');
     zone.className = 'drop';
@@ -154,7 +201,100 @@ function start() {
     });
     filePanel.append(zone);
   };
+  // One button records and stops. The take becomes the source only when it ends well.
+  const record = async () => {
+    if (!panel) return;
+    if (session) {
+      panel.button.disabled = true;
+      session.stop();
+      return;
+    }
+    error.hidden = true;
+    controller.stop(); // the speakers must not play into the microphone
+    play.disabled = true;
+    const request = ++loading;
+    const ui = panel;
+    ui.button.disabled = true;
+    let take;
+    try {
+      take = await startRecording({
+        media: navigator.mediaDevices, Recorder: window.MediaRecorder, decode,
+        setTimer: setTimeout, clearTimer: clearTimeout,
+      });
+    } catch (e) {
+      if (request !== loading) return;
+      ui.button.disabled = false;
+      play.disabled = false;
+      fail(codeOf(e));
+      return;
+    }
+    if (request !== loading) {
+      take.cancel();
+      return;
+    }
+    session = take;
+    ui.button.disabled = false;
+    ui.button.textContent = copy.play.stop;
+    ui.hint.hidden = true;
+    ui.elapsed.hidden = false;
+    ui.level.hidden = false;
+    const tick = () => {
+      ui.elapsed.textContent = copy.input.elapsed.replace('{time}', clock(take.elapsed()));
+    };
+    tick();
+    const ticking = setInterval(tick, 250);
+    const unwatch = watchLevel(take.stream, ui.level);
+    const unhide = stopOnPageHide(take, { doc: document, win: window });
+    try {
+      const audio = await take.result;
+      if (request === loading) {
+        showSource(copy.input.record, audio, 'record');
+        ui.elapsed.textContent = copy.input.recorded.replace('{time}', clock(take.elapsed()));
+      }
+    } catch (e) {
+      if (request === loading) {
+        ui.elapsed.hidden = true;
+        ui.hint.hidden = false;
+        fail(codeOf(e));
+      }
+    } finally {
+      clearInterval(ticking);
+      unwatch();
+      unhide();
+      if (session === take) session = null;
+      play.disabled = session !== null;
+      ui.button.textContent = copy.input.record;
+      ui.button.disabled = false;
+      ui.level.hidden = true;
+    }
+  };
+  const openRecordPanel = () => {
+    if (panel) return;
+    filePanel.hidden = true;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'go';
+    button.dataset.testid = 'record';
+    button.textContent = copy.input.record;
+    const hint = document.createElement('small');
+    hint.textContent = copy.input.record_hint;
+    const elapsed = document.createElement('span');
+    elapsed.dataset.testid = 'record-elapsed';
+    elapsed.setAttribute('role', 'status');
+    elapsed.hidden = true;
+    const level = document.createElement('meter');
+    level.dataset.testid = 'record-level';
+    level.min = 0;
+    level.max = 1;
+    level.value = 0;
+    level.hidden = true;
+    level.setAttribute('aria-label', copy.play.recording_level);
+    button.addEventListener('click', guarded(record));
+    panel = { button, hint, elapsed, level };
+    recordPanel.append(button, hint, elapsed, level);
+  };
   fileTile.addEventListener('click', guarded(openFilePanel));
+  recordTile.addEventListener('click', guarded(openRecordPanel));
   for (const [name, button] of Object.entries(tiles)) button.addEventListener('click', guarded(() => loadSample(name)));
   play.addEventListener('click', guarded(() => controller.togglePlay()));
   find('stop').addEventListener('click', guarded(() => controller.stop()));

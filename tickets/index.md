@@ -1,14 +1,14 @@
 # Tickets Index
 
-Generated: 2026-12-09T04:44:27Z
+Generated: 2026-12-09T04:51:42Z
 
 ## audio-input
 
 | ID | Title | Tier | Size | Status | Depends on |
 |---|---|---|---|---|---|
 | T-007 | Add noise and sweep samples | high | S | done | T-005 |
-| T-008 | Load audio files | high | S | doing | T-007 |
-| T-009 | Record from the microphone | critical | M | todo | T-008 |
+| T-008 | Load audio files | high | S | done | T-007 |
+| T-009 | Record from the microphone | critical | M | doing | T-008 |
 
 ## audiogram
 

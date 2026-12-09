@@ -5,7 +5,7 @@ tier: high
 size: S
 depends_on:
 - T-007
-status: doing
+status: done
 note: ''
 fr:
 - FR-2

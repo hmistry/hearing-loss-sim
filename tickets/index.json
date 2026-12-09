@@ -10,11 +10,11 @@
   },
   "status": {
    "doing": 1,
-   "done": 8,
-   "todo": 10
+   "done": 9,
+   "todo": 9
   }
  },
- "generated": "2026-12-09T04:44:27Z",
+ "generated": "2026-12-09T04:51:42Z",
  "tickets": [
   {
    "depends_on": [],
@@ -106,7 +106,7 @@
    "id": "T-008",
    "path": "tickets/audio-input/T-008.yaml",
    "size": "S",
-   "status": "doing",
+   "status": "done",
    "tier": "high",
    "title": "Load audio files"
   },
@@ -118,7 +118,7 @@
    "id": "T-009",
    "path": "tickets/audio-input/T-009.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "critical",
    "title": "Record from the microphone"
   },

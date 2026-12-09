@@ -55,7 +55,7 @@ test('TC-134 T-018#AC-2 Latin woff2 fonts and licence texts are embedded; nothin
 
 test('TC-134 T-018#AC-2 only the used icons are inlined', () => {
   const names = [...body.matchAll(/data-icon="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(names, ['audio-lines', 'audio-waveform', 'activity', 'file-audio', 'ear', 'play', 'pause', 'sliders-horizontal']);
+  assert.deepEqual(names, ['audio-lines', 'audio-waveform', 'activity', 'file-audio', 'mic', 'ear', 'play', 'pause', 'sliders-horizontal']);
   assert.equal(body.match(/<svg/g).length, names.length);
 });
 

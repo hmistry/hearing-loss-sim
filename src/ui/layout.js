@@ -16,6 +16,7 @@ export function layout(copy, icon) {
     .map(([name, glyph]) => `<button type="button" data-testid="sample-${name}">${icon(glyph, 26)}${t(copy.input[name])}</button>`)
     .join('');
   const fileTile = `<button type="button" data-tile="file">${icon('file-audio', 26)}${t(copy.input.file)}</button>`;
+  const recordTile = `<button type="button" data-tile="record">${icon('mic', 26)}${t(copy.input.record)}</button>`;
   const scenes = ['soft', 'normal', 'loud'].map((name) => button(`scene-${name}`, copy.scene[name])).join('');
 
   return `<h1>${t(copy.app.title)}</h1>
@@ -24,8 +25,9 @@ export function layout(copy, icon) {
 <p class="disclaimer" data-testid="disclaimer">${t(copy.app.disclaimer)}</p>
 ${step(1, copy.steps.hearing)}
 ${step(2, copy.steps.sound, `
-<div class="tiles">${tiles}${fileTile}</div>
+<div class="tiles">${tiles}${fileTile}${recordTile}</div>
 <div class="file" data-file></div>
+<div class="record" data-record></div>
 <p class="source" data-testid="source-info" role="status"></p>`)}
 ${step(3, copy.steps.aid)}
 <section class="card stage">
