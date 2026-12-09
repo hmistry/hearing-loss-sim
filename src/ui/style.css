@@ -70,6 +70,7 @@ details[open] > summary.title::after { content: "▴"; }
 .row .go { background: var(--stage); color: var(--card); font-weight: 600; }
 .help { color: var(--mute); font-size: var(--t4); }
 .made { margin: 0; color: var(--mute); font-size: var(--t4); text-align: center; }
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin-top: 4px; color: var(--mute); font-size: var(--t4); }
 @media (max-width: 420px) { .card { padding: 16px; } }
 .tiles button[aria-pressed="true"] { border-color: var(--turq); color: var(--stage); font-weight: 600; }
 .file:empty, .record:empty { display: none; }

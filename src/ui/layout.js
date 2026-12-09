@@ -6,12 +6,11 @@ export const escapeHtml = (text) => text.replaceAll('&', '&amp;').replaceAll('<'
 
 export function layout(copy, icon, meta = { version: '1.0', built: '' }) {
   const t = escapeHtml;
-  const footer = [
-    `<p class="made" data-testid="footer-copyright">${t(copy.app.copyright)}</p>`,
-    `<p class="made" data-testid="footer-version">${t(copy.app.version).replace('{version}', () => t(meta.version))}</p>`,
-    meta.built && `<p class="made" data-testid="footer-built">${t(copy.app.built).replace('{date}', () => t(meta.built))}</p>`,
-    `<p class="made" data-testid="made-note">${t(copy.app.made)}</p>`,
-  ].filter(Boolean).join('\n');
+  // First the made-with-AI note; then one line: copyright on the left, version and build date on the right.
+  const version = `<span data-testid="footer-version">${t(copy.app.version).replace('{version}', () => t(meta.version))}</span>`;
+  const built = meta.built && `<span data-testid="footer-built">${t(copy.app.built).replace('{date}', () => t(meta.built))}</span>`;
+  const footer = `<p class="made" data-testid="made-note">${t(copy.app.made)}</p>
+<div class="foot"><span data-testid="footer-copyright">${t(copy.app.copyright)}</span><span>${[version, built].filter(Boolean).join(', ')}</span></div>`;
   // The instructions name three controls; show those names in bold.
   const how = [copy.play.play, copy.play.original, copy.play.loss]
     .reduce((text, name) => text.replace(t(name), `<b>${t(name)}</b>`), t(copy.app.how));

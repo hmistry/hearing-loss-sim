@@ -144,8 +144,8 @@ interpolation between bands and time constants.
   - AC-1: One column: title "Hearing Loss Simulator", "Hear it their way", instructions, disclaimer,
     then 1 Their hearing, 2 The sound, 3 Hearing aid, Listen, Advanced (collapsed).
   - AC-2: Scene loudness, audiogram editing, aid fit, tinnitus and download are in Advanced.
-  - AC-3: The footer shows "Copyright 2026 Hiren Mistry, Mei Phing Lie", "Version 1.0", "Built {build date}"
-    and "Made with AI. It can have mistakes."
+  - AC-3: The footer's first line is "Made with AI. It can have mistakes."; the second has "© 2026 Hiren
+    Mistry, Mei Phing Lie" on the left and "v1.0, built {build date}" on the right.
 
 ### FR-13: Sound picture
 - Priority: P1 | Tier: high | Feature: profiles

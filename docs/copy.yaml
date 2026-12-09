@@ -3,9 +3,9 @@ app:
   tagline: "Hear it their way"
   how: "Choose a hearing loss, choose a sound, then press Play. Switch between Original and With hearing loss to hear the difference."
   made: "Made with AI. It can have mistakes."
-  copyright: "Copyright 2026 Hiren Mistry, Mei Phing Lie"
-  version: "Version {version}"
-  built: "Built {date}"
+  copyright: "© 2026 Hiren Mistry, Mei Phing Lie"
+  version: "v{version}"
+  built: "built {date}"
   disclaimer: "This is an illustration, not a medical or calibrated measurement. Volume changes the result, and real hearing loss can also make sound unclear."
 steps:
   hearing: "Their hearing"

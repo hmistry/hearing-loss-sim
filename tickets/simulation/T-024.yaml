@@ -6,7 +6,7 @@ size: S
 depends_on:
 - T-018
 status: done
-note: "Footer + copy done; review clean; unit 248, node acc 45, chromium layout+profiles pass"
+note: "Follow-up: footer order changed; made note first, then (c) left and v1.0, built date right (D-030)"
 fr:
 - FR-12
 spec_ref: "tech_spec.md §7 and prod_spec.md FR-12 AC-3"
