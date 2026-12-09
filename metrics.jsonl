@@ -1,3 +1,4 @@
 {"ts":"2026-12-09T02:57:50+00:00","ticket":"T-001","feature":"simulation","tier":"high","size":"M","model":"sonnet","effort":"high","usage_pct":9,"retries":0,"review_cycles":1}
 {"ts":"2026-12-09T03:29:15+00:00","ticket":"T-002","feature":"simulation","tier":"critical","size":"M","model":"sonnet","effort":"high","usage_pct":14,"retries":0,"review_cycles":1}
 {"ts":"2026-12-09T03:41:57+00:00","ticket":"T-003","feature":"simulation","tier":"critical","size":"M","model":"sonnet","effort":"high","usage_pct":20,"retries":0,"review_cycles":1}
+{"ts":"2026-12-09T03:52:21+00:00","ticket":"T-018","feature":"simulation","tier":"med","size":"M","model":"sonnet","effort":"medium","usage_pct":25,"retries":0,"review_cycles":2}

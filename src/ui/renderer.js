@@ -1,28 +1,52 @@
-// Promise interface to the render worker.
-export function createRenderer(worker) {
-  const waiting = new Map();
+// Promise interface to the render worker. One render at a time: a new one, or cancel(), ends the
+// worker, which stops the work and frees its memory.
+export function createRenderer(createWorker) {
+  let worker = null;
+  let job = null;
   let last = 0;
-  let crashed = null;
 
-  worker.onmessage = ({ data: { id, audio, error } }) => {
-    const request = waiting.get(id);
-    waiting.delete(id);
-    if (error) request?.reject(new Error(error));
-    else request?.resolve(audio);
-  };
-  worker.onerror = (event) => {
-    crashed = new Error(event.message || 'worker');
-    for (const { reject } of waiting.values()) reject(crashed);
-    waiting.clear();
-  };
+  function discard() {
+    worker?.terminate();
+    worker = null;
+  }
+
+  function fail(error) {
+    const failed = job;
+    job = null;
+    discard();
+    failed?.reject(error);
+  }
+
+  function cancel() {
+    if (job) fail(new Error('cancelled'));
+  }
+
+  function spawn() {
+    const next = createWorker();
+    next.onmessage = ({ data: { id, audio, progress, error } }) => {
+      if (id !== job?.id) return;
+      if (progress !== undefined) {
+        job.onProgress(progress);
+        return;
+      }
+      const { resolve, reject } = job;
+      job = null;
+      if (error) reject(new Error(error));
+      else resolve(audio);
+    };
+    next.onerror = (event) => fail(new Error(event.message || 'worker'));
+    return next;
+  }
 
   return {
-    render(source, settings, mode) {
-      if (crashed) return Promise.reject(crashed);
+    cancel,
+    render(source, settings, mode, onProgress = () => {}) {
+      cancel();
       return new Promise((resolve, reject) => {
         const id = ++last;
-        waiting.set(id, { resolve, reject });
+        worker ??= spawn();
         worker.postMessage({ id, source, settings, mode });
+        job = { id, resolve, reject, onProgress };
       });
     },
   };

@@ -34,8 +34,9 @@ test('TC-133 T-018#AC-1 Advanced is a collapsed details; existing controls are i
   assert.match(details, /data-testid="advanced"/);
   assert.doesNotMatch(details, /\sopen\b/);
   const ids = [...body.matchAll(/data-testid="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['disclaimer', 'sample-voice', 'play', 'mode-original',
-    'mode-processed', 'error', 'advanced', 'made-note']);
+  assert.deepEqual(ids, ['disclaimer', 'sample-voice', 'meter', 'play', 'mode-original',
+    'mode-processed', 'stop', 'volume', 'busy', 'cancel', 'quiet-note', 'error', 'advanced',
+    'scene-soft', 'scene-normal', 'scene-loud', 'made-note']);
 });
 
 test('TC-134 T-018#AC-2 Latin woff2 fonts and licence texts are embedded; nothing external', () => {
@@ -53,7 +54,7 @@ test('TC-134 T-018#AC-2 Latin woff2 fonts and licence texts are embedded; nothin
 
 test('TC-134 T-018#AC-2 only the used icons are inlined', () => {
   const names = [...body.matchAll(/data-icon="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(names, ['audio-lines', 'ear', 'play', 'square', 'sliders-horizontal']);
+  assert.deepEqual(names, ['audio-lines', 'ear', 'play', 'pause', 'sliders-horizontal']);
   assert.equal(body.match(/<svg/g).length, names.length);
 });
 

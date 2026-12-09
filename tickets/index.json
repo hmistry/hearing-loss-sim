@@ -10,11 +10,11 @@
   },
   "status": {
    "doing": 1,
-   "done": 3,
-   "todo": 14
+   "done": 4,
+   "todo": 13
   }
  },
- "generated": "2026-12-09T03:41:58Z",
+ "generated": "2026-12-09T03:52:24Z",
  "tickets": [
   {
    "depends_on": [],
@@ -58,7 +58,7 @@
    "id": "T-004",
    "path": "tickets/simulation/T-004.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "critical",
    "title": "Complete the player"
   },
@@ -227,7 +227,7 @@
    "id": "T-018",
    "path": "tickets/simulation/T-018.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "med",
    "title": "Apply the visual design and page layout"
   }

@@ -10,7 +10,8 @@ export function layout(copy, icon) {
   const step = (n, heading, content = '') => `<section class="card">
 <h2 class="title">${title(n, heading)}</h2>${content}
 </section>`;
-  const button = (testid, text) => `<button type="button" data-testid="${testid}">${t(text)}</button>`;
+  const button = (testid, text, attrs = '') => `<button type="button" data-testid="${testid}"${attrs}>${t(text)}</button>`;
+  const scenes = ['soft', 'normal', 'loud'].map((name) => button(`scene-${name}`, copy.scene[name])).join('');
 
   return `<h1>${t(copy.app.title)}</h1>
 <p class="tagline">${t(copy.app.tagline)}</p>
@@ -22,12 +23,22 @@ ${step(2, copy.steps.sound, `
 ${step(3, copy.steps.aid)}
 <section class="card stage">
 <h2 class="title">${title(icon('ear', 16), copy.steps.listen)}</h2>
-<button type="button" class="play" data-testid="play" aria-label="${t(copy.play.play)}">${icon('play', 32)}${icon('square', 28)}</button>
+<p class="now" data-now></p>
+<div class="meter" data-testid="meter" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
+<button type="button" class="play" data-testid="play" aria-label="${t(copy.play.play)}">${icon('play', 32)}${icon('pause', 32)}</button>
 <div class="seg">${button('mode-original', copy.play.original)}${button('mode-processed', copy.play.loss)}</div>
+<div class="controls">${button('stop', copy.play.stop, ' class="pill"')}
+<label class="vol">${t(copy.play.volume)}<input type="range" data-testid="volume" min="0" max="1" step="0.01" value="0.25" autocomplete="off"></label></div>
+<div class="status">
+<div class="busy" data-testid="busy" hidden><span role="status">${t(copy.play.processing)}</span><progress max="1" aria-label="${t(copy.play.processing)}"></progress>${button('cancel', copy.play.cancel, ' class="pill"')}</div>
+<p data-testid="quiet-note" role="status" hidden>${t(copy.play.quiet)}</p>
+</div>
 <p class="error" data-testid="error" role="alert" hidden></p>
 </section>
 <details class="card" data-testid="advanced">
 <summary class="title">${title(icon('sliders-horizontal', 16), copy.steps.advanced)}</summary>
+<h3 id="scene-label">${t(copy.scene.label)}</h3>
+<div class="seg" role="group" aria-labelledby="scene-label">${scenes}</div>
 </details>
 <p class="made" data-testid="made-note">${t(copy.app.made)}</p>`;
 }

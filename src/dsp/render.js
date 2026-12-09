@@ -3,7 +3,7 @@ import { simulateLoss } from './loss.js';
 import { limit } from './safety.js';
 
 const MODES = ['original', 'loss'];
-const LOSS_SHARE = 0.9; // the rest of the progress bar is the limiter
+export const LOSS_SHARE = 0.9; // the rest of the progress bar is the limiter, which reports nothing
 
 // Every returned buffer is limit() output.
 export function render(source, settings, mode, onProgress = () => {}) {

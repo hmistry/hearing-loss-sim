@@ -1,17 +1,26 @@
 // Page entry. __COPY__ (docs/copy.yaml) and __WORKER__ (worker script) are filled in by scripts/build.mjs.
 import { makeSample } from '../dsp/samples.js';
 import { initialSettings } from '../core/state.js';
+import { LOSS_SHARE } from '../dsp/render.js';
 import { createRenderer } from './renderer.js';
 import { createPlayer } from './player.js';
-import { createController } from './controller.js';
+import { createController, errorCode } from './controller.js';
 
 const copy = __COPY__;
 
 const find = (testid) => document.querySelector(`[data-testid="${testid}"]`);
 const voice = find('sample-voice');
 const buttons = { original: find('mode-original'), loss: find('mode-processed') };
+const scenes = { 50: find('scene-soft'), 65: find('scene-normal'), 80: find('scene-loud') };
 const play = find('play');
+const volume = find('volume');
+const meter = find('meter');
+const busy = find('busy');
+const progress = busy.querySelector('progress');
+const quietNote = find('quiet-note');
+const now = document.querySelector('[data-now]');
 const error = find('error');
+const nowPlaying = { original: copy.play.now_original, loss: copy.play.now_loss };
 
 function fail(code) {
   error.dataset.code = code;
@@ -21,41 +30,72 @@ function fail(code) {
 
 function start() {
   const url = URL.createObjectURL(new Blob([__WORKER__], { type: 'text/javascript' }));
-  const renderer = createRenderer(new Worker(url));
+  const renderer = createRenderer(() => new Worker(url));
   let controller = null;
-  const update = () => {
-    play.dataset.playing = String(controller.active());
-    play.setAttribute('aria-label', controller.active() ? copy.play.stop : copy.play.play);
-    for (const [mode, button] of Object.entries(buttons)) {
-      button.setAttribute('aria-pressed', String(controller.mode() === mode));
-    }
-  };
+  let metering = false;
   const player = createPlayer({
     createContext: () => new AudioContext({ sampleRate: 48000 }),
-    onEnded: () => update(),
+    onEnded: () => controller.ended(),
   });
+  const animate = () => {
+    metering = player.state().playing;
+    meter.style.setProperty('--level', player.level());
+    if (metering) requestAnimationFrame(animate);
+  };
+  const update = () => {
+    const { playing, mode } = controller.playback();
+    play.dataset.playing = String(controller.active());
+    play.setAttribute('aria-label', controller.active() ? copy.play.pause : copy.play.play);
+    for (const [name, button] of Object.entries(buttons)) {
+      button.setAttribute('aria-pressed', String(controller.mode() === name));
+    }
+    for (const [spl, button] of Object.entries(scenes)) {
+      button.setAttribute('aria-pressed', String(controller.scene() === Number(spl)));
+    }
+    now.textContent = playing ? nowPlaying[mode] : '';
+    busy.hidden = !controller.busy();
+    if (busy.hidden) progress.removeAttribute('value');
+    quietNote.hidden = !controller.quiet();
+    if (!metering) animate();
+  };
   controller = createController({
     render: renderer.render,
+    cancelRender: renderer.cancel,
     player,
     settings: initialSettings(),
     onChange: update,
-    onError: () => fail('generic'),
+    // Past the loss stage nothing is reported, so the bar shows activity without a value.
+    onProgress: (fraction) => {
+      if (fraction > 0 && fraction < LOSS_SHARE) progress.value = fraction;
+      else progress.removeAttribute('value');
+    },
+    onError: (e) => fail(errorCode(e)),
   });
   // A click that cannot start audio must say so rather than do nothing.
   const guarded = (action) => () => {
     error.hidden = true;
     try {
       action();
-    } catch {
-      fail('generic');
+    } catch (e) {
+      fail(errorCode(e));
     }
   };
   const loadVoice = () => controller.load(makeSample('voice'));
   voice.addEventListener('click', guarded(loadVoice));
   play.addEventListener('click', guarded(() => controller.togglePlay()));
+  find('stop').addEventListener('click', guarded(() => controller.stop()));
+  find('cancel').addEventListener('click', guarded(() => {
+    controller.stop();
+    play.focus(); // the button that had focus is gone
+  }));
   for (const [mode, button] of Object.entries(buttons)) {
     button.addEventListener('click', guarded(() => controller.setMode(mode)));
   }
+  for (const [spl, button] of Object.entries(scenes)) {
+    button.addEventListener('click', guarded(() => controller.setScene(Number(spl))));
+  }
+  volume.value = String(controller.playback().volume);
+  volume.addEventListener('input', () => controller.setVolume(Number(volume.value)));
   loadVoice();
   Object.defineProperty(window, '__hearingSim', { value: controller.inspector() });
 }

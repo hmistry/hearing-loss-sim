@@ -32,11 +32,27 @@ h1 { margin: 0; color: var(--accent); font-size: var(--t1); line-height: 1.15; }
 .stage .n { background: var(--veil); color: var(--aqua); }
 .play { display: grid; place-items: center; width: 92px; height: 92px; margin: 0 auto 12px; background: var(--aqua); border: 0; border-radius: 50%; color: var(--stage); }
 .play svg { fill: currentColor; }
-.play [data-icon="square"], .play[data-playing="true"] [data-icon="play"] { display: none; }
-.play[data-playing="true"] [data-icon="square"] { display: block; }
-.seg { display: flex; gap: 4px; padding: 4px; background: var(--veil); border-radius: 99px; }
+.play [data-icon="pause"], .play[data-playing="true"] [data-icon="play"] { display: none; }
+.play[data-playing="true"] [data-icon="pause"] { display: block; }
+.seg { display: flex; gap: 4px; padding: 4px; background: var(--soft); border-radius: 99px; }
+.stage .seg { background: var(--veil); }
 .seg button { flex: 1; padding: 6px 8px; background: none; border: 0; border-radius: 99px; }
-.seg button[aria-pressed="true"] { background: var(--card); color: var(--stage); font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--card); box-shadow: 0 2px 8px -2px var(--shade); color: var(--stage); font-weight: 600; }
+.now { min-height: 24px; margin: 0; }
+.meter { --level: 0; display: flex; align-items: center; justify-content: center; gap: 3px; height: 48px; margin-bottom: 12px; color: var(--aqua); }
+.meter i { --k: 1; width: 4px; height: calc(6px + var(--level) * var(--k) * 40px); background: currentColor; border-radius: 2px; }
+.meter i:nth-child(3n) { --k: .5; }
+.meter i:nth-child(3n+1) { --k: .75; }
+.meter i:nth-child(4n) { --k: .9; }
+.controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.pill { flex: none; padding: 6px 16px; background: var(--veil); border: 0; border-radius: 99px; }
+.vol { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; font-size: var(--t4); }
+.vol input { flex: 1; min-width: 0; min-height: 44px; accent-color: var(--aqua); }
+.status { min-height: 44px; margin-top: 8px; }
+.status p { margin: 0; font-size: var(--t4); }
+.busy { display: flex; align-items: center; gap: 10px; font-size: var(--t4); }
+.busy progress { flex: 1; min-width: 0; accent-color: var(--aqua); }
+h3 { margin: 16px 0 8px; font-size: var(--t3); font-weight: 600; }
 summary.title { min-height: 44px; margin: -6px 0; cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 summary.title::after { content: "▾"; margin-left: auto; }

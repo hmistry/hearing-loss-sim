@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T03:41:58Z
+Generated: 2026-12-09T03:52:24Z
 
 ## audio-input
 
@@ -46,6 +46,6 @@ Generated: 2026-12-09T03:41:58Z
 | T-001 | Implement constants, scene scaling and hearing loss DSP | high | M | done | N/A |
 | T-002 | Implement limiter and render chain | critical | M | done | T-001 |
 | T-003 | Build the walking skeleton page | critical | M | done | T-002 |
-| T-004 | Complete the player | critical | M | todo | T-018 |
+| T-004 | Complete the player | critical | M | doing | T-018 |
 | T-005 | Add sound setup and safety notices | critical | S | todo | T-004 |
-| T-018 | Apply the visual design and page layout | med | M | doing | T-003 |
+| T-018 | Apply the visual design and page layout | med | M | done | T-003 |

@@ -22,6 +22,7 @@ function fakeWorker() {
     postMessage(message) {
       queue.push(structuredClone(message));
     },
+    terminate() {},
     async flush() {
       while (queue.length) {
         scope.postMessage = (data) => worker.onmessage({ data: structuredClone(data) });
@@ -47,7 +48,8 @@ function fakeContext() {
       return Promise.resolve();
     },
     createGain() {
-      const node = { gain: { value: 1 }, to: null, connect(to) { node.to = to; } };
+      const gain = { value: 1, cancelScheduledValues() {}, setValueAtTime() {}, linearRampToValueAtTime() {} };
+      const node = { gain, to: null, connect(to) { node.to = to; }, disconnect() { node.to = null; } };
       context.gains.push(node);
       return node;
     },
@@ -76,7 +78,7 @@ function setup({ worker = fakeWorker() } = {}) {
   const errors = [];
   let controller = null;
   const player = createPlayer({ createContext: () => context, onEnded: () => {} });
-  const renderer = createRenderer(worker);
+  const renderer = createRenderer(() => worker);
   controller = createController({
     render: renderer.render, player, settings: initialSettings(), onError: (e) => errors.push(e),
   });
@@ -110,8 +112,9 @@ test('TC-049 T-003#AC-2 play sends render(loss) to the output at gain 0.25 squar
   const [source] = context.sources;
   assertPlays(source, 'loss');
   assert.equal(source.started, true);
-  assert.equal(context.gains.length, 1);
-  assert.equal(source.to, context.gains[0], 'source goes through the volume gain');
+  assert.equal(context.gains.length, 2);
+  assert.equal(source.to, context.gains[1], 'source goes through its fade gain');
+  assert.equal(source.to.to, context.gains[0], 'then through the volume gain');
   assert.equal(context.gains[0].to, context.destination);
   assert.equal(context.gains[0].gain.value, 0.0625);
   context.currentTime = 1.5;
@@ -237,11 +240,13 @@ test('TC-049 T-003#AC-2 edge: a failed switch stops the old audio', async () => 
 
 test('TC-049 T-003#AC-2 edge: a crashed worker rejects waiting and later renders', async () => {
   const worker = fakeWorker();
-  const renderer = createRenderer(worker);
+  const renderer = createRenderer(() => worker);
   const waiting = renderer.render(makeSample('voice'), initialSettings(), 'loss');
   worker.onerror({ message: 'blocked' });
   await assert.rejects(waiting);
-  await assert.rejects(renderer.render(makeSample('voice'), initialSettings(), 'loss'));
+  const later = renderer.render(makeSample('voice'), initialSettings(), 'loss');
+  worker.onerror({ message: 'blocked' });
+  await assert.rejects(later);
 });
 
 test('TC-049 T-003#AC-2 edge: empty audio starts no source', () => {

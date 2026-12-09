@@ -5,7 +5,7 @@ tier: critical
 size: M
 depends_on:
 - T-018
-status: todo
+status: doing
 note: "5-min render peaks ~1 GB (T-002 review); cap buffers/cache. Limiter has no progress (last 10%)."
 fr:
 - FR-6

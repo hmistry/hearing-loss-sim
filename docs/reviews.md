@@ -3,3 +3,6 @@
 | T-001 | high | 1 | 1 | approved | N/A |
 | T-002 | critical | 2 | 1 | approved | N/A |
 | T-003 | critical | 2 | 1 | approved | N/A |
+| T-018 | med | 1 | 2 | approved | 3 fixed (see below) |
+
+- T-018: error off-screen at 360 px; faint focus ring; duplicated escapeHtml (all fixed).
