@@ -10,10 +10,11 @@
   },
   "status": {
    "doing": 1,
-   "todo": 17
+   "done": 1,
+   "todo": 16
   }
  },
- "generated": "2026-12-09T02:53:35Z",
+ "generated": "2026-12-09T02:57:50Z",
  "tickets": [
   {
    "depends_on": [],
@@ -21,7 +22,7 @@
    "id": "T-001",
    "path": "tickets/simulation/T-001.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "high",
    "title": "Implement constants, scene scaling and hearing loss DSP"
   },
@@ -33,7 +34,7 @@
    "id": "T-002",
    "path": "tickets/simulation/T-002.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "critical",
    "title": "Implement limiter and render chain"
   },

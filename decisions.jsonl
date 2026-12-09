@@ -4,3 +4,4 @@
 {"id":"D-004","ts":"2026-12-08T19:47","feature":"N/A","step":"spec_tests","tier":"high","tags":[],"decision":"Per-band flat gain (no interpolation); profile change refits aid gains; Original is scene-scaled","why":"prototype 0.01 dB; reviews"}
 {"id":"D-005","ts":"2026-12-08T20:03","feature":"N/A","step":"tickets","tier":"high","tags":[],"decision":"Order: simulation, audio-input, profiles, audiogram, hearing-aid, extras","why":"skeleton first, then priority, tier"}
 {"id":"D-006","ts":"2026-12-09T01:48","feature":"N/A","step":"prd","tier":"high","tags":[],"decision":"PRD/spec v2 from mockups/v5: sound picture FR-13, new layout, link ears replaces copy, colors 18","why":"user design review"}
+{"id":"D-007","ts":"2026-12-09T03:27","feature":"N/A","step":"build","tier":"critical","tags":["T-002","spec"],"decision":"limiter gain is linked across ears","why":"user choice: keeps left/right balance true"}

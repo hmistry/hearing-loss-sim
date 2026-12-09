@@ -4,7 +4,7 @@ feature: simulation
 tier: high
 size: M
 depends_on: []
-status: doing
+status: done
 note: ''
 fr:
 - FR-5

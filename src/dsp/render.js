@@ -1,0 +1,17 @@
+import { scaleToScene } from './level.js';
+import { simulateLoss } from './loss.js';
+import { limit } from './safety.js';
+
+const MODES = ['original', 'loss'];
+const LOSS_SHARE = 0.9; // the rest of the progress bar is the limiter
+
+// Every returned buffer is limit() output.
+export function render(source, settings, mode, onProgress = () => {}) {
+  if (!MODES.includes(mode)) throw new RangeError(`mode ${mode}`);
+  onProgress(0);
+  let audio = scaleToScene(source, settings.scene);
+  if (mode === 'loss') audio = simulateLoss(audio, settings.ears, (f) => onProgress(f * LOSS_SHARE));
+  const out = limit(audio);
+  onProgress(1);
+  return out;
+}

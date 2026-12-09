@@ -5,6 +5,7 @@ const N = 2048;
 const HOP = 512;
 const MAX_T = 90;
 const TOP_HL = 100;
+const PROGRESS_FRAMES = 100;
 const WINDOW = Float64Array.from({ length: N }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N));
 const WINDOW_POWER = WINDOW.reduce((sum, w) => sum + w * w, 0);
 // Summed w² of the overlapping windows: the same at every sample.
@@ -55,8 +56,11 @@ export function lossOutputHL(L, T) {
   return ((L - Tc) * TOP_HL) / (TOP_HL - Tc);
 }
 
-function simulateEar(x, thresholds) {
-  if (thresholds.every((t) => t <= 0)) return x.slice();
+const noLoss = (thresholds) => thresholds.every((t) => t <= 0);
+const frameCount = (length) => Math.ceil((length + N - HOP) / HOP);
+
+function simulateEar(x, thresholds, onFrame) {
+  if (noLoss(thresholds)) return x.slice();
   const out = new Float32Array(x.length);
   const re = new Float64Array(N);
   const im = new Float64Array(N);
@@ -92,15 +96,26 @@ function simulateEar(x, thresholds) {
     fft(im, re);
     const end = Math.min(N, x.length - start);
     for (let j = Math.max(0, -start); j < end; j++) out[start + j] += (re[j] * WINDOW[j]) / (N * OVERLAP);
+    onFrame();
   }
   return out;
 }
 
-export function simulateLoss(audio, { left, right }) {
+export function simulateLoss(audio, { left, right }, onProgress = () => {}) {
   for (const t of [left, right]) {
     if (t?.length !== BANDS.length || !Array.prototype.every.call(t, Number.isFinite)) {
       throw new RangeError('thresholds');
     }
   }
-  return { left: simulateEar(audio.left, left), right: simulateEar(audio.right, right), sampleRate: audio.sampleRate };
+  const total = [[audio.left, left], [audio.right, right]]
+    .reduce((sum, [x, t]) => sum + (noLoss(t) ? 0 : frameCount(x.length)), 0);
+  let done = 0;
+  const onFrame = () => {
+    if (++done % PROGRESS_FRAMES === 0) onProgress(done / total);
+  };
+  return {
+    left: simulateEar(audio.left, left, onFrame),
+    right: simulateEar(audio.right, right, onFrame),
+    sampleRate: audio.sampleRate,
+  };
 }

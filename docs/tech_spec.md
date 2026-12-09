@@ -50,7 +50,7 @@ src/dsp/level.js
 src/dsp/loss.js
 - `lossOutputHL(L, T) → number | -Infinity`: Tc = min(T,90). Tc ≤ 0 or L ≥ 100: L. L ≤ Tc: -Infinity.
   Else (L−Tc)·100/(100−Tc).
-- `simulateLoss(audio, {left, right}) → Audio` (same length). STFT 2048, hop 512, periodic Hann for
+- `simulateLoss(audio, {left, right}, onProgress?) → Audio` (same length). STFT 2048, hop 512, periodic Hann for
   analysis and synthesis, overlap-add divided by summed w². Bins belong to the band whose edges (geometric
   means of neighbours) hold them; ends extend to 0 and 24 kHz. One level and one gain per band, no
   interpolation: P_b = Σ|X_k|² (non-DC, non-Nyquist bins ×2) / (N·Σw²), smoothed (attack 5 ms, release
@@ -69,7 +69,7 @@ src/dsp/aid.js
 src/dsp/safety.js
 - `limit(audio) → Audio`: non-finite samples become 0; hard clamp to ±0.891 (-1 dBFS); then gain
   reduction, ramped in ahead of the loud part, so that every 6000-sample window at any offset has RMS
-  ≤ -10 dBFS (+0.01 dB) per channel. Shorter audio counts as one window. Quieter audio is unchanged.
+  ≤ -10 dBFS (+0.01 dB) per channel. One gain curve for both channels (the louder one sets it). Shorter audio counts as one window. Quieter audio is unchanged.
 - `addTinnitus(audio, {freq, levelDb, ear}) → Audio`: sine with peak levelDb dBFS. levelDb is clamped to
   -60..-20 and freq to 1000..10000.
 

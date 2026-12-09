@@ -5,7 +5,7 @@ tier: critical
 size: M
 depends_on:
 - T-001
-status: todo
+status: doing
 note: ''
 fr:
 - FR-7
