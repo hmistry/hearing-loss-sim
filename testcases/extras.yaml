@@ -120,3 +120,45 @@ cases:
   - T-026#AC-1
   status: todo
   title: Given a selected mode, when exported, then original, then loss or aided per the aid setting, joined with a 3 s gap
+- id: TC-163
+  tier: high
+  type: unit
+  traces_to:
+  - T-034#AC-1
+  status: todo
+  title: Given tinnitus on, when shown, then pitch and level are sliders showing their value, the ear is a three-button selector and values stay in range
+- id: TC-164
+  tier: high
+  type: unit
+  traces_to:
+  - T-034#AC-2
+  status: todo
+  title: Given a tinnitus slider or ear change, when released, then the setting changes once and audio re-renders once
+- id: TC-165
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-034#AC-1
+  status: todo
+  title: Given tinnitus, when a pitch or level slider is moved, then its value shows and the setting stays within range
+- id: TC-166
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-034#AC-2
+  status: todo
+  title: Given the ear selector, when a button is pressed, then the tone is in that ear only
+- id: TC-167
+  tier: med
+  type: unit
+  traces_to:
+  - T-035#AC-1
+  status: todo
+  title: Given changed tinnitus settings, when reset, then defaults return and tinnitus stays on
+- id: TC-168
+  tier: med
+  type: acceptance
+  traces_to:
+  - T-035#AC-1
+  status: todo
+  title: Given changed tinnitus pitch, level and ear, when Reset is pressed, then sliders and pills show the defaults

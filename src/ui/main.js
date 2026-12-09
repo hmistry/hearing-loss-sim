@@ -44,13 +44,24 @@ const capNote = find('cap-note');
 const aidButtons = { false: find('aid-off'), true: find('aid-on') };
 const aidGains = BANDS.map((hz) => find(`aid-gain-${hz}`));
 const aidReadouts = BANDS.map((hz) => find(`aid-gain-value-${hz}`));
-const sliding = new Set(); // aid sliders being dragged or stepped: a redraw leaves them alone
-const aidRatio = find('aid-ratio');
+const sliding = new Set(); // aid and tinnitus sliders being dragged or stepped: a redraw leaves them alone
+const ratioButtons = Object.fromEntries([1, 2, 3].map((n) => [n, find(`aid-ratio-${n}`)]));
 const tinnitus = find('tinnitus');
 const tinnitusBox = document.querySelector('[data-tinnitus]');
-const tinnitusPitch = find('tinnitus-pitch');
-const tinnitusLevel = find('tinnitus-level');
-const tinnitusEar = find('tinnitus-ear');
+const tinnitusSlider = {
+  pitch: { input: find('tinnitus-pitch'), readout: find('tinnitus-pitch-value'), text: (hz) => copy.extras.pitch_value.replace('{hz}', hz) },
+  level: { input: find('tinnitus-level'), readout: find('tinnitus-level-value'), text: (db) => copy.extras.level_value.replace('{db}', db) },
+};
+const tinnitusEars = Object.fromEntries(['left', 'right', 'both'].map((ear) => [ear, find(`tinnitus-ear-${ear}`)]));
+// The readout follows the thumb; it is also what a screen reader speaks.
+const readTinnitus = ({ input, readout, text }) => {
+  readout.textContent = text(input.value);
+  input.setAttribute('aria-valuetext', readout.textContent);
+};
+const showTinnitus = (slider, value) => {
+  slider.input.value = String(value);
+  readTinnitus(slider);
+};
 const bandInputs = BANDS.map((hz) => find(`band-${hz}`));
 const soundList = document.querySelector('[data-list]');
 const lingNote = document.querySelector('[data-ling]');
@@ -161,12 +172,12 @@ function start() {
     aidGains.forEach((input, i) => {
       if (!sliding.has(i)) showGain(input, aidReadouts[i], aid.gains[i]);
     });
-    aidRatio.value = String(nearestRatio(aid.ratio));
+    for (const n of [1, 2, 3]) ratioButtons[n].setAttribute('aria-pressed', String(n === nearestRatio(aid.ratio)));
     tinnitus.checked = settings.tinnitus.enabled;
     tinnitusBox.hidden = !settings.tinnitus.enabled;
-    if (tinnitusPitch !== document.activeElement) tinnitusPitch.value = String(settings.tinnitus.freq);
-    if (tinnitusLevel !== document.activeElement) tinnitusLevel.value = String(settings.tinnitus.levelDb);
-    tinnitusEar.value = settings.tinnitus.ear;
+    if (!sliding.has('pitch')) showTinnitus(tinnitusSlider.pitch, settings.tinnitus.freq);
+    if (!sliding.has('level')) showTinnitus(tinnitusSlider.level, settings.tinnitus.levelDb);
+    for (const ear of ['left', 'right', 'both']) tinnitusEars[ear].setAttribute('aria-pressed', String(ear === settings.tinnitus.ear));
     const measured = Math.round(audiogram.clientWidth);
     const shown = pending ? setThreshold(settings, selectedEar, pending.band, pending.value) : settings;
     const band = pending?.band ?? cursorBand;
@@ -575,11 +586,28 @@ function start() {
     // 'change' of a normal release has had its turn.
     for (const end of ['pointerup', 'pointercancel']) input.addEventListener(end, () => setTimeout(() => sliding.delete(i), 0));
   });
-  aidRatio.addEventListener('change', commitNumber(aidRatio, (v) => controller.setAidRatio(selectedEar, Number(v)), () => String(nearestRatio(settings().aid[selectedEar].ratio))));
+  for (const n of [1, 2, 3]) ratioButtons[n].addEventListener('click', guarded(() => controller.setAidRatio(selectedEar, n)));
   tinnitus.addEventListener('change', guarded(() => controller.setTinnitusEnabled(tinnitus.checked)));
-  tinnitusEar.addEventListener('change', guarded(() => controller.setTinnitusEar(tinnitusEar.value)));
-  tinnitusPitch.addEventListener('change', commitNumber(tinnitusPitch, (v) => controller.setTinnitusFreq(v), () => String(settings().tinnitus.freq)));
-  tinnitusLevel.addEventListener('change', commitNumber(tinnitusLevel, (v) => controller.setTinnitusLevel(v), () => String(settings().tinnitus.levelDb)));
+  for (const ear of ['left', 'right', 'both']) tinnitusEars[ear].addEventListener('click', guarded(() => controller.setTinnitusEar(ear)));
+  // Like the aid sliders: the readout is live, the setting (and the audio) changes on release or a keyboard step.
+  const tinnitusSliders = [
+    ['pitch', (v) => controller.setTinnitusFreq(v), () => settings().tinnitus.freq],
+    ['level', (v) => controller.setTinnitusLevel(v), () => settings().tinnitus.levelDb],
+  ];
+  for (const [key, apply, stored] of tinnitusSliders) {
+    const slider = tinnitusSlider[key];
+    slider.input.addEventListener('input', () => {
+      sliding.add(key);
+      readTinnitus(slider);
+    });
+    const commit = commitNumber(slider.input, apply, stored, (value) => showTinnitus(slider, value));
+    slider.input.addEventListener('change', () => {
+      sliding.delete(key);
+      commit();
+    });
+    slider.input.addEventListener('blur', () => sliding.delete(key));
+    for (const end of ['pointerup', 'pointercancel']) slider.input.addEventListener(end, () => setTimeout(() => sliding.delete(key), 0));
+  }
   find('aid-reset').addEventListener('click', guarded(() => controller.resetAid()));
   for (const name of ['age', 'noise']) kinds[name].addEventListener('click', guarded(() => controller.selectProfile(name)));
   kinds.overall.addEventListener('click', guarded(() => controller.selectProfile(STEPS[Number(severity.value)])));

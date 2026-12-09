@@ -1,0 +1,31 @@
+id: T-034
+title: Tinnitus sliders and ear selector like mockup v5
+feature: extras
+tier: high
+size: M
+depends_on:
+- T-031
+status: done
+note: "Built with D-033; node 355, chromium+webkit 47 pass; review: no must-fix"
+fr:
+- FR-11
+spec_ref: "prod_spec.md FR-11 AC-1; tech_spec safety.js addTinnitus; mockups/v5"
+description: 'Pitch (1000 to 10000 Hz, step 100) and Level (-60 to -20 dB) become range sliders in the accent
+  colour with the current value shown beside the label (e.g. 4000 Hz, -45 dB); the ear select becomes a
+  three-button pill selector (Left, Right, Both ears). Limits and defaults are unchanged: -20 dBFS ceiling,
+  default 4000 Hz, -45, both. Settings apply on release.'
+acceptance:
+- id: AC-1
+  text: Given tinnitus on, when shown, then pitch and level are sliders showing their value, the ear is
+    a three-button selector, and values stay within 1000 to 10000 Hz and -60 to -20
+- id: AC-2
+  text: Given a slider or ear change, when released, then the tinnitus setting changes and audio is
+    re-rendered once
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+- 'edge: range bounds, ear switch, enabled off hides the controls'
+technical_notes: 'Locked extras specs type values and select the ear (tinnitus-pitch, tinnitus-level, tinnitus-ear):
+  acceptance agent rewrites TC-030/031/108/109/111/112 helpers for sliders; out-of-range typed entry
+  becomes clamping by the slider range. Keep testids; add tinnitus-pitch-value, tinnitus-level-value and
+  tinnitus-ear-{left,right,both}.'
+out_of_scope: Tone synthesis and the limiter.

@@ -166,8 +166,9 @@ async function editCases() {
   let s = state.setLinkEars(state.selectProfile(state.initialSettings(), 'moderate'), false);
   s = state.setAidEnabled(s, true);
   const fit = nalrGains(s.ears.left);
-  assertClose(s.aid.left.gains, fit, 1e-6, 'automatic fit left');
-  assertClose(s.aid.right.gains, nalrGains(s.ears.right), 1e-6, 'automatic fit right');
+  assertClose(s.aid.left.gains, fit, 0.5, 'automatic fit left');
+  assert.deepEqual(s.aid.left.gains.map(Math.round), s.aid.left.gains, 'whole dB');
+  assertClose(s.aid.right.gains, nalrGains(s.ears.right), 0.5, 'automatic fit right');
   assert.equal(s.aid.left.ratio, 1, 'default ratio 1');
   // In-range edits apply to the chosen ear only.
   const b = BANDS.indexOf(2000);
@@ -180,14 +181,14 @@ async function editCases() {
   assert.equal(state.setAidGain(s, 'left', b, 0).aid.left.gains[b], 0);
   assert.equal(state.setAidGain(s, 'left', b, 50).aid.left.gains[b], 50);
   assert.equal(state.setAidRatio(s, 'left', 3).aid.left.ratio, 3);
-  assert.equal(s.aid.left.gains[b], fit[b], 'input not mutated');
+  assert.equal(s.aid.left.gains[b], Math.round(fit[b]), 'input not mutated');
   // Reset restores the automatic fit (gains and ratio).
   const r = state.resetAid(e);
-  assertClose(r.aid.left.gains, fit, 1e-6, 'reset gains');
+  assertClose(r.aid.left.gains, fit, 0.5, 'reset gains');
   assert.equal(r.aid.left.ratio, 1, 'reset ratio');
   // A threshold change refits and drops edits.
   const refit = state.setThreshold(e, 'left', b, 80);
-  assertClose(refit.aid.left.gains, nalrGains(refit.ears.left), 1e-6, 'refit after threshold change');
+  assertClose(refit.aid.left.gains, nalrGains(refit.ears.left), 0.5, 'refit after threshold change');
 }
 test('TC-027 gain and ratio edits apply within limits and reset restores the fit', editCases);
 test('TC-101 aid edits commit within limits and reset restores the automatic fit (T-013#AC-1)', editCases);
@@ -214,7 +215,7 @@ test('TC-102 aid edit edge: out-of-range gain/ratio are rejected or clamped, nev
   const edited = state.setAidGain(s, 'left', b, 1);
   const { nalrGains } = await src('dsp/aid.js');
   const p = state.selectProfile(edited, 'mild');
-  assertClose(p.aid.left.gains, nalrGains(p.ears.left), 1e-6, 'profile change refits');
+  assertClose(p.aid.left.gains, nalrGains(p.ears.left), 0.5, 'profile change refits');
 });
 
 test('TC-028 maximum gain with a loud scene stays within the FR-7 limits', async () => {

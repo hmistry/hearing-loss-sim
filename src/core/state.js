@@ -2,8 +2,8 @@ import { BANDS, PRESETS } from '../dsp/constants.js';
 import { nalrGains } from '../dsp/aid.js';
 import { TINNITUS_MIN_DB, TINNITUS_MAX_DB, TINNITUS_MIN_HZ, TINNITUS_MAX_HZ } from '../dsp/safety.js';
 
-// Aid gains follow nalrGains of the ears until edited; ratio is the user's and is kept when the gains refit.
-const fitted = (thresholds, ratio = 1) => ({ gains: nalrGains(thresholds), ratio });
+// Aid gains follow nalrGains of the ears, rounded to whole dB, until edited; ratio is the user's and is kept when the gains refit.
+const fitted = (thresholds, ratio = 1) => ({ gains: nalrGains(thresholds).map(Math.round), ratio });
 const refit = (settings) => ({
   ...settings,
   aid: {

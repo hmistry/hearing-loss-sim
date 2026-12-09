@@ -194,3 +194,31 @@ cases:
   - T-030#AC-2
   status: todo
   title: Given Compression, when changed, then the ratio is 1, 2 or 3 for the selected ear and Reset restores the fit and ratio 1
+- id: TC-158
+  tier: high
+  type: unit
+  traces_to:
+  - T-032#AC-1
+  status: todo
+  title: Given any audiogram, when the aid is fitted or reset, then every band gain is a whole number from 0 to 50 dB
+- id: TC-159
+  tier: high
+  type: unit
+  traces_to:
+  - T-032#AC-2
+  status: todo
+  title: Given Advanced, when opened, then compression is three pills with one pressed and the compression note sits under them, not in step 3
+- id: TC-160
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-032#AC-1
+  status: todo
+  title: Given an audiogram, when the aid is on, then the gain sliders show whole numbers matching the rounded fit
+- id: TC-161
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-032#AC-2
+  status: todo
+  title: 'Given compression pills, when one is pressed, then the ratio for the selected ear changes and Reset restores 1 : 1'

@@ -12,19 +12,20 @@ import { SPEECH, EVERYDAY, heard } from '../../src/core/picture.js';
 const sounds = [...SPEECH, ...EVERYDAY];
 const close = (a, b) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-9);
 const B = BANDS.indexOf(2000);
+const fitOf = (thresholds) => nalrGains(thresholds).map(Math.round); // the state fit is whole dB (T-032)
 
 test('TC-100 T-012#AC-4 initial settings carry the fit for the default profile, aid off, ratio 1', () => {
   const s = initialSettings();
   assert.equal(s.aid.enabled, false);
-  assert.ok(close(s.aid.left.gains, nalrGains(PRESETS.age)));
-  assert.ok(close(s.aid.right.gains, nalrGains(PRESETS.age)));
+  assert.ok(close(s.aid.left.gains, fitOf(PRESETS.age)));
+  assert.ok(close(s.aid.right.gains, fitOf(PRESETS.age)));
   assert.equal(s.aid.left.ratio, 1);
   assert.notEqual(s.aid.left.gains, s.aid.right.gains);
 });
 
 test('TC-100 T-012#AC-4 gain and ratio edits apply to the chosen ear; reset restores the fit and ratio 1', () => {
   const s = setAidEnabled(setLinkEars(selectProfile(initialSettings(), 'moderate'), false), true);
-  const fit = nalrGains(PRESETS.moderate);
+  const fit = fitOf(PRESETS.moderate);
   assert.equal(s.aid.enabled, true);
   assert.ok(close(s.aid.left.gains, fit));
   let e = setAidGain(s, 'left', B, 33);
@@ -46,13 +47,13 @@ test('TC-100 T-012#AC-4 gain and ratio edits apply to the chosen ear; reset rest
 test('TC-100 T-012#AC-4 a threshold or profile change refits and drops gain edits', () => {
   let s = setAidGain(selectProfile(initialSettings(), 'moderate'), 'left', B, 1);
   const t = setThreshold(s, 'left', B, 80);
-  assert.ok(close(t.aid.left.gains, nalrGains(t.ears.left)));
-  assert.ok(close(t.aid.right.gains, nalrGains(t.ears.right)));
+  assert.ok(close(t.aid.left.gains, fitOf(t.ears.left)));
+  assert.ok(close(t.aid.right.gains, fitOf(t.ears.right)));
   s = setAidGain(s, 'left', B, 1);
   const p = selectProfile(s, 'mild');
-  assert.ok(close(p.aid.left.gains, nalrGains(PRESETS.mild)));
+  assert.ok(close(p.aid.left.gains, fitOf(PRESETS.mild)));
   const back = selectProfile(setThreshold(p, 'left', 0, 60), 'custom');
-  assert.ok(close(back.aid.left.gains, nalrGains(back.ears.left)));
+  assert.ok(close(back.aid.left.gains, fitOf(back.ears.left)));
 });
 
 test('TC-100 T-012#AC-4 edge: out-of-range or non-numeric edits throw RangeError and change nothing', () => {

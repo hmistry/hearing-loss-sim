@@ -1,0 +1,31 @@
+id: T-032
+title: Whole-dB aid fit, compression pills and note placement
+feature: hearing-aid
+tier: high
+size: M
+depends_on:
+- T-030
+status: done
+note: "Built with D-033; node 355, chromium+webkit 47 pass; review: no must-fix"
+fr:
+- FR-9
+spec_ref: "prod_spec.md FR-9 AC-2, AC-3, AC-6; mockups/v5"
+description: 'The automatic aid fit rounds each band gain to a whole dB (state fit; the NAL-R function stays
+  unrounded). Compression becomes a three-button selector (1 : 1, 2 : 1, 3 : 1) styled like the scene
+  level selector, replacing the drop-down. The compression note moves from step 3 to under the selector in
+  Advanced; step 3 keeps only the limits note.'
+acceptance:
+- id: AC-1
+  text: Given any audiogram, when the aid is fitted or reset, then every band gain is a whole number from 0
+    to 50 dB
+- id: AC-2
+  text: Given Advanced, when opened, then compression is three pill buttons with one pressed for the selected
+    ear, and the compression note sits directly under them, not in step 3
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+- 'edge: reset, ear switch, fractional gains from older state, bounds'
+technical_notes: 'Locked specs: hearing-aid.spec.js (setRatio uses selectOption on aid-ratio; fit comparisons
+  against the unrounded NAL-R) and hearing-aid.test.js need the acceptance agent. Keep testid aid-ratio on
+  the group, add aid-ratio-1/2/3 on the buttons, keep aid-note. Reuse the .seg pill styles (input style
+  budget).'
+out_of_scope: NAL-R formula, compression processing.

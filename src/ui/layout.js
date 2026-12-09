@@ -44,7 +44,7 @@ export function layout(copy, icon, meta = { version: '1.0', built: '' }) {
   const bandInputs = (prefix, label) => BANDS.map((hz) => `<label>${bandName(copy, hz)}<input type="text" aria-label="${t(label.replace('{hz}', bandName(copy, hz)))}" data-testid="${prefix}-${hz}" data-hz="${hz}" autocomplete="off" spellcheck="false"></label>`).join('');
   const bands = bandInputs('band', copy.audiogram.band_label);
   const aidGains = BANDS.map((hz) => `<label class="eq-col"><span class="eq-val" data-testid="aid-gain-value-${hz}"></span><input type="range" min="0" max="50" step="1" value="0" aria-label="${t(copy.aid.gain_label.replace('{hz}', bandName(copy, hz)))}" data-testid="aid-gain-${hz}" data-hz="${hz}" autocomplete="off"><span>${bandName(copy, hz)}</span></label>`).join('');
-  const ratios = [1, 2, 3].map((n) => `<option value="${n}">${t(copy.aid.ratio_option.replace('{n}', n))}</option>`).join('');
+  const ratios = [1, 2, 3].map((n) => button(`aid-ratio-${n}`, copy.aid.ratio_option.replace('{n}', n))).join('');
   const scenes = ['soft', 'normal', 'loud'].map((name) => button(`scene-${name}`, copy.scene[name])).join('');
 
   return `<h1>${t(copy.app.title)}</h1>
@@ -60,7 +60,6 @@ ${step(2, copy.steps.sound, `
 <p class="source" data-testid="source-info" role="status"></p>`)}
 ${step(3, copy.steps.aid, `
 <div class="seg" role="group" aria-label="${t(copy.steps.aid)}">${button('aid-off', copy.aid.without)}${button('aid-on', copy.aid.with)}</div>
-<p class="hint" data-testid="aid-note">${t(copy.aid.compression_help)}</p>
 <p class="hint">${t(copy.aid.limits)}</p>`)}
 <section class="card stage">
 <h2 class="title">${title(icon('ear', 16), copy.steps.listen)}</h2>
@@ -91,15 +90,17 @@ ${slider(' data-testid="volume"')}
 <p class="hint">${t(copy.aid.fit_hint)}</p>
 <p class="hint">${t(copy.aid.range_hint)}</p>
 <div class="eq" role="group" aria-labelledby="aid-title">${aidGains}</div>
-<label class="ratio">${t(copy.aid.compression)}<select data-testid="aid-ratio">${ratios}</select></label>
+<p class="rlabel" id="ratio-label">${t(copy.aid.compression)}</p>
+<div class="seg" role="group" aria-labelledby="ratio-label" data-testid="aid-ratio">${ratios}</div>
+<p class="hint" data-testid="aid-note">${t(copy.aid.compression_help)}</p>
 ${button('aid-reset', copy.aid.reset, ' class="pill reset"')}
 <h3 id="extras-title">${t(copy.extras.title)}</h3>
 <label class="link chk"><input type="checkbox" data-testid="tinnitus">${t(copy.extras.tinnitus)}</label>
 <div class="ringing" data-tinnitus hidden>
 <p class="hint" data-testid="tinnitus-note">${t(copy.extras.tinnitus_help)}</p>
-<label class="ratio"><span>${t(copy.extras.pitch)}</span><input type="text" data-testid="tinnitus-pitch" autocomplete="off" spellcheck="false"></label>
-<label class="ratio"><span>${t(copy.extras.level)}</span><input type="text" data-testid="tinnitus-level" autocomplete="off" spellcheck="false"></label>
-<label class="ratio"><span>${t(copy.extras.ear)}</span><select data-testid="tinnitus-ear">${['left', 'right', 'both'].map((ear) => `<option value="${ear}">${t(copy.extras[`ear_${ear}`])}</option>`).join('')}</select></label>
+<label class="vol"><span>${t(copy.extras.pitch)}</span><span class="rv" data-testid="tinnitus-pitch-value"></span><input type="range" data-testid="tinnitus-pitch" min="1000" max="10000" step="100" value="4000" autocomplete="off"></label>
+<label class="vol"><span>${t(copy.extras.level)}</span><span class="rv" data-testid="tinnitus-level-value"></span><input type="range" data-testid="tinnitus-level" min="-60" max="-20" step="1" value="-45" autocomplete="off"></label>
+<div class="seg" role="group" aria-label="${t(copy.extras.ear)}" data-testid="tinnitus-ear">${['left', 'right', 'both'].map((ear) => button(`tinnitus-ear-${ear}`, copy.extras[`ear_${ear}`])).join('')}</div>
 </div>
 </details>
 <footer>

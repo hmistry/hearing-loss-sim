@@ -3,16 +3,17 @@
   "feature": {
    "audio-input": 4,
    "audiogram": 4,
-   "extras": 4,
-   "hearing-aid": 4,
-   "profiles": 4,
+   "extras": 6,
+   "hearing-aid": 5,
+   "profiles": 5,
    "simulation": 11
   },
   "status": {
-   "done": 31
+   "done": 34,
+   "todo": 1
   }
  },
- "generated": "2026-12-09T22:44:52Z",
+ "generated": "2026-12-09T23:29:13Z",
  "tickets": [
   {
    "depends_on": [],
@@ -384,6 +385,54 @@
    "status": "done",
    "tier": "med",
    "title": "Audiogram controls order and checkbox style like mockup v5"
+  },
+  {
+   "depends_on": [
+    "T-030"
+   ],
+   "feature": "hearing-aid",
+   "id": "T-032",
+   "path": "tickets/hearing-aid/T-032.yaml",
+   "size": "M",
+   "status": "done",
+   "tier": "high",
+   "title": "Whole-dB aid fit, compression pills and note placement"
+  },
+  {
+   "depends_on": [
+    "T-025"
+   ],
+   "feature": "profiles",
+   "id": "T-033",
+   "path": "tickets/profiles/T-033.yaml",
+   "size": "S",
+   "status": "done",
+   "tier": "med",
+   "title": "Overall slider labels aligned and blue like mockup v5"
+  },
+  {
+   "depends_on": [
+    "T-031"
+   ],
+   "feature": "extras",
+   "id": "T-034",
+   "path": "tickets/extras/T-034.yaml",
+   "size": "M",
+   "status": "done",
+   "tier": "high",
+   "title": "Tinnitus sliders and ear selector like mockup v5"
+  },
+  {
+   "depends_on": [
+    "T-034"
+   ],
+   "feature": "extras",
+   "id": "T-035",
+   "path": "tickets/extras/T-035.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "med",
+   "title": "Tinnitus reset button"
   }
  ]
 }

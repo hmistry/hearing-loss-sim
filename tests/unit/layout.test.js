@@ -36,10 +36,10 @@ test('TC-133 T-018#AC-1 Advanced is a collapsed details; existing controls are i
   assert.doesNotMatch(details, /\sopen\b/);
   const ids = [...body.matchAll(/data-testid="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(ids, ['disclaimer', 'kind-age', 'kind-noise', 'kind-overall', 'kind-custom', 'severity', 'profile-name',
-    'profile-desc', 'view-speech', 'view-every', 'picture', 'heard-count', 'sample-voice', 'sample-noise', 'sample-sweep', 'source-info', 'aid-off', 'aid-on', 'aid-note', 'meter', 'play', 'mode-original',
+    'profile-desc', 'view-speech', 'view-every', 'picture', 'heard-count', 'sample-voice', 'sample-noise', 'sample-sweep', 'source-info', 'aid-off', 'aid-on', 'meter', 'play', 'mode-original',
     'mode-processed', 'setup-reopen', 'export', 'volume', 'busy', 'cancel', 'quiet-note', 'error',
     'advanced', 'scene-soft', 'scene-normal', 'scene-loud',
-    'link-ears', 'ear-left', 'ear-right', 'audiogram', ...BANDS.map((hz) => `band-${hz}`), 'cap-note', ...BANDS.flatMap((hz) => [`aid-gain-value-${hz}`, `aid-gain-${hz}`]), 'aid-ratio', 'aid-reset', 'tinnitus', 'tinnitus-note', 'tinnitus-pitch', 'tinnitus-level', 'tinnitus-ear', 'made-note', 'footer-copyright', 'footer-version', 'footer-built', 'setup', 'check-left', 'check-right',
+    'link-ears', 'ear-left', 'ear-right', 'audiogram', ...BANDS.map((hz) => `band-${hz}`), 'cap-note', ...BANDS.flatMap((hz) => [`aid-gain-value-${hz}`, `aid-gain-${hz}`]), 'aid-ratio', 'aid-ratio-1', 'aid-ratio-2', 'aid-ratio-3', 'aid-note', 'aid-reset', 'tinnitus', 'tinnitus-note', 'tinnitus-pitch-value', 'tinnitus-pitch', 'tinnitus-level-value', 'tinnitus-level', 'tinnitus-ear', 'tinnitus-ear-left', 'tinnitus-ear-right', 'tinnitus-ear-both', 'made-note', 'footer-copyright', 'footer-version', 'footer-built', 'setup', 'check-left', 'check-right',
     'reference', 'no-sound-help', 'setup-skip', 'setup-done']);
 });
 

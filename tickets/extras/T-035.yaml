@@ -1,0 +1,24 @@
+id: T-035
+title: Tinnitus reset button
+feature: extras
+tier: med
+size: S
+depends_on:
+- T-034
+status: todo
+note: ''
+fr:
+- FR-11
+spec_ref: "prod_spec.md FR-11 AC-1"
+description: 'A Reset pill button under the tinnitus ear selector restores pitch 4000 Hz, level -45 dB and ear
+  Both. Tinnitus stays on. Same look as the aid Reset button; hidden with the other tinnitus controls when off.'
+acceptance:
+- id: AC-1
+  text: Given changed tinnitus pitch, level or ear, when Reset is pressed, then they return to 4000 Hz, -45 dB
+    and Both ears, the controls show them, and tinnitus stays on
+test_requirements:
+- 'unit: AC tagged with its ticket AC id'
+- 'edge: already default, ear pill state, audio re-rendered once'
+technical_notes: 'Testid tinnitus-reset. Add a controller/state resetTinnitus keeping enabled. Copy key extras.reset
+  (use the aid reset wording style). Locked extras spec gets a test via the acceptance agent.'
+out_of_scope: Turning tinnitus off.

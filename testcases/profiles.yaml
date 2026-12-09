@@ -120,3 +120,10 @@ cases:
   - T-020#AC-2
   status: todo
   title: Given a screen reader, when speech sounds and the severity slider are read, then each has a spoken name from copy.yaml
+- id: TC-162
+  tier: med
+  type: unit
+  traces_to:
+  - T-033#AC-1
+  status: todo
+  title: Given the Overall slider, when shown, then each label is centred under the thumb position of its step and the slider is blue

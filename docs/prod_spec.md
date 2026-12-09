@@ -60,7 +60,8 @@ Audiogram bands: 125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000 Hz
 - Priority: P0 | Tier: high | Feature: profiles
 - Acceptance:
   - AC-1: The user chooses Age, Noise, Overall or Custom, each with a name and one-line plain
-    description. Overall shows a slider: Typical, Mild, Moderate, Severe. Age is preselected.
+    description. Overall shows a slider: Typical, Mild, Moderate, Severe, each label centred under its
+    slider position. Age is preselected.
   - AC-2: When a preset is chosen, then both ears take its audiogram. Custom values are kept for the
     session and return when Custom is chosen again.
   - AC-3: Choosing Custom opens Advanced at the audiogram.
@@ -120,13 +121,13 @@ interpolation between bands and time constants.
   - AC-5: The hearing aid is switched on in step 3 (Without / With hearing aid).
   - AC-1: With the aid on, audio runs original → aid → impaired ear.
   - AC-2: Default gain per ear and band follows the NAL-R formula from that audiogram, never below 0 dB
-    or above 50 dB; 125 Hz uses the 250 Hz constant and 8000 Hz the 6000 Hz one. A band with threshold ≤ 0 gets 0 dB, as does an
+    or above 50 dB and rounded to whole dB; 125 Hz uses the 250 Hz constant and 8000 Hz the 6000 Hz one. A band with threshold ≤ 0 gets 0 dB, as does an
     ear with all thresholds ≤ 20.
   - AC-3: The user can adjust per-band gain per ear (0 to 50 dB) with 11 vertical sliders (value above, band
     below) and choose a compression ratio of 1:1, 2:1 or 3:1 (default 1:1; kneepoint and timing in the tech
-    spec) from a drop-down, and reset to the automatic fit with a button.
+    spec) with a three-button selector like the scene level, and reset to the automatic fit with a button.
   - AC-4: The page says an aid cannot restore normal hearing.
-  - AC-6: A one-line note says what compression does.
+  - AC-6: A one-line note says what compression does, under the compression selector in Advanced.
 
 ### FR-10: Export
 - Priority: P3 | Tier: med | Feature: extras
@@ -139,7 +140,9 @@ interpolation between bands and time constants.
 - Priority: P3 | Tier: critical | Feature: extras
 - Acceptance:
   - AC-1: Off by default. When on, a tone is added to the impaired and aided versions, with pitch
-    (1000 to 10000 Hz), level and ear (left, right, both). A one-line note says what tinnitus is.
+    (1000 to 10000 Hz), level and ear (left, right, both). Pitch and level are sliders that show their value;
+    the ear is a three-button selector, followed by a Reset button that restores the default pitch, level
+    and ear (tinnitus stays on). A one-line note says what tinnitus is.
   - AC-2: Tinnitus level starts low and never exceeds -20 dBFS; FR-7 AC-1 still holds.
 
 ### FR-12: Plain-first layout

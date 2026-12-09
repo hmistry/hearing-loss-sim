@@ -1,0 +1,23 @@
+id: T-033
+title: Overall slider labels aligned and blue like mockup v5
+feature: profiles
+tier: med
+size: S
+depends_on:
+- T-025
+status: done
+note: "Built with D-033; node 355, chromium+webkit 47 pass; review: no must-fix"
+fr:
+- FR-4
+spec_ref: "prod_spec.md FR-4 AC-1; mockups/v5"
+description: 'The Overall severity slider uses the accent (blue) colour, and each label (Typical, Mild,
+  Moderate, Severe) is centred under its slider position instead of spread by space-between.'
+acceptance:
+- id: AC-1
+  text: Given the Overall slider, when shown, then each label is centred under the slider thumb position for
+    its step and the slider is blue
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: 'Thumb centre for step i of 3 is at i/3 of the track minus the thumb width, so position labels
+  with calc(); the thumb width differs by browser, check Chrome and WebKit screenshots.'
+out_of_scope: Slider behaviour.

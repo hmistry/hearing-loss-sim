@@ -77,8 +77,8 @@ test('TC-100 T-013#AC-1 reset restores the automatic fit and ratio 1 in both ear
   controller.setAidRatio('right', 3);
   controller.resetAid();
   const s = get();
-  assert.deepEqual(s.aid.left.gains, nalrGains(s.ears.left));
-  assert.deepEqual(s.aid.right.gains, nalrGains(s.ears.right));
+  assert.deepEqual(s.aid.left.gains, nalrGains(s.ears.left).map(Math.round));
+  assert.deepEqual(s.aid.right.gains, nalrGains(s.ears.right).map(Math.round));
   assert.equal(s.aid.left.ratio, 1);
   assert.equal(s.aid.right.ratio, 1);
 });
@@ -183,18 +183,18 @@ test('TC-100 TC-103 T-013#AC-1 T-013#AC-2 the page has the aid toggle, note, and
   const body = html.slice(html.indexOf('<body>'), html.indexOf('<script>'));
   const advancedAt = body.indexOf('data-testid="advanced"');
   const step = body.slice(body.indexOf(`>${copy.steps.aid}<`), body.indexOf('class="card stage"'));
-  for (const id of ['aid-off', 'aid-on', 'aid-note']) assert.match(step, new RegExp(`data-testid="${id}"`), id);
+  for (const id of ['aid-off', 'aid-on']) assert.match(step, new RegExp(`data-testid="${id}"`), id);
   assert.ok(step.includes(copy.aid.without) && step.includes(copy.aid.with));
-  assert.ok(step.includes(copy.aid.compression_help), 'aid-note');
+  assert.ok(!step.includes(copy.aid.compression_help), 'the compression note moved to Advanced (T-032)');
   assert.ok(step.includes(copy.aid.limits), 'limits');
-  assert.match(step, /data-testid="aid-note"/);
   const advanced = body.slice(advancedAt, body.indexOf('</details>'));
   for (const hz of BANDS) {
     const input = advanced.match(new RegExp(`<input[^>]*data-testid="aid-gain-${hz}"[^>]*>`))?.[0];
     assert.ok(input, `aid-gain-${hz}`);
     assert.match(input, /type="range"/, 'sliders since T-030');
   }
-  assert.match(advanced, /<select[^>]*data-testid="aid-ratio"[^>]*>/);
+  assert.match(advanced, /<div[^>]*role="group"[^>]*data-testid="aid-ratio"[^>]*>/);
+  assert.match(advanced, /data-testid="aid-note"/);
   assert.match(advanced, /<button[^>]*data-testid="aid-reset"/);
   for (const text of [copy.aid.fit, copy.aid.fit_hint, copy.aid.compression, copy.aid.reset]) {
     assert.ok(advanced.includes(text), text);

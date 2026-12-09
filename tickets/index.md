@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T22:44:52Z
+Generated: 2026-12-09T23:29:13Z
 
 ## audio-input
 
@@ -28,6 +28,8 @@ Generated: 2026-12-09T22:44:52Z
 | T-015 | Add tinnitus simulation | critical | S | done | T-013 |
 | T-023 | Apply extras copy review fixes | med | S | done | T-015 |
 | T-026 | Export original, 3 s gap and simulated sound | med | S | done | T-014 |
+| T-034 | Tinnitus sliders and ear selector like mockup v5 | high | M | done | T-031 |
+| T-035 | Tinnitus reset button | med | S | todo | T-034 |
 
 ## hearing-aid
 
@@ -37,6 +39,7 @@ Generated: 2026-12-09T22:44:52Z
 | T-013 | Add hearing aid controls | critical | M | done | T-012, T-011 |
 | T-022 | Apply hearing-aid copy review fixes | med | S | done | T-013 |
 | T-030 | Aid fit sliders and compression drop-down like mockup v5 | high | M | done | T-025 |
+| T-032 | Whole-dB aid fit, compression pills and note placement | high | M | done | T-030 |
 
 ## profiles
 
@@ -46,6 +49,7 @@ Generated: 2026-12-09T22:44:52Z
 | T-016 | Implement the sound picture data and heard rule | high | S | done | T-006 |
 | T-017 | Draw the sound picture | high | M | done | T-016 |
 | T-020 | Apply profiles copy review fixes | med | S | done | T-017 |
+| T-033 | Overall slider labels aligned and blue like mockup v5 | med | S | done | T-025 |
 
 ## simulation
 
