@@ -1,6 +1,6 @@
 // Page entry. __COPY__ (docs/copy.yaml) and __WORKER__ (worker script) are filled in by scripts/build.mjs.
 import { makeSample } from '../dsp/samples.js';
-import { initialSettings, setThreshold, exceedsCap } from '../core/state.js';
+import { initialSettings, setThreshold, exceedsCap, MIN_THRESHOLD, MAX_THRESHOLD } from '../core/state.js';
 import { describeSource, loadAudioFile } from '../core/source.js';
 import { startRecording, stopOnPageHide } from '../core/recorder.js';
 import { encodeWav } from '../core/wav.js';
@@ -10,6 +10,7 @@ import { createPlayer } from './player.js';
 import { createController, errorCode } from './controller.js';
 import { BANDS } from '../dsp/constants.js';
 import { buildPicture } from './picture.js';
+import { bandName } from './bands.js';
 import { buildAudiogram } from './audiogram.js';
 import { nearestBand, dbAt, keyEdit } from '../core/audiogram.js';
 
@@ -63,7 +64,7 @@ const nowPlaying = { original: copy.play.now_original, loss: copy.play.now_loss,
 
 function fail(code) {
   error.dataset.code = code;
-  error.textContent = copy.errors[code];
+  error.textContent = copy.errors[code].replaceAll('{lo}', MIN_THRESHOLD).replaceAll('{hi}', MAX_THRESHOLD);
   error.hidden = false;
 }
 
@@ -96,6 +97,7 @@ function watchLevel(stream, meter) {
 // Fitted gains show one decimal at most.
 const gainText = (gain) => String(Math.round(gain * 10) / 10);
 const codeOf = (e, fallback = 'generic') => (e instanceof RangeError && e.message in copy.errors ? e.message : fallback);
+const exportCode = (e) => (/allocation|out of memory/i.test(e?.message) ? 'export_memory' : 'export_failed');
 
 function start() {
   const url = URL.createObjectURL(new Blob([__WORKER__], { type: 'text/javascript' }));
@@ -164,7 +166,7 @@ function start() {
     audiogram.setAttribute('aria-valuemin', String(built.lo));
     audiogram.setAttribute('aria-valuemax', String(built.hi));
     audiogram.setAttribute('aria-valuenow', String(shown.ears[selectedEar][at]));
-    audiogram.setAttribute('aria-valuetext', `${BANDS[at]} Hz, ${shown.ears[selectedEar][at]} dB HL`);
+    audiogram.setAttribute('aria-valuetext', copy.audiogram.value_text.replace('{hz}', bandName(copy, BANDS[at])).replace('{db}', String(shown.ears[selectedEar][at])));
   };
   const commitEdit = () => {
     if (!pending) return;
@@ -489,14 +491,14 @@ function start() {
     try {
       audio = await controller.exportAudio();
     } catch (e) {
-      fail(errorCode(e));
+      fail(exportCode(e));
       return;
     }
     if (!audio) return;
     const url = URL.createObjectURL(new Blob([encodeWav(audio)], { type: 'audio/wav' }));
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'hearing-sim.wav';
+    link.download = copy.extras.download_name;
     document.body.append(link);
     link.click();
     link.remove();

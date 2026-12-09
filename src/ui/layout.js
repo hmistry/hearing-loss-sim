@@ -1,4 +1,5 @@
 import { BANDS } from '../dsp/constants.js';
+import { bandName } from './bands.js';
 
 // The static page body (FR-12), filled in at build time. main.js finds its controls by data-testid.
 export const escapeHtml = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
@@ -23,7 +24,7 @@ export function layout(copy, icon) {
   const ticks = ['normal', 'mild', 'moderate', 'severe'].map((name) => `<span>${t(copy.profile[name])}</span>`).join('');
   const hearing = `
 <div class="seg" role="group" aria-label="${t(copy.steps.hearing)}">${kinds}</div>
-<div class="amount" data-amount hidden><input type="range" data-testid="severity" min="0" max="3" step="1" value="1" aria-label="${t(copy.profile.overall)}" autocomplete="off"><div class="ticks" aria-hidden="true">${ticks}</div></div>
+<div class="amount" data-amount hidden><input type="range" data-testid="severity" min="0" max="3" step="1" value="1" aria-label="${t(copy.profile.severity)}" autocomplete="off"><div class="ticks" aria-hidden="true">${ticks}</div></div>
 <p class="pname" data-testid="profile-name" role="status"></p>
 <p class="pdesc" data-testid="profile-desc"></p>
 <div class="seg view" role="group">${button('view-speech', copy.picture.speech)}${button('view-every', copy.picture.every)}</div>
@@ -35,9 +36,9 @@ export function layout(copy, icon) {
 <p class="hint" data-ling></p>
 <div class="sr" data-list></div>
 </div>`;
-  const bandInputs = (prefix) => BANDS.map((hz) => `<label>${hz < 1000 ? hz : `${hz / 1000}k`}<input type="text" data-testid="${prefix}-${hz}" data-hz="${hz}" autocomplete="off" spellcheck="false"></label>`).join('');
-  const bands = bandInputs('band');
-  const aidGains = bandInputs('aid-gain');
+  const bandInputs = (prefix, label) => BANDS.map((hz) => `<label>${bandName(copy, hz)}<input type="text" aria-label="${t(label.replace('{hz}', bandName(copy, hz)))}" data-testid="${prefix}-${hz}" data-hz="${hz}" autocomplete="off" spellcheck="false"></label>`).join('');
+  const bands = bandInputs('band', copy.audiogram.band_label);
+  const aidGains = bandInputs('aid-gain', copy.aid.gain_label);
   const scenes = ['soft', 'normal', 'loud'].map((name) => button(`scene-${name}`, copy.scene[name])).join('');
 
   return `<h1>${t(copy.app.title)}</h1>
@@ -75,7 +76,7 @@ ${button('setup-reopen', copy.setup.reopen, ' class="pill"')}
 <div class="seg" role="group" aria-labelledby="scene-label">${scenes}</div>
 <h3 id="audiogram-title">${t(copy.audiogram.title)}</h3>
 <p class="hint">${t(copy.audiogram.scene_hint)}</p>
-<div class="seg" role="group" aria-labelledby="audiogram-title">${button('ear-left', copy.audiogram.left)}${button('ear-right', copy.audiogram.right)}</div>
+<div class="seg" role="group" aria-label="${t(copy.extras.ear)}">${button('ear-left', copy.extras.ear_left)}${button('ear-right', copy.extras.ear_right)}</div>
 <label class="link"><input type="checkbox" data-testid="link-ears" checked>${t(copy.audiogram.link)}</label>
 <div class="chart ag" data-testid="audiogram" data-audiogram tabindex="0" role="slider" aria-orientation="vertical" aria-label="${t(copy.audiogram.title)}"></div>
 <div class="bands" role="group" aria-labelledby="audiogram-title">${bands}</div>

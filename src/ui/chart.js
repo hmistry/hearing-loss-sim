@@ -2,14 +2,14 @@
 // axis titles and ear markers on a log-frequency by dB HL plane. Returns SVG markup strings.
 import { BANDS } from '../dsp/constants.js';
 import { escapeHtml } from './layout.js';
+import { bandName } from './bands.js';
 
 export const MARGIN = { left: 54, right: 14, top: 44, bottom: 12 };
 const IN_BETWEEN = new Set([750, 1500, 3000, 6000]); // drawn dashed and left unlabelled
 const round = (n) => Math.round(n * 10) / 10;
-const bandLabel = (hz) => (hz < 1000 ? String(hz) : `${hz / 1000}k`);
 
 // X(hz) and Y(dB) map to chart coordinates; louder is lower.
-export function chartFrame({ width, height, lo, hi, xTitle, yTitle }) {
+export function chartFrame({ width, height, lo, hi, xTitle, yTitle, copy }) {
   const { left, right, top, bottom } = MARGIN;
   const octaves = Math.log2(BANDS.at(-1) / BANDS[0]);
   const X = (hz) => round(left + (Math.log2(hz / BANDS[0]) / octaves) * (width - left - right));
@@ -23,7 +23,7 @@ export function chartFrame({ width, height, lo, hi, xTitle, yTitle }) {
   for (const hz of BANDS) {
     const mid = IN_BETWEEN.has(hz);
     svg += `<line class="grid${mid ? ' mid' : ''}" x1="${X(hz)}" x2="${X(hz)}" y1="${Y(lo)}" y2="${Y(hi)}"/>`;
-    if (!mid) svg += `<text x="${X(hz)}" y="34" text-anchor="middle">${bandLabel(hz)}</text>`;
+    if (!mid) svg += `<text x="${X(hz)}" y="34" text-anchor="middle">${bandName(copy, hz)}</text>`;
   }
   return { X, Y, svg, lo, hi, width, height };
 }

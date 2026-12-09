@@ -127,7 +127,7 @@ test('TC-121 T-015#AC-3 Advanced holds an unticked Add ringing checkbox and the 
   assert.ok(advanced.includes(copy.extras.tinnitus_help));
   for (const id of ['tinnitus-pitch', 'tinnitus-level']) assert.match(tag(id), /<input[^>]*type="text"/, id);
   assert.match(tag('tinnitus-ear'), /<select/);
-  for (const label of [copy.extras.pitch, copy.extras.level, copy.extras.ear]) assert.match(advanced, new RegExp(`<span>${label}</span>`), label);
+  for (const label of [copy.extras.pitch, copy.extras.level, copy.extras.ear]) assert.ok(advanced.includes(`<span>${label}</span>`), label);
   for (const [value, label] of [['left', copy.extras.ear_left], ['right', copy.extras.ear_right], ['both', copy.extras.ear_both]]) {
     assert.match(advanced, new RegExp(`<option value="${value}"[^>]*>${label}</option>`), value);
   }
@@ -153,7 +153,7 @@ test('TC-110 T-015#AC-2 a non-number entry is rejected with a coded error that h
     assert.throws(() => controller.setTinnitusLevel(v), { name: 'RangeError', message: 'tinnitus_value' }, v);
     assert.throws(() => controller.setTinnitusFreq(v), { name: 'RangeError', message: 'tinnitus_value' }, v);
   }
-  assert.equal(copy.errors.tinnitus_value, 'Enter a number.');
+  assert.equal(copy.errors.tinnitus_value, 'That is not a number. Type a number for the pitch or level, then press Enter.');
 });
 
 test('TC-123 T-015#AC-3 edge: one shared commit helper serves the band, gain, ratio and tinnitus number inputs', () => {

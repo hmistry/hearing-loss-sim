@@ -18,3 +18,4 @@
 {"id":"D-018","ts":"2026-12-09T07:49","feature":"N/A","step":"build","tier":"med","tags":[],"decision":"extras.spec TC-029: replace per-sample expects with one comparison","why":"user approved; loop takes ~39s, past 30s timeout"}
 {"id":"D-019","ts":"2026-12-09T08:02","feature":"N/A","step":"copy_review","tier":"low","tags":[],"decision":"extras copy fixes deferred to T-023","why":"user: review copy after all tickets"}
 {"id":"D-020","ts":"2026-12-09T17:56","feature":"N/A","step":"copy_review","tier":"low","tags":[],"decision":"copy proposals T-020..T-023 reviewed item by item; apply approved","why":"user decisions recorded in docs/copy_proposal_*.md"}
+{"id":"D-021","ts":"2026-12-09T18:05","feature":"N/A","step":"build","tier":"med","tags":[],"decision":"audiogram.spec TC-023/084: fill {lo}/{hi} in expected error","why":"user approved; copy template change"}

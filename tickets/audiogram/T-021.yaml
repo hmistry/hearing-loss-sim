@@ -5,8 +5,8 @@ tier: med
 size: S
 depends_on:
 - T-011
-status: blocked
-note: "On hold: user reviews after all tickets are done. Proposal only."
+status: doing
+note: "Applying per user decisions in docs/copy_proposal_audiogram.md"
 fr:
 - FR-8
 spec_ref: docs/copy.yaml audiogram keys

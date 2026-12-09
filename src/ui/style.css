@@ -46,6 +46,10 @@ h1 { margin: 0; color: var(--accent); font-size: var(--t1); line-height: 1.15; }
 .meter i:nth-child(4n) { --k: .9; }
 .controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
 .pill { flex: none; padding: 6px 16px; background: var(--veil); border: 0; border-radius: 99px; }
+@media (max-width: 480px) {
+  .controls { flex-wrap: wrap; }
+  .controls .vol { flex-basis: 100%; }
+}
 .vol { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; font-size: var(--t4); }
 .vol input { flex: 1; min-width: 0; min-height: 44px; accent-color: var(--aqua); }
 .status { min-height: 44px; margin-top: 8px; }

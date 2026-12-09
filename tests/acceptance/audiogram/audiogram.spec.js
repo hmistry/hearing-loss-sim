@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import {
   copy, id, open, openAdvanced, settings, setBand, BANDS, setLink, selectEar, band, snapshot, changedBands,
-  startPlaying, waitPlaying, playback,
+  startPlaying, waitPlaying, playback, valueRangeText,
 } from './audiogram-helpers.js';
 
 async function ready(page) {
@@ -114,7 +114,7 @@ async function rejects(page, value) {
   await input.press('Enter');
   await expect(id(page, 'error')).toBeVisible();
   await expect(id(page, 'error')).toHaveAttribute('data-code', 'value_range');
-  await expect(id(page, 'error')).toContainText(copy.errors.value_range);
+  await expect(id(page, 'error')).toContainText(valueRangeText(copy));
   const after = await snapshot(page);
   expect(after.left).toEqual(before.left);
   expect(after.right).toEqual(before.right);

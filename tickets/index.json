@@ -9,11 +9,11 @@
    "simulation": 7
   },
   "status": {
-   "blocked": 4,
+   "doing": 4,
    "done": 19
   }
  },
- "generated": "2026-12-09T08:02:50Z",
+ "generated": "2026-12-09T17:56:42Z",
  "tickets": [
   {
    "depends_on": [],
@@ -250,7 +250,7 @@
    "id": "T-020",
    "path": "tickets/profiles/T-020.yaml",
    "size": "S",
-   "status": "blocked",
+   "status": "doing",
    "tier": "med",
    "title": "Apply profiles copy review fixes"
   },
@@ -262,7 +262,7 @@
    "id": "T-021",
    "path": "tickets/audiogram/T-021.yaml",
    "size": "S",
-   "status": "blocked",
+   "status": "doing",
    "tier": "med",
    "title": "Apply audiogram copy review fixes"
   },
@@ -274,7 +274,7 @@
    "id": "T-022",
    "path": "tickets/hearing-aid/T-022.yaml",
    "size": "S",
-   "status": "blocked",
+   "status": "doing",
    "tier": "med",
    "title": "Apply hearing-aid copy review fixes"
   },
@@ -286,7 +286,7 @@
    "id": "T-023",
    "path": "tickets/extras/T-023.yaml",
    "size": "S",
-   "status": "blocked",
+   "status": "doing",
    "tier": "med",
    "title": "Apply extras copy review fixes"
   }

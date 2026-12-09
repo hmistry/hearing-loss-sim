@@ -13,3 +13,6 @@ export async function snapshot(page) {
   return { left: [...s.ears.left], right: [...s.ears.right], profile: s.profile };
 }
 export const changedBands = (a, b, ear) => a[ear].map((v, i) => (v !== b[ear][i] ? i : -1)).filter((i) => i >= 0);
+
+// errors.value_range is a template; the allowed range is -10..120 dB HL (PRD).
+export const valueRangeText = (copy) => copy.errors.value_range.replace('{lo}', '-10').replace('{hi}', '120');

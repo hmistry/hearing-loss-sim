@@ -49,7 +49,7 @@ export function buildPicture({ settings, view, width, copy, icons }) {
   const { list, lo, hi, count, height } = VIEWS[view];
   const text = copy.picture;
   const { left, right } = MARGIN;
-  const frame = chartFrame({ width, height, lo, hi, xTitle: text.x_axis, yTitle: text.y_axis });
+  const frame = chartFrame({ width, height, lo, hi, xTitle: text.x_axis, yTitle: text.y_axis, copy });
   const { X, Y } = frame;
   const speech = view === 'speech';
   let body = frame.svg;

@@ -5,8 +5,8 @@ tier: med
 size: S
 depends_on:
 - T-013
-status: blocked
-note: "On hold: user reviews after all tickets are done. Proposal only."
+status: doing
+note: "Applying per user decisions in docs/copy_proposal_hearing_aid.md"
 fr:
 - FR-9
 spec_ref: docs/copy.yaml aid and play keys

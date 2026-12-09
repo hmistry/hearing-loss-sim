@@ -25,7 +25,7 @@ const withAid = (s) => ({ ...s, aid: { ...s.aid, enabled: true, left: { ...s.aid
 const settingsFor = (profile, aid = false) => (aid ? withAid(selectProfile(initialSettings(), profile)) : selectProfile(initialSettings(), profile));
 
 test('TC-129 T-017#AC-1 chart frame: axis titles, a gridline per 10 dB and per band, monotone scales', () => {
-  const frame = chartFrame({ width: 500, height: 350, lo: -10, hi: 120, xTitle: 'Pitch X', yTitle: 'Loud Y' });
+  const frame = chartFrame({ width: 500, height: 350, lo: -10, hi: 120, xTitle: 'Pitch X', yTitle: 'Loud Y', copy });
   assert.match(frame.svg, />Pitch X</);
   assert.match(frame.svg, />Loud Y</);
   assert.equal(tags(frame.svg, /<line class="grid[^"]*" x1="([\d.]+)" x2="\1"/g).length, BANDS.length);
@@ -37,7 +37,7 @@ test('TC-129 T-017#AC-1 chart frame: axis titles, a gridline per 10 dB and per b
 });
 
 test('TC-129 T-017#AC-1 ear markers: right circles and left crosses at each band, clamped to the chart', () => {
-  const frame = chartFrame({ width: 500, height: 350, lo: 10, hi: 80, xTitle: 'x', yTitle: 'y' });
+  const frame = chartFrame({ width: 500, height: 350, lo: 10, hi: 80, xTitle: 'x', yTitle: 'y', copy });
   const left = [...BANDS.map(() => 40)]; left[0] = 100;
   const right = BANDS.map((_, i) => 10 + i * 5);
   const svg = earMarkers({ ...frame, ears: { left, right }, r: 4.5 });
@@ -98,8 +98,8 @@ test('TC-129 T-017#AC-1 built page has the tabs, picture, count and a place for 
   assert.match(body, new RegExp(`>${copy.picture.speech}<`));
   assert.match(body, new RegExp(`>${copy.picture.every}<`));
   assert.match(body, new RegExp(copy.picture.faded));
-  assert.match(body, new RegExp(`${copy.picture.right}`));
-  assert.match(body, new RegExp(`${copy.picture.left}`));
+  assert.ok(body.includes(copy.picture.right), 'right ear legend');
+  assert.ok(body.includes(copy.picture.left), 'left ear legend');
   assert.doesNotMatch(body, /<svg[^>]*data-testid="picture"/);
 });
 
@@ -197,7 +197,7 @@ test('TC-129 T-017#AC-1 the lost area follows the better ear with the aid gain, 
   const plain = settingsFor('moderate');
   const aided = settingsFor('moderate', true);
   assert.notEqual(lost(plain), lost(aided));
-  const frame = chartFrame({ width: 500, height: 350, lo: -10, hi: 120, xTitle: 'x', yTitle: 'y' });
+  const frame = chartFrame({ width: 500, height: 350, lo: -10, hi: 120, xTitle: 'x', yTitle: 'y', copy });
   const best = plain.ears.left.map((v, i) => Math.min(v, plain.ears.right[i]) - 20);
   assert.ok(lost(aided).includes(`${frame.X(BANDS[3])},${frame.Y(Math.max(-10, best[3]))}`));
 });

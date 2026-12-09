@@ -203,8 +203,8 @@ test('TC-100 TC-103 T-013#AC-1 T-013#AC-2 the page has the aid toggle, note, and
 });
 
 test('TC-102 T-013#AC-1 edge: aid limits have their own messages and are shown by the controls', async () => {
-  assert.equal(copy.errors.aid_gain_range, 'Enter a gain from 0 to 50 dB.');
-  assert.equal(copy.errors.aid_ratio_range, 'Enter a ratio from 1 to 3.');
+  assert.equal(copy.errors.aid_gain_range, 'That gain is outside 0 to 50 dB. Enter a value from 0 to 50 dB.');
+  assert.equal(copy.errors.aid_ratio_range, 'That ratio is outside 1:1 to 3:1. Enter a value from 1:1 to 3:1.');
   const html = await buildHtml();
   const body = html.slice(html.indexOf('<body>'), html.indexOf('<script>'));
   const advanced = body.slice(body.indexOf('data-testid="advanced"'), body.indexOf('</details>'));

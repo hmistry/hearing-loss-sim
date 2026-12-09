@@ -5,8 +5,8 @@ tier: med
 size: S
 depends_on:
 - T-015
-status: blocked
-note: "On hold: user reviews after all tickets are done. Proposal only."
+status: doing
+note: "Applying per user decisions in docs/copy_proposal_extras.md"
 fr:
 - FR-10
 - FR-11

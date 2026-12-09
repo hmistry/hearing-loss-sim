@@ -160,9 +160,9 @@ test('TC-083 TC-085 TC-087 T-010#AC-1 T-010#AC-2 T-010#AC-3 the page has the ent
   assert.match(advanced, /<input[^>]*type="checkbox"[^>]*data-testid="link-ears"|<input[^>]*data-testid="link-ears"[^>]*type="checkbox"/);
   for (const id of ['ear-left', 'ear-right', 'cap-note']) assert.match(advanced, new RegExp(`data-testid="${id}"`), id);
   assert.match(advanced, /data-testid="cap-note"[^>]*hidden/);
-  for (const text of [copy.audiogram.link, copy.audiogram.left, copy.audiogram.right, copy.audiogram.capped, copy.audiogram.title]) {
+  for (const text of [copy.audiogram.link, copy.extras.ear_left, copy.extras.ear_right, copy.audiogram.capped, copy.audiogram.title]) {
     assert.ok(advanced.includes(text), text);
   }
   assert.ok(html.includes('value_range'), 'the coded error reaches main.js through copy');
-  assert.equal(copy.errors.value_range, 'Enter a number from -10 to 120.');
+  assert.equal(copy.errors.value_range, 'That value is outside the range. Enter a number from {lo} to {hi} dB HL.');
 });
