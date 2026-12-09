@@ -14,3 +14,15 @@ On hold until the user reviews it after all tickets are done. Source: hearing-ai
 10. aria-valuetext literal (src/ui/main.js:156). Same as T-021 item 1; do it once.
 
 No change: aid.range_hint units (inside Advanced), README unverified-constants note (developer-facing), aid controls literals (none found).
+
+## Decisions (user review)
+- 1 Limits wording: apply.
+- 2 "Without hearing aid": apply.
+- 3 Ratio format 1:1 to 3:1: apply.
+- 4 Now-playing text: apply.
+- 5 Mode button label swap: keep the swap (no change; TC-104 stays).
+- 6 Gain error: apply.
+- 7 Ratio error: apply.
+- 8 Copy player keys instead of the YAML alias: apply.
+- 9 Fit hint: apply.
+- 10 aria-valuetext: covered by T-021 items 1-4.
