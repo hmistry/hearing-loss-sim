@@ -3,4 +3,4 @@ phase: build
 gates_approved: [prd, spec_tests, tickets, feature]
 updated: 2026-12-09
 ---
-Next: T-006 Add hearing profile selection
+Next: Gate 3 for audio-input, then start profiles (next feature); soft stop is 70% (D-009)
