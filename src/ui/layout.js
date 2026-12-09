@@ -23,7 +23,16 @@ export function layout(copy, icon) {
 <div class="seg" role="group" aria-label="${t(copy.steps.hearing)}">${kinds}</div>
 <div class="amount" data-amount hidden><input type="range" data-testid="severity" min="0" max="3" step="1" value="1" aria-label="${t(copy.profile.overall)}" autocomplete="off"><div class="ticks" aria-hidden="true">${ticks}</div></div>
 <p class="pname" data-testid="profile-name" role="status"></p>
-<p class="pdesc" data-testid="profile-desc"></p>`;
+<p class="pdesc" data-testid="profile-desc"></p>
+<div class="seg view" role="group">${button('view-speech', copy.picture.speech)}${button('view-every', copy.picture.every)}</div>
+<div class="picture" data-testid="picture">
+<p class="count" data-testid="heard-count" aria-live="polite"></p>
+<div class="chart" data-chart></div>
+<p class="legend hint"><span class="r"><span aria-hidden="true">○ </span>${t(copy.picture.right)}</span><span class="l"><span aria-hidden="true">✕ </span>${t(copy.picture.left)}</span></p>
+<p class="hint">${t(copy.picture.faded)}</p>
+<p class="hint" data-ling></p>
+<div class="sr" data-list></div>
+</div>`;
   const scenes = ['soft', 'normal', 'loud'].map((name) => button(`scene-${name}`, copy.scene[name])).join('');
 
   return `<h1>${t(copy.app.title)}</h1>

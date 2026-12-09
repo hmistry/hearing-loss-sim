@@ -4,7 +4,7 @@
   --serif: Newsreader, Georgia, serif; --sans: Figtree, system-ui, sans-serif;
   --bg: #f4f8fb; --card: #fff; --ink: #1c2e42; --mute: #56697c; --line: #dfe9f1;
   --accent: #1f4e7a; --soft: #e7f4f5; --stage: #183a5c; --turq: #14918b; --turq-ink: #0d6f6a;
-  --aqua: #9fe3de; --band: #f5cd47; --note: #fdf5d6; --veil: #ffffff1f; --shade: #2a23401f;
+  --aqua: #9fe3de; --right: #c22f3d; --left: #1b62c9; --band: #f5cd47; --note: #fdf5d6; --veil: #ffffff1f; --shade: #2a23401f;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -83,3 +83,26 @@ details[open] > summary.title::after { content: "▴"; }
 .ticks { display: flex; justify-content: space-between; gap: 4px; color: var(--mute); font-size: var(--t4); }
 .pname { margin: 12px 0 0; font-weight: 600; }
 .pdesc { margin: 0; color: var(--mute); }
+
+.view { margin-top: 12px; }
+.picture { margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; }
+.count { margin: 0 0 8px; font-weight: 600; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { fill: var(--ink); font-size: var(--t4); }
+.chart .axis { font-weight: 600; }
+.chart .grid { stroke: var(--line); }
+.chart .grid.mid { stroke-dasharray: 3 4; }
+.chart .banana { fill: var(--band); opacity: .24; }
+.chart .lost { fill: var(--ink); opacity: .06; }
+.chart .e-r, .chart .e-l { fill: none; stroke-width: 1.8; }
+.chart .e-r { stroke: var(--right); }
+.chart .e-l { stroke: var(--left); }
+.chart .e-l polyline { stroke-dasharray: 7 5; }
+.chart .snd { color: var(--accent); }
+.chart .snd.gone { opacity: .3; }
+.chart .ling { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.hint { margin: 4px 0 0; color: var(--mute); font-size: var(--t4); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 600; }
+.legend .r { color: var(--right); }
+.legend .l { color: var(--left); }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

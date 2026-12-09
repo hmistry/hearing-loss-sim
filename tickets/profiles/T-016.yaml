@@ -5,8 +5,8 @@ tier: high
 size: S
 depends_on:
 - T-006
-status: doing
-note: ''
+status: done
+note: "TC-128 needs setLinkEars etc. from T-010/T-012; red until then"
 fr:
 - FR-13
 spec_ref: "tech_spec.md \xA73 picture.js"

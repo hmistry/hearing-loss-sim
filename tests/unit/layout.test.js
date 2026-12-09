@@ -35,7 +35,7 @@ test('TC-133 T-018#AC-1 Advanced is a collapsed details; existing controls are i
   assert.doesNotMatch(details, /\sopen\b/);
   const ids = [...body.matchAll(/data-testid="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(ids, ['disclaimer', 'kind-age', 'kind-noise', 'kind-overall', 'kind-custom', 'severity', 'profile-name',
-    'profile-desc', 'sample-voice', 'sample-noise', 'sample-sweep', 'source-info', 'meter', 'play', 'mode-original',
+    'profile-desc', 'view-speech', 'view-every', 'picture', 'heard-count', 'sample-voice', 'sample-noise', 'sample-sweep', 'source-info', 'meter', 'play', 'mode-original',
     'mode-processed', 'stop', 'volume', 'busy', 'cancel', 'quiet-note', 'error', 'setup-reopen',
     'advanced', 'scene-soft', 'scene-normal', 'scene-loud', 'made-note', 'setup', 'check-left', 'check-right',
     'reference', 'no-sound-help', 'setup-skip', 'setup-done']);

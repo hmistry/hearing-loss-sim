@@ -7,8 +7,10 @@ import { LOSS_SHARE } from '../dsp/render.js';
 import { createRenderer } from './renderer.js';
 import { createPlayer } from './player.js';
 import { createController, errorCode } from './controller.js';
+import { buildPicture } from './picture.js';
 
 const copy = __COPY__;
+const icons = __ICONS__;
 
 const find = (testid) => document.querySelector(`[data-testid="${testid}"]`);
 const tiles = Object.fromEntries(['voice', 'noise', 'sweep'].map((name) => [name, find(`sample-${name}`)]));
@@ -25,6 +27,11 @@ const amount = document.querySelector('[data-amount]');
 const profileName = find('profile-name');
 const profileDesc = find('profile-desc');
 const advanced = find('advanced');
+const views = { speech: find('view-speech'), every: find('view-every') };
+const heardCount = find('heard-count');
+const chart = document.querySelector('[data-chart]');
+const soundList = document.querySelector('[data-list]');
+const lingNote = document.querySelector('[data-ling]');
 const STEPS = ['normal', 'mild', 'moderate', 'severe'];
 const play = find('play');
 const setup = find('setup');
@@ -85,7 +92,25 @@ function start() {
     meter.style.setProperty('--level', player.level());
     if (metering) requestAnimationFrame(animate);
   };
+  // The picture is redrawn only when the settings, the tab or the width moved.
+  let view = 'speech';
+  let drawn = null;
+  const drawPicture = () => {
+    const settings = controller.settings();
+    const measured = Math.round(chart.clientWidth);
+    const width = measured > 0 ? Math.max(240, measured) : 500;
+    for (const [name, button] of Object.entries(views)) button.setAttribute('aria-pressed', String(name === view));
+    if (drawn && drawn.settings === settings && drawn.view === view && drawn.width === width) return;
+    drawn = { settings, view, width };
+    const picture = buildPicture({ settings, view, width, copy, icons });
+    chart.innerHTML = picture.svg;
+    heardCount.textContent = picture.count;
+    soundList.innerHTML = picture.list;
+    lingNote.textContent = picture.ling;
+    lingNote.hidden = !picture.ling;
+  };
   const update = () => {
+    drawPicture();
     const { playing, mode } = controller.playback();
     play.dataset.playing = String(controller.active());
     play.setAttribute('aria-label', controller.active() ? copy.play.pause : copy.play.play);
@@ -323,6 +348,13 @@ function start() {
   for (const [spl, button] of Object.entries(scenes)) {
     button.addEventListener('click', guarded(() => controller.setScene(Number(spl))));
   }
+  for (const [name, button] of Object.entries(views)) {
+    button.addEventListener('click', () => {
+      view = name;
+      drawPicture();
+    });
+  }
+  window.addEventListener('resize', drawPicture);
   for (const name of ['age', 'noise']) kinds[name].addEventListener('click', guarded(() => controller.selectProfile(name)));
   kinds.overall.addEventListener('click', guarded(() => controller.selectProfile(STEPS[Number(severity.value)])));
   kinds.custom.addEventListener('click', guarded(() => {

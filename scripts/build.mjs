@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { parse } from 'yaml';
 import { escapeHtml, layout } from '../src/ui/layout.js';
+import { EVERY_ICONS } from '../src/ui/picture.js';
 
 const path = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 
@@ -35,10 +36,18 @@ function licences() {
   return `/*!\n${texts.join('\n').replace(/https?:\/\//g, '').replaceAll('*/', '* /')}\n*/\n`;
 }
 
+function iconShapes(name) {
+  const svg = readFileSync(path(`node_modules/lucide-static/icons/${name}.svg`), 'utf8');
+  return svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>'));
+}
+
+// The shapes of the everyday-sound icons, drawn into the chart by the page (__ICONS__).
+const chartIcons = () => Object.fromEntries(Object.values(EVERY_ICONS)
+  .map((name) => [name, iconShapes(name).replace(/\s*\n\s*/g, '')]));
+
 // One Lucide icon as inline SVG, so only the icons the layout asks for are embedded.
 function icon(name, size) {
-  const svg = readFileSync(path(`node_modules/lucide-static/icons/${name}.svg`), 'utf8');
-  const shapes = svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>'));
+  const shapes = iconShapes(name);
   return `<svg data-icon="${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" `
     + 'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
     + `${shapes.replace(/\s*\n\s*/g, '')}</svg>`;
@@ -71,7 +80,9 @@ ${script}</script>
 export async function buildHtml() {
   const copy = parse(readFileSync(path('docs/copy.yaml'), 'utf8'));
   const worker = await bundle('src/ui/worker.js');
-  const js = await bundle('src/ui/main.js', { __COPY__: JSON.stringify(copy), __WORKER__: JSON.stringify(worker) });
+  const js = await bundle('src/ui/main.js', {
+    __COPY__: JSON.stringify(copy), __WORKER__: JSON.stringify(worker), __ICONS__: JSON.stringify(chartIcons()),
+  });
   const css = licences() + fontFaces() + readFileSync(path('src/ui/style.css'), 'utf8');
   return page({ title: copy.app.title, css, js, body: layout(copy, icon) });
 }

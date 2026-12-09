@@ -10,11 +10,11 @@
   },
   "status": {
    "doing": 1,
-   "done": 11,
-   "todo": 7
+   "done": 12,
+   "todo": 6
   }
  },
- "generated": "2026-12-09T05:23:22Z",
+ "generated": "2026-12-09T05:24:47Z",
  "tickets": [
   {
    "depends_on": [],
@@ -203,7 +203,7 @@
    "id": "T-016",
    "path": "tickets/profiles/T-016.yaml",
    "size": "S",
-   "status": "doing",
+   "status": "done",
    "tier": "high",
    "title": "Implement the sound picture data and heard rule"
   },
@@ -215,7 +215,7 @@
    "id": "T-017",
    "path": "tickets/profiles/T-017.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "high",
    "title": "Draw the sound picture"
   },

@@ -143,6 +143,7 @@ export function createController({
     mode: () => mode,
     scene: () => current.scene,
     profile: () => current.profile,
+    settings: () => current, // replaced, never changed in place, so identity tells whether it moved
     busy: () => job !== null,
     quiet: () => quietRender && playback().playing && playback().mode !== 'original',
     togglePlay,

@@ -10,7 +10,7 @@ const browser = readonly([
   'atob', 'DataTransfer', 'File', 'DOMException',
 ]);
 // Filled in by scripts/build.mjs.
-const injected = readonly(['__COPY__', '__WORKER__']);
+const injected = readonly(['__COPY__', '__WORKER__', '__ICONS__']);
 
 export default defineConfig([
   globalIgnores(['delete/', 'dist/', 'mockups/', 'tools/', 'test-results/', 'playwright-report/']),
