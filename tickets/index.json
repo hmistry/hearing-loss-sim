@@ -9,12 +9,11 @@
    "simulation": 7
   },
   "status": {
-   "doing": 1,
-   "done": 9,
+   "done": 10,
    "todo": 9
   }
  },
- "generated": "2026-12-09T04:51:42Z",
+ "generated": "2026-12-09T05:01:05Z",
  "tickets": [
   {
    "depends_on": [],
@@ -118,7 +117,7 @@
    "id": "T-009",
    "path": "tickets/audio-input/T-009.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "critical",
    "title": "Record from the microphone"
   },

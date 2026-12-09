@@ -7,3 +7,4 @@
 {"ts":"2026-12-09T04:32:49+00:00","ticket":"T-019","feature":"simulation","tier":"high","size":"S","model":"sonnet","effort":"high","usage_pct":50,"retries":0,"review_cycles":1}
 {"ts":"2026-12-09T04:44:25+00:00","ticket":"T-007","feature":"audio-input","tier":"high","size":"S","model":"sonnet","effort":"high","usage_pct":54,"retries":0,"review_cycles":1}
 {"ts":"2026-12-09T04:51:40+00:00","ticket":"T-008","feature":"audio-input","tier":"high","size":"S","model":"sonnet","effort":"high","usage_pct":58,"retries":0,"review_cycles":2}
+{"ts":"2026-12-09T05:01:05+00:00","ticket":"T-009","feature":"audio-input","tier":"critical","size":"M","model":"sonnet","effort":"high","usage_pct":64,"retries":0,"review_cycles":2}

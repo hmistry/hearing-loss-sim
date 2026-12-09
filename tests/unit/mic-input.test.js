@@ -216,7 +216,7 @@ test('TC-080 TC-082 T-009#AC-2 edge: peak just over -60 dBFS on one channel only
 });
 
 test('TC-080 T-009#AC-2 a take that cannot be decoded is mic_silent; memory when allocation fails; tracks released', async () => {
-  for (const [message, expected] of [['EncodingError', 'mic_silent'], ['Array buffer allocation failed', 'memory']]) {
+  for (const [message, expected] of [['EncodingError', 'mic_silent'], ['Array buffer allocation failed', 'memory_record']]) {
     const { stream, start } = take({ options: { decode: async () => { throw new Error(message); } } });
     const session = await start();
     session.stop();

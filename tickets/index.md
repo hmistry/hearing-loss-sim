@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T04:51:42Z
+Generated: 2026-12-09T05:01:05Z
 
 ## audio-input
 
@@ -8,7 +8,7 @@ Generated: 2026-12-09T04:51:42Z
 |---|---|---|---|---|---|
 | T-007 | Add noise and sweep samples | high | S | done | T-005 |
 | T-008 | Load audio files | high | S | done | T-007 |
-| T-009 | Record from the microphone | critical | M | doing | T-008 |
+| T-009 | Record from the microphone | critical | M | done | T-008 |
 
 ## audiogram
 

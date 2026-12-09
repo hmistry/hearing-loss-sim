@@ -114,7 +114,7 @@ export async function startRecording({
       decoded = await decode(bytes.buffer);
     } catch (error) {
       // A take with no audio frames in it (a dead mic) cannot be decoded: to the user that is silence.
-      throw fail(outOfMemory(error) ? 'memory' : 'mic_silent');
+      throw fail(outOfMemory(error) ? 'memory_record' : 'mic_silent');
     }
     const [first, second] = decoded?.channels ?? [];
     if (!first?.length) throw fail('mic_silent');
@@ -125,7 +125,7 @@ export async function startRecording({
       // Cut to the limit; the copy also keeps the two channels from aliasing.
       return { left: first.slice(0, length), right: (second ?? first).slice(0, length), sampleRate: FS };
     } catch (error) {
-      throw fail(outOfMemory(error) ? 'memory' : 'generic');
+      throw fail(outOfMemory(error) ? 'memory_record' : 'generic');
     }
   };
   return {

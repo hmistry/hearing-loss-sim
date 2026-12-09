@@ -248,7 +248,7 @@ function start() {
     try {
       const audio = await take.result;
       if (request === loading) {
-        showSource(copy.input.record, audio, 'record');
+        showSource(copy.input.record_source, audio, 'record');
         ui.elapsed.textContent = copy.input.recorded.replace('{time}', clock(take.elapsed()));
       }
     } catch (e) {
