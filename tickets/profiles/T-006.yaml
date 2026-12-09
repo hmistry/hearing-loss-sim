@@ -5,7 +5,7 @@ tier: high
 size: M
 depends_on:
 - T-005
-status: todo
+status: doing
 note: ''
 fr:
 - FR-4

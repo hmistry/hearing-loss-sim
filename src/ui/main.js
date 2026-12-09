@@ -19,6 +19,13 @@ const recordPanel = document.querySelector('[data-record]');
 const sourceInfo = find('source-info');
 const buttons = { original: find('mode-original'), loss: find('mode-processed') };
 const scenes = { 50: find('scene-soft'), 65: find('scene-normal'), 80: find('scene-loud') };
+const kinds = Object.fromEntries(['age', 'noise', 'overall', 'custom'].map((name) => [name, find(`kind-${name}`)]));
+const severity = find('severity');
+const amount = document.querySelector('[data-amount]');
+const profileName = find('profile-name');
+const profileDesc = find('profile-desc');
+const advanced = find('advanced');
+const STEPS = ['normal', 'mild', 'moderate', 'severe'];
 const play = find('play');
 const setup = find('setup');
 const volumes = [find('volume'), setup.querySelector('input')];
@@ -88,6 +95,14 @@ function start() {
     for (const [spl, button] of Object.entries(scenes)) {
       button.setAttribute('aria-pressed', String(controller.scene() === Number(spl)));
     }
+    const profile = controller.profile();
+    const step = STEPS.indexOf(profile);
+    const kind = step >= 0 ? 'overall' : profile;
+    for (const [name, button] of Object.entries(kinds)) button.setAttribute('aria-pressed', String(name === kind));
+    amount.hidden = step < 0;
+    if (step >= 0) severity.value = String(step);
+    profileName.textContent = copy.profile[`${profile}_name`];
+    profileDesc.textContent = copy.profile[`${profile}_desc`];
     now.textContent = playing ? nowPlaying[mode] : '';
     busy.hidden = !controller.busy();
     if (busy.hidden) progress.removeAttribute('value');
@@ -308,6 +323,13 @@ function start() {
   for (const [spl, button] of Object.entries(scenes)) {
     button.addEventListener('click', guarded(() => controller.setScene(Number(spl))));
   }
+  for (const name of ['age', 'noise']) kinds[name].addEventListener('click', guarded(() => controller.selectProfile(name)));
+  kinds.overall.addEventListener('click', guarded(() => controller.selectProfile(STEPS[Number(severity.value)])));
+  kinds.custom.addEventListener('click', guarded(() => {
+    controller.selectProfile('custom');
+    advanced.open = true; // the stored values are edited there
+  }));
+  severity.addEventListener('input', guarded(() => controller.selectProfile(STEPS[Number(severity.value)])));
   // The error line is behind the dialog: leave setup so that it can be read.
   const inSetup = (action) => guarded(() => {
     try {

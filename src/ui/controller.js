@@ -1,5 +1,6 @@
 // Decides what is played. The player only ever receives what render or setupSound returned.
 import { setupSound } from '../dsp/render.js';
+import { selectProfile } from '../core/state.js';
 
 const MODES = ['original', 'loss'];
 const SCENES = [50, 65, 80];
@@ -141,6 +142,7 @@ export function createController({
     rendered: getRendered,
     mode: () => mode,
     scene: () => current.scene,
+    profile: () => current.profile,
     busy: () => job !== null,
     quiet: () => quietRender && playback().playing && playback().mode !== 'original',
     togglePlay,
@@ -178,6 +180,13 @@ export function createController({
       if (next === current.scene) return;
       const resume = active();
       current = { ...current, scene: next };
+      if (resume) start();
+      else onChange();
+    },
+    // Both ears take the profile; what is playing carries on from where it is, with the new sound.
+    selectProfile(id) {
+      current = selectProfile(current, id);
+      const resume = active();
       if (resume) start();
       else onChange();
     },

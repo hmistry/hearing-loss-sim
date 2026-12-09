@@ -17,13 +17,20 @@ export function layout(copy, icon) {
     .join('');
   const fileTile = `<button type="button" data-tile="file">${icon('file-audio', 26)}${t(copy.input.file)}</button>`;
   const recordTile = `<button type="button" data-tile="record">${icon('mic', 26)}${t(copy.input.record)}</button>`;
+  const kinds = ['age', 'noise', 'overall', 'custom'].map((name) => button(`kind-${name}`, copy.profile[name])).join('');
+  const ticks = ['normal', 'mild', 'moderate', 'severe'].map((name) => `<span>${t(copy.profile[name])}</span>`).join('');
+  const hearing = `
+<div class="seg" role="group" aria-label="${t(copy.steps.hearing)}">${kinds}</div>
+<div class="amount" data-amount hidden><input type="range" data-testid="severity" min="0" max="3" step="1" value="1" aria-label="${t(copy.profile.overall)}" autocomplete="off"><div class="ticks" aria-hidden="true">${ticks}</div></div>
+<p class="pname" data-testid="profile-name" role="status"></p>
+<p class="pdesc" data-testid="profile-desc"></p>`;
   const scenes = ['soft', 'normal', 'loud'].map((name) => button(`scene-${name}`, copy.scene[name])).join('');
 
   return `<h1>${t(copy.app.title)}</h1>
 <p class="tagline">${t(copy.app.tagline)}</p>
 <p class="how">${how}</p>
 <p class="disclaimer" data-testid="disclaimer">${t(copy.app.disclaimer)}</p>
-${step(1, copy.steps.hearing)}
+${step(1, copy.steps.hearing, hearing)}
 ${step(2, copy.steps.sound, `
 <div class="tiles">${tiles}${fileTile}${recordTile}</div>
 <div class="file" data-file></div>

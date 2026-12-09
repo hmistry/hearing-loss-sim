@@ -9,11 +9,12 @@
    "simulation": 7
   },
   "status": {
+   "doing": 1,
    "done": 10,
-   "todo": 9
+   "todo": 8
   }
  },
- "generated": "2026-12-09T05:08:01Z",
+ "generated": "2026-12-09T05:13:45Z",
  "tickets": [
   {
    "depends_on": [],
@@ -81,7 +82,7 @@
    "id": "T-006",
    "path": "tickets/profiles/T-006.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "high",
    "title": "Add hearing profile selection"
   },

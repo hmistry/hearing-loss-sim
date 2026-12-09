@@ -45,5 +45,5 @@ export default defineConfig([
   // Playwright callbacks run in the page.
   { files: ['tests/acceptance/**', 'playwright.config.js'], languageOptions: { globals: browser } },
   // Acceptance tests are locked during Dev, so unused imports there cannot be fixed.
-  { files: ['tests/acceptance/**'], rules: { 'no-unused-vars': 'off' } },
+  { files: ['tests/acceptance/**'], rules: { 'no-unused-vars': 'off', 'prefer-const': 'off' } },
 ]);
