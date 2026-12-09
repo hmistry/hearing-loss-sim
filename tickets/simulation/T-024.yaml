@@ -1,0 +1,28 @@
+id: T-024
+title: Add copyright, version and build date to the footer
+feature: simulation
+tier: med
+size: S
+depends_on:
+- T-018
+status: todo
+note: ''
+fr:
+- FR-12
+spec_ref: "tech_spec.md §7 and prod_spec.md FR-12 AC-3"
+description: 'Footer shows "Copyright 2026 Hiren Mistry, Mei Phing Lie", "Version 1.0" and "Built {date}"
+  (date injected by scripts/build.mjs). Copy change: FR-12 AC-3 and app.made become "Made with AI. It
+  can have mistakes." Copy change: picture.ling becomes "Circled on the chart: the Ling Six sounds (m,
+  oo, ah, ee, sh, s), are used by audiologists for a quick hearing check." All strings in docs/copy.yaml.'
+acceptance:
+- id: AC-1
+  text: Given the built page, when opened, then the footer shows the copyright line, version 1.0 and the
+    build date, and the made note reads "Made with AI. It can have mistakes."
+- id: AC-2
+  text: Given the Speech tab, when shown, then the Ling note reads as the new text
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: 'PRD change: FR-12 AC-3 wording, footer lines. Update docs/prod_spec.md and re-approve
+  Gate 1 delta before Dev. Locked tests that assert the old made note need the acceptance agent.
+  Version source: package.json or a constant; build date: build time, fixed format (ISO date).'
+out_of_scope: N/A

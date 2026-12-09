@@ -3,16 +3,17 @@
   "feature": {
    "audio-input": 3,
    "audiogram": 3,
-   "extras": 3,
+   "extras": 4,
    "hearing-aid": 3,
    "profiles": 4,
-   "simulation": 7
+   "simulation": 9
   },
   "status": {
-   "done": 23
+   "done": 23,
+   "todo": 3
   }
  },
- "generated": "2026-12-09T18:15:56Z",
+ "generated": "2026-12-09T18:39:46Z",
  "tickets": [
   {
    "depends_on": [],
@@ -288,6 +289,42 @@
    "status": "done",
    "tier": "med",
    "title": "Apply extras copy review fixes"
+  },
+  {
+   "depends_on": [
+    "T-018"
+   ],
+   "feature": "simulation",
+   "id": "T-024",
+   "path": "tickets/simulation/T-024.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "med",
+   "title": "Add copyright, version and build date to the footer"
+  },
+  {
+   "depends_on": [
+    "T-018"
+   ],
+   "feature": "simulation",
+   "id": "T-025",
+   "path": "tickets/simulation/T-025.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "med",
+   "title": "Match the page styling to mockup v5"
+  },
+  {
+   "depends_on": [
+    "T-014"
+   ],
+   "feature": "extras",
+   "id": "T-026",
+   "path": "tickets/extras/T-026.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "med",
+   "title": "Export original, 3 s gap and simulated sound"
   }
  ]
 }

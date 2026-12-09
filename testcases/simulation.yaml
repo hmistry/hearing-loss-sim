@@ -375,3 +375,24 @@ cases:
   - T-019#AC-1
   status: todo
   title: Given volume raised in setup, when Skip is pressed, then volume and its slider are 0.25
+- id: TC-142
+  tier: med
+  type: unit
+  traces_to:
+  - T-024#AC-1
+  status: todo
+  title: Given the built page, when opened, then the footer shows the copyright line, version 1.0, the build date and the new made note
+- id: TC-143
+  tier: med
+  type: unit
+  traces_to:
+  - T-024#AC-2
+  status: todo
+  title: Given the Speech tab, when shown, then the Ling note reads as the new text
+- id: TC-144
+  tier: med
+  type: unit
+  traces_to:
+  - T-025#AC-1
+  status: todo
+  title: Given the mismatches in docs/style_audit.md, when fixed, then the page matches mockup v5 at desktop and 360 px without horizontal scroll

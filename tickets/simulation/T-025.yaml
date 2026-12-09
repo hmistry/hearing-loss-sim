@@ -1,0 +1,25 @@
+id: T-025
+title: Match the page styling to mockup v5
+feature: simulation
+tier: med
+size: M
+depends_on:
+- T-018
+status: todo
+note: ''
+fr:
+- FR-12
+spec_ref: "tech_spec.md §7; mockups/v5"
+description: 'Audit the built page against mockups/v5 (index.html, v5.css, hearing-sim-v5.png) at desktop
+  and 360 px, list every mismatch (spacing, type, colour, controls, chart styling, state styles) in
+  docs/style_audit.md, then fix them within the style budget. The user may add their own list of
+  mismatches first.'
+acceptance:
+- id: AC-1
+  text: Given each mismatch in docs/style_audit.md, when fixed, then the built page matches mockup v5 at
+    desktop and 360 px with no horizontal scroll
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: 'Needs the user mismatch list or approval of the audit list before fixes. Screenshots
+  with Playwright; keep style variants within the §7 budget.'
+out_of_scope: Copy, behaviour and layout order changes.

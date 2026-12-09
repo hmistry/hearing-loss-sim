@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T18:15:56Z
+Generated: 2026-12-09T18:39:46Z
 
 ## audio-input
 
@@ -25,6 +25,7 @@ Generated: 2026-12-09T18:15:56Z
 | T-014 | Export WAV | med | S | done | T-013 |
 | T-015 | Add tinnitus simulation | critical | S | done | T-013 |
 | T-023 | Apply extras copy review fixes | med | S | done | T-015 |
+| T-026 | Export original, 3 s gap and simulated sound | med | S | todo | T-014 |
 
 ## hearing-aid
 
@@ -54,3 +55,5 @@ Generated: 2026-12-09T18:15:56Z
 | T-005 | Add sound setup and safety notices | critical | S | done | T-004 |
 | T-018 | Apply the visual design and page layout | med | M | done | T-003 |
 | T-019 | Reset volume on setup Skip | high | S | done | T-005 |
+| T-024 | Add copyright, version and build date to the footer | med | S | todo | T-018 |
+| T-025 | Match the page styling to mockup v5 | med | M | todo | T-018 |

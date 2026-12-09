@@ -1,0 +1,26 @@
+id: T-026
+title: Export original, 3 s gap and simulated sound
+feature: extras
+tier: med
+size: S
+depends_on:
+- T-014
+status: todo
+note: ''
+fr:
+- FR-10
+spec_ref: "tech_spec.md §3 wav.js; prod_spec.md FR-10"
+description: 'Export one stereo WAV: the original selected sound, then 3 s of silence, then the simulated
+  sound (aided when the aid is on, else with hearing loss). Same limiter and sample rate; volume
+  does not affect it.'
+acceptance:
+- id: AC-1
+  text: Given a sound, when exported, then the WAV is original, 3 s of silence, then the simulated render,
+    16-bit stereo, unaffected by volume
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: 'PRD change: FR-10 AC-1 (no longer a single selected version). Update docs/prod_spec.md
+  and tech_spec §3, re-approve before Dev. Locked TC-029 (extras spec and node test) must change via
+  the acceptance agent. Open: what a mode set to Original exports (proposal: same file). A 300 s clip
+  gives about 600 s, 115 MB: check memory and keep the export guard.'
+out_of_scope: N/A
