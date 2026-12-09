@@ -39,7 +39,7 @@ test('TC-133 T-018#AC-1 Advanced is a collapsed details; existing controls are i
     'profile-desc', 'view-speech', 'view-every', 'picture', 'heard-count', 'sample-voice', 'sample-noise', 'sample-sweep', 'source-info', 'meter', 'play', 'mode-original',
     'mode-processed', 'stop', 'volume', 'busy', 'cancel', 'quiet-note', 'error', 'setup-reopen',
     'advanced', 'scene-soft', 'scene-normal', 'scene-loud',
-    'ear-left', 'ear-right', 'link-ears', ...BANDS.map((hz) => `band-${hz}`), 'cap-note', 'made-note', 'setup', 'check-left', 'check-right',
+    'ear-left', 'ear-right', 'link-ears', 'audiogram', ...BANDS.map((hz) => `band-${hz}`), 'cap-note', 'made-note', 'setup', 'check-left', 'check-right',
     'reference', 'no-sound-help', 'setup-skip', 'setup-done']);
 });
 

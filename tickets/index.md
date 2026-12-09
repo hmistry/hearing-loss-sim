@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T06:23:35Z
+Generated: 2026-12-09T06:29:21Z
 
 ## audio-input
 
@@ -14,8 +14,8 @@ Generated: 2026-12-09T06:23:35Z
 
 | ID | Title | Tier | Size | Status | Depends on |
 |---|---|---|---|---|---|
-| T-010 | Add audiogram number entry in Advanced | high | M | doing | T-017 |
-| T-011 | Add the editable audiogram chart | high | M | todo | T-010 |
+| T-010 | Add audiogram number entry in Advanced | high | M | done | T-017 |
+| T-011 | Add the editable audiogram chart | high | M | doing | T-010 |
 
 ## extras
 

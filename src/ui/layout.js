@@ -73,6 +73,7 @@ ${button('setup-reopen', copy.setup.reopen, ' class="pill"')}
 <p class="hint">${t(copy.audiogram.scene_hint)}</p>
 <div class="seg" role="group" aria-labelledby="audiogram-title">${button('ear-left', copy.audiogram.left)}${button('ear-right', copy.audiogram.right)}</div>
 <label class="link"><input type="checkbox" data-testid="link-ears" checked>${t(copy.audiogram.link)}</label>
+<div class="chart ag" data-testid="audiogram" data-audiogram tabindex="0" role="slider" aria-orientation="vertical" aria-label="${t(copy.audiogram.title)}"></div>
 <div class="bands" role="group" aria-labelledby="audiogram-title">${bands}</div>
 <p class="hint" data-testid="cap-note" role="status" hidden>${t(copy.audiogram.capped)}</p>
 </details>

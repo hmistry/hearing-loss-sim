@@ -11,11 +11,11 @@
   "status": {
    "blocked": 1,
    "doing": 1,
-   "done": 13,
-   "todo": 5
+   "done": 14,
+   "todo": 4
   }
  },
- "generated": "2026-12-09T06:23:35Z",
+ "generated": "2026-12-09T06:29:21Z",
  "tickets": [
   {
    "depends_on": [],
@@ -131,7 +131,7 @@
    "id": "T-010",
    "path": "tickets/audiogram/T-010.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "high",
    "title": "Add audiogram number entry in Advanced"
   },
@@ -143,7 +143,7 @@
    "id": "T-011",
    "path": "tickets/audiogram/T-011.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "high",
    "title": "Add the editable audiogram chart"
   },

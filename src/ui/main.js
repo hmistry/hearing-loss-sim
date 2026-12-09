@@ -1,6 +1,6 @@
 // Page entry. __COPY__ (docs/copy.yaml) and __WORKER__ (worker script) are filled in by scripts/build.mjs.
 import { makeSample } from '../dsp/samples.js';
-import { initialSettings, exceedsCap } from '../core/state.js';
+import { initialSettings, setThreshold, exceedsCap } from '../core/state.js';
 import { describeSource, loadAudioFile } from '../core/source.js';
 import { startRecording, stopOnPageHide } from '../core/recorder.js';
 import { LOSS_SHARE } from '../dsp/render.js';
@@ -9,6 +9,8 @@ import { createPlayer } from './player.js';
 import { createController, errorCode } from './controller.js';
 import { BANDS } from '../dsp/constants.js';
 import { buildPicture } from './picture.js';
+import { buildAudiogram } from './audiogram.js';
+import { nearestBand, dbAt, keyEdit } from '../core/audiogram.js';
 
 const copy = __COPY__;
 const icons = __ICONS__;
@@ -31,6 +33,7 @@ const advanced = find('advanced');
 const views = { speech: find('view-speech'), every: find('view-every') };
 const heardCount = find('heard-count');
 const chart = document.querySelector('[data-chart]');
+const audiogram = document.querySelector('[data-audiogram]');
 const ears = { left: find('ear-left'), right: find('ear-right') };
 const linkEars = find('link-ears');
 const capNote = find('cap-note');
@@ -116,6 +119,12 @@ function start() {
   };
   // The number entries show the selected ear. A field being typed in keeps its text until it is committed.
   let selectedEar = 'left';
+  // The chart edits the selected ear's nearest band. An edit shows at once (pending) and applies on release or Enter.
+  let lastBand = 0; // the band the keys act on
+  let cursorBand = null; // the band marked on the chart while it has focus
+  let pending = null; // {band, value}
+  let dragging = null; // pointer id while one is down
+  let plane = null; // geometry of the chart as drawn
   const drawAudiogram = (settings) => {
     for (const [name, button] of Object.entries(ears)) button.setAttribute('aria-pressed', String(name === selectedEar));
     linkEars.checked = settings.linkEars;
@@ -123,7 +132,103 @@ function start() {
       if (input !== document.activeElement) input.value = String(settings.ears[selectedEar][i]);
     });
     capNote.hidden = !exceedsCap(settings);
+    const measured = Math.round(audiogram.clientWidth);
+    const shown = pending ? setThreshold(settings, selectedEar, pending.band, pending.value) : settings;
+    const band = pending?.band ?? cursorBand;
+    const built = buildAudiogram({ settings: shown, width: measured > 0 ? Math.max(240, measured) : 500, copy, ear: selectedEar, band });
+    plane = built;
+    audiogram.innerHTML = built.svg;
+    audiogram.dataset.ear = selectedEar;
+    const at = band ?? lastBand;
+    audiogram.setAttribute('aria-valuemin', String(built.lo));
+    audiogram.setAttribute('aria-valuemax', String(built.hi));
+    audiogram.setAttribute('aria-valuenow', String(shown.ears[selectedEar][at]));
+    audiogram.setAttribute('aria-valuetext', `${BANDS[at]} Hz, ${shown.ears[selectedEar][at]} dB HL`);
   };
+  const commitEdit = () => {
+    if (!pending) return;
+    const { band, value } = pending;
+    pending = null;
+    error.hidden = true;
+    const before = controller.settings();
+    try {
+      if (JSON.stringify(setThreshold(before, selectedEar, band, value).ears) !== JSON.stringify(before.ears)) {
+        controller.setThreshold(selectedEar, band, value);
+      }
+    } catch (e) {
+      fail(codeOf(e));
+    }
+    drawAudiogram(controller.settings());
+  };
+  const chartPoint = (event) => {
+    const box = audiogram.querySelector('svg').getBoundingClientRect();
+    return { x: ((event.clientX - box.left) * plane.width) / box.width, y: ((event.clientY - box.top) * plane.height) / box.height };
+  };
+  const dragTo = (event) => {
+    const { y } = chartPoint(event);
+    pending = { band: dragging.band, value: dbAt(y, plane) };
+    drawAudiogram(controller.settings());
+  };
+  audiogram.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || dragging !== null) return;
+    audiogram.setPointerCapture(event.pointerId);
+    const { x } = chartPoint(event);
+    commitEdit();
+    lastBand = nearestBand(x, plane.bandX);
+    cursorBand = lastBand;
+    dragging = { id: event.pointerId, band: lastBand };
+    dragTo(event);
+  });
+  audiogram.addEventListener('pointermove', (event) => {
+    if (dragging?.id === event.pointerId) dragTo(event);
+  });
+  audiogram.addEventListener('pointerup', (event) => {
+    if (dragging?.id !== event.pointerId) return;
+    dragTo(event);
+    dragging = null;
+    commitEdit();
+  });
+  audiogram.addEventListener('pointercancel', (event) => {
+    if (dragging?.id !== event.pointerId) return;
+    dragging = null;
+    pending = null;
+    drawAudiogram(controller.settings());
+  });
+  audiogram.addEventListener('focus', () => {
+    cursorBand = lastBand;
+    drawAudiogram(controller.settings());
+  });
+  audiogram.addEventListener('blur', () => {
+    commitEdit();
+    cursorBand = null;
+    drawAudiogram(controller.settings());
+  });
+  audiogram.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'Enter' || event.key === 'Escape') {
+      event.preventDefault();
+      if (event.key === 'Escape') pending = null;
+      commitEdit();
+      drawAudiogram(controller.settings());
+      return;
+    }
+    const settings = controller.settings();
+    const band = pending?.band ?? lastBand;
+    const value = pending?.value ?? settings.ears[selectedEar][band];
+    const next = keyEdit({ band, value }, event.key, { count: BANDS.length, lo: plane.lo, hi: plane.hi });
+    if (!next) return;
+    event.preventDefault();
+    if (next.band !== band) {
+      commitEdit();
+      lastBand = next.band;
+      cursorBand = lastBand;
+    } else {
+      pending = next;
+    }
+    drawAudiogram(controller.settings());
+  });
+  advanced.addEventListener('toggle', () => drawAudiogram(controller.settings()));
+
   const update = () => {
     drawPicture();
     const { playing, mode } = controller.playback();
@@ -370,7 +475,10 @@ function start() {
       drawPicture();
     });
   }
-  window.addEventListener('resize', drawPicture);
+  window.addEventListener('resize', () => {
+    drawPicture();
+    drawAudiogram(controller.settings());
+  });
   for (const [name, button] of Object.entries(ears)) {
     button.addEventListener('click', () => {
       selectedEar = name;

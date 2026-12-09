@@ -5,8 +5,8 @@ tier: high
 size: M
 depends_on:
 - T-017
-status: doing
-note: ''
+status: done
+note: "Re-linking ears does not sync them (spec silent); decide in review"
 fr:
 - FR-8
 spec_ref: "tech_spec.md \xA73 state.js"

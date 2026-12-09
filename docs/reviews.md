@@ -16,3 +16,4 @@
 | T-006 | high | 1 | 1 | approved | N/A |
 | T-016 | high | 1 | 1 | approved | N/A |
 | T-017 | high | 1 | 2 | approved after fix | 1 fixed (360 px label overlap, TC-131), quadratic loop fixed |
+| T-010 | high | 1 | 1 | approved | N/A |

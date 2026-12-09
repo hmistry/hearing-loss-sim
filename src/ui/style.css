@@ -98,6 +98,11 @@ details[open] > summary.title::after { content: "▴"; }
 .chart .e-r { stroke: var(--right); }
 .chart .e-l { stroke: var(--left); }
 .chart .e-l polyline { stroke-dasharray: 7 5; }
+.ag { touch-action: none; cursor: crosshair; border-radius: 10px; }
+.ag:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ag[data-ear="left"] .e-r, .ag[data-ear="right"] .e-l { opacity: .45; }
+.ag .e-r circle { fill: var(--card); }
+.ag .cursor { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 3; }
 .chart .snd { color: var(--accent); }
 .chart .snd.gone { opacity: .3; }
 .chart .ling { fill: none; stroke: var(--ink); stroke-width: 1.5; }
