@@ -19,3 +19,4 @@
 | T-010 | high | 1 | 1 | approved | N/A |
 | T-011 | high | 1 | 1 | approved | N/A |
 | T-012 | critical | 2 | 1 | approved | N/A |
+| T-013 | critical | 2 | 2 | approved after fix | 2 fixed (aid range messages and limits shown, duplicated helpers) |

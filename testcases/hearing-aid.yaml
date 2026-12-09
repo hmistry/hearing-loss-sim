@@ -159,3 +159,10 @@ cases:
   - T-012#AC-4
   status: todo
   title: 'Edge/invalid input: Given the aid enabled, when heard runs, then fitted gains bring back the expected sounds'
+- id: TC-140
+  tier: med
+  type: unit
+  traces_to:
+  - T-022#AC-1
+  status: todo
+  title: Given the approved copy table, when strings change, then aided copy avoids the Never words and matches the table

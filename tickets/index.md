@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T06:42:41Z
+Generated: 2026-12-09T06:53:24Z
 
 ## audio-input
 
@@ -30,7 +30,8 @@ Generated: 2026-12-09T06:42:41Z
 | ID | Title | Tier | Size | Status | Depends on |
 |---|---|---|---|---|---|
 | T-012 | Implement NAL-R fit, compression and aided render | critical | M | done | T-010 |
-| T-013 | Add hearing aid controls | critical | M | doing | T-012, T-011 |
+| T-013 | Add hearing aid controls | critical | M | done | T-012, T-011 |
+| T-022 | Apply hearing-aid copy review fixes | med | S | blocked | T-013 |
 
 ## profiles
 

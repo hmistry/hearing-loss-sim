@@ -1,0 +1,22 @@
+id: T-022
+title: Apply hearing-aid copy review fixes
+feature: hearing-aid
+tier: med
+size: S
+depends_on:
+- T-013
+status: blocked
+note: "On hold: user reviews after all tickets are done. Proposal only."
+fr:
+- FR-9
+spec_ref: docs/copy.yaml aid and play keys
+description: Proposal only, from the hearing-aid copy review. Not applied; the user reviews it after all
+  other tickets are done. Needs user approval before Dev starts.
+acceptance:
+- id: AC-1
+  text: Given the table in docs/copy_proposal_hearing_aid.md is approved, when the strings change, then
+    the aided copy avoids the voice.md Never words and matches the table
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: Before/after table in docs/copy_proposal_hearing_aid.md (items 1-10).
+out_of_scope: Profiles and audiogram strings.

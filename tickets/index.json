@@ -4,18 +4,17 @@
    "audio-input": 3,
    "audiogram": 3,
    "extras": 2,
-   "hearing-aid": 2,
+   "hearing-aid": 3,
    "profiles": 4,
    "simulation": 7
   },
   "status": {
-   "blocked": 2,
-   "doing": 1,
-   "done": 16,
+   "blocked": 3,
+   "done": 17,
    "todo": 2
   }
  },
- "generated": "2026-12-09T06:42:41Z",
+ "generated": "2026-12-09T06:53:24Z",
  "tickets": [
   {
    "depends_on": [],
@@ -168,7 +167,7 @@
    "id": "T-013",
    "path": "tickets/hearing-aid/T-013.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "critical",
    "title": "Add hearing aid controls"
   },
@@ -267,6 +266,18 @@
    "status": "blocked",
    "tier": "med",
    "title": "Apply audiogram copy review fixes"
+  },
+  {
+   "depends_on": [
+    "T-013"
+   ],
+   "feature": "hearing-aid",
+   "id": "T-022",
+   "path": "tickets/hearing-aid/T-022.yaml",
+   "size": "S",
+   "status": "blocked",
+   "tier": "med",
+   "title": "Apply hearing-aid copy review fixes"
   }
  ]
 }

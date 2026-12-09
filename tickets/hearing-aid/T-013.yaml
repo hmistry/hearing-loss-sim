@@ -6,8 +6,8 @@ size: M
 depends_on:
 - T-012
 - T-011
-status: doing
-note: ''
+status: done
+note: "Nice: aid edits ignore link-ears, UI silent; cache key hashes aid while off"
 fr:
 - FR-9
 spec_ref: "tech_spec.md \xA73 UI contract and Player rules"
