@@ -1,0 +1,24 @@
+id: T-031
+title: Audiogram controls order and checkbox style like mockup v5
+feature: audiogram
+tier: med
+size: S
+depends_on:
+- T-025
+status: todo
+note: ''
+fr:
+- FR-8
+- FR-11
+spec_ref: "prod_spec.md FR-8 AC-4; mockups/v5"
+description: '"Same for both ears" above the Left/Right selector; Left label blue, Right label red, the
+  selected one white with a 2 px ear-coloured outline; 26 px navy checkboxes (also tinnitus); an "Extras"
+  heading above tinnitus (copy extras.title).'
+acceptance:
+- id: AC-1
+  text: Given Advanced, when opened, then the checkbox is above the ear selector with blue Left and red Right
+    labels, checkboxes are 26 px navy, and tinnitus sits under an Extras heading
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: 'Keep testids link-ears, ear-left, ear-right, tinnitus. New copy in docs/copy.yaml.'
+out_of_scope: Audiogram behaviour.

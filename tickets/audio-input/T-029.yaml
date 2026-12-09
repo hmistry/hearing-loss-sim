@@ -1,0 +1,27 @@
+id: T-029
+title: File drop area and recorder like mockup v5
+feature: audio-input
+tier: med
+size: M
+depends_on:
+- T-025
+status: todo
+note: ''
+fr:
+- FR-2
+- FR-3
+spec_ref: "prod_spec.md FR-2 AC-3, FR-3 AC-4; mockups/v5"
+description: 'Your file: a large dashed drop area with an upload icon, bold "Choose a file or drop it here" and
+  the limit line; the browser file button is hidden (the whole area opens the picker). Record: a dashed
+  panel with a large round record button, level dots, elapsed time "0:00 / 3:00" and the hint centred.'
+acceptance:
+- id: AC-1
+  text: Given Your file, when chosen, then the drop area shows the icon, prompt and limit, with no native
+    file button, and clicking or dropping still loads a file
+- id: AC-2
+  text: Given Record, when chosen, then the panel shows a round record button, level dots, elapsed time out
+    of 3:00 and the hint, and one button starts and stops
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: 'Keep testids file-input, record button and meter ids. Style budget: tech_spec §7.'
+out_of_scope: Tile pressed state, copy changes.

@@ -1,19 +1,19 @@
 {
  "counts": {
   "feature": {
-   "audio-input": 3,
-   "audiogram": 3,
+   "audio-input": 4,
+   "audiogram": 4,
    "extras": 4,
-   "hearing-aid": 3,
+   "hearing-aid": 4,
    "profiles": 4,
-   "simulation": 10
+   "simulation": 11
   },
   "status": {
-   "doing": 1,
-   "done": 26
+   "done": 27,
+   "todo": 4
   }
  },
- "generated": "2026-12-09T22:13:50Z",
+ "generated": "2026-12-09T22:24:03Z",
  "tickets": [
   {
    "depends_on": [],
@@ -310,7 +310,7 @@
    "id": "T-025",
    "path": "tickets/simulation/T-025.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "med",
    "title": "Match the page styling to mockup v5"
   },
@@ -337,6 +337,54 @@
    "status": "done",
    "tier": "high",
    "title": "Fix silent audio in sound setup and playback"
+  },
+  {
+   "depends_on": [
+    "T-025"
+   ],
+   "feature": "simulation",
+   "id": "T-028",
+   "path": "tickets/simulation/T-028.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "med",
+   "title": "Listen card layout like mockup v5"
+  },
+  {
+   "depends_on": [
+    "T-025"
+   ],
+   "feature": "audio-input",
+   "id": "T-029",
+   "path": "tickets/audio-input/T-029.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "med",
+   "title": "File drop area and recorder like mockup v5"
+  },
+  {
+   "depends_on": [
+    "T-025"
+   ],
+   "feature": "hearing-aid",
+   "id": "T-030",
+   "path": "tickets/hearing-aid/T-030.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "high",
+   "title": "Aid fit sliders and compression drop-down like mockup v5"
+  },
+  {
+   "depends_on": [
+    "T-025"
+   ],
+   "feature": "audiogram",
+   "id": "T-031",
+   "path": "tickets/audiogram/T-031.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "med",
+   "title": "Audiogram controls order and checkbox style like mockup v5"
   }
  ]
 }

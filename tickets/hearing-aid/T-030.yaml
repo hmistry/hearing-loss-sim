@@ -1,0 +1,29 @@
+id: T-030
+title: Aid fit sliders and compression drop-down like mockup v5
+feature: hearing-aid
+tier: high
+size: M
+depends_on:
+- T-025
+status: todo
+note: ''
+fr:
+- FR-9
+spec_ref: "prod_spec.md FR-9 AC-3; tech_spec §3 state.js; mockups/v5"
+description: 'Replace the 11 gain number boxes with vertical range sliders (value above, band name below,
+  0 to 50 dB, step 1) and the compression text box with a drop-down of 1:1, 2:1 and 3:1. Keep the Reset to
+  automatic fit button and the NAL-R refit rules. State keeps ratio 1 to 3; the drop-down offers 1, 2, 3.'
+acceptance:
+- id: AC-1
+  text: Given the aid fit, when shown, then 11 vertical sliders show their value above and band below, gains
+    stay within 0 to 50 dB, and keyboard arrows change them
+- id: AC-2
+  text: Given Compression, when changed, then the ratio is 1, 2 or 3 and applies to the selected ear; Reset
+    returns the gains to the fit and the ratio to 1
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+- 'edge: gain and ratio bounds, reset, ear switch'
+technical_notes: 'Locked hearing-aid specs type into aid-gain-{hz} and aid-ratio: the acceptance agent
+  rewrites them for sliders and a select. Keep the testids. Style budget: input styles at most 2 (range,
+  select count as new styles; check tools/check style).'
+out_of_scope: NAL-R and compression processing.

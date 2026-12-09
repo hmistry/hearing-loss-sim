@@ -1,0 +1,25 @@
+id: T-028
+title: Listen card layout like mockup v5
+feature: simulation
+tier: med
+size: S
+depends_on:
+- T-025
+status: todo
+note: ''
+fr:
+- FR-6
+- FR-12
+spec_ref: "prod_spec.md FR-6 AC-3, FR-12 AC-2; mockups/v5"
+description: 'Remove the Stop button (Play toggles pause; Cancel stays for a render in progress). Put Sound
+  setup and Download audio on one line under the mode toggle, and the volume on its own full-width line
+  below, as in the mock. Copy play.stop is removed.'
+acceptance:
+- id: AC-1
+  text: Given the Listen card, when shown, then there is no Stop button, Sound setup and Download audio share
+    one line, and the volume slider has its own full-width line
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: 'Locked tests that use the stop testid (player.spec.js, setup specs) need the acceptance
+  agent. Keep testids export, setup-reopen, volume.'
+out_of_scope: Copy other than removing play.stop.

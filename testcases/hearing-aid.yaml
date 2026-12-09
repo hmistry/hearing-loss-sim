@@ -166,3 +166,31 @@ cases:
   - T-022#AC-1
   status: todo
   title: Given the approved copy table, when strings change, then aided copy avoids the Never words and matches the table
+- id: TC-153
+  tier: med
+  type: unit
+  traces_to:
+  - T-030#AC-1
+  status: todo
+  title: Given the aid fit, when shown, then 11 vertical sliders show value above and band below, gains stay 0 to 50 dB and arrows change them
+- id: TC-154
+  tier: med
+  type: unit
+  traces_to:
+  - T-030#AC-2
+  status: todo
+  title: Given Compression, when changed, then the ratio is 1, 2 or 3 for the selected ear; Reset restores the fit and ratio 1
+- id: TC-156
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-030#AC-1
+  status: todo
+  title: Given the aid fit, when shown, then 11 vertical sliders show value above and band below and gains stay within 0 to 50 dB
+- id: TC-157
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-030#AC-2
+  status: todo
+  title: Given Compression, when changed, then the ratio is 1, 2 or 3 for the selected ear and Reset restores the fit and ratio 1

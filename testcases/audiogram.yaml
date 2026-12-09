@@ -85,3 +85,10 @@ cases:
   - T-021#AC-1
   status: todo
   title: Given the approved copy table, when strings change, then no user-facing string is a code literal and copy matches
+- id: TC-155
+  tier: med
+  type: unit
+  traces_to:
+  - T-031#AC-1
+  status: todo
+  title: Given Advanced, when opened, then the checkbox is above the ear selector with blue Left and red Right, 26 px navy checkboxes and tinnitus under Extras

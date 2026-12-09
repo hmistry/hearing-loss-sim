@@ -5,8 +5,8 @@ tier: med
 size: M
 depends_on:
 - T-018
-status: doing
-note: "M-1..M-9 done (35 chromium specs, 312 node pass); P-1..P-5 placement diffs await user decision"
+status: done
+note: "M-1..M-9 done (0bd11c1); placement diffs split to T-028..T-031 (D-032)"
 fr:
 - FR-12
 spec_ref: "tech_spec.md §7; mockups/v5"

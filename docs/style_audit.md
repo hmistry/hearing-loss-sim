@@ -17,7 +17,7 @@ Fixes stay inside the style budget (tech_spec §7: 4 font sizes, 2 input styles,
 | M-8 | Advanced card (collapsed) | 76 px tall | ~92 px tall, extra space under the summary | Remove the extra padding or margin |
 | M-9 | 360 px segments | "Custom" and "Without hearing aid" never break mid-word | "Custo/m" breaks mid-word; "Without hearing aid" wraps to two lines | `overflow-wrap: normal` on segment buttons; smaller padding at 420 px and below; the longer aid label may wrap between words |
 
-## Placement differences found in Hearing aid, Listen and Advanced (added at your request)
+## Placement differences found in Hearing aid, Listen and Advanced (done in T-028..T-031, not T-025)
 | ID | Card | Mock v5 | Built | Touches |
 |---|---|---|---|---|
 | P-1 | Hearing aid | One-line note only | Two note lines (compression help + limits) | copy |
@@ -28,8 +28,10 @@ Fixes stay inside the style budget (tech_spec §7: 4 font sizes, 2 input styles,
 
 ## Not mismatches
 - Footer: differs from the mock by design (T-024, D-030).
-- Copy differences (e.g. "pick" vs "choose", "(circles)" in the legend, longer aid note) and the extra
-  controls (Stop, Download, Sound setup, source note "Voice, 0:06"): out of scope (copy, behaviour).
+- Copy differences (e.g. "pick" vs "choose", "(circles)" in the legend, longer aid note) and the source note
+  "Voice, 0:06": out of scope (copy, behaviour). Download stays in the Listen card by decision (D-032).
+- P-1 aid note stays two lines (copy). P-2 Listen: T-028. P-3, P-5: T-031. P-4: T-030. File and record
+  panels: T-029.
 
 ## Needs your call
 - M-3 adds 23 small elements to the picture markup (visual only, no behaviour). Include it?

@@ -39,7 +39,8 @@ Audiogram bands: 125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000 Hz
 - Priority: P0 | Tier: high | Feature: audio-input
 - Acceptance:
   - AC-1: Given a WAV, MP3 or M4A of up to 3 minutes, when chosen, then name and duration show and it plays.
-  - AC-3: Choosing "Your file" opens a picker below the sound tiles that also accepts drag and drop.
+  - AC-3: Choosing "Your file" opens a large dashed drop area below the sound tiles, with an upload icon,
+    "Choose a file or drop it here" and the format and length limit; there is no browser file button.
   - AC-2: Given an unreadable or over-long file, when chosen, then a message says why and what to do, and
     the previously loaded audio stays.
 
@@ -52,7 +53,8 @@ Audiogram bands: 125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000 Hz
   - AC-2: Given the microphone is denied, missing or blocked for local files, then a message explains it
     file and sample input still work, and previously loaded audio stays. A silent take is reported.
   - AC-3: The microphone is released as soon as recording stops, including when another sound is chosen.
-  - AC-4: Choosing "Record" opens a recorder below the sound tiles; one button starts and stops.
+  - AC-4: Choosing "Record" opens a dashed recorder below the sound tiles: a large round record button
+    starts and stops, with level dots, elapsed time out of 3:00 and a hint that it stays on the device.
 
 ### FR-4: Hearing profiles
 - Priority: P0 | Tier: high | Feature: profiles
@@ -84,7 +86,8 @@ interpolation between bands and time constants.
     position. With the hearing aid on, the second choice reads With hearing aid.
   - AC-2: When the profile or scene level changes during playback, then audio is reprocessed and resumes
     at the same position; a busy state shows while processing.
-  - AC-3: A Stop control and the volume stay reachable during playback. A level indicator shows it is
+  - AC-3: Play toggles pause; Cancel stops a render in progress. Under the mode toggle, Sound setup and Download
+    audio sit on one line, and the volume has its own full-width line below. A level indicator shows it is
     playing, with a note when the result may be nearly silent.
 
 ### FR-7: Safe output and volume setup
@@ -108,7 +111,8 @@ interpolation between bands and time constants.
     Custom and the next playback uses it.
   - AC-3: Entry is rounded to 5 dB; out-of-range or non-numeric entry is rejected with a message.
   - AC-4: "Same for both ears" is on by default: an edit sets that band in both ears. Off, only the
-    selected ear changes.
+    selected ear changes. The checkbox sits above the Left/Right selector, whose labels are blue and red.
+    Tinnitus sits under an "Extras" heading.
 
 ### FR-9: Hearing aid compensation
 - Priority: P2 | Tier: critical | Feature: hearing-aid
@@ -118,9 +122,9 @@ interpolation between bands and time constants.
   - AC-2: Default gain per ear and band follows the NAL-R formula from that audiogram, never below 0 dB
     or above 50 dB; 125 Hz uses the 250 Hz constant and 8000 Hz the 6000 Hz one. A band with threshold ≤ 0 gets 0 dB, as does an
     ear with all thresholds ≤ 20.
-  - AC-3: The user can adjust per-band gain per ear (0 to 50 dB) and compression ratio (1 to 3, default 1; kneepoint and timing in the tech spec), and
-    reset
-    to the automatic fit.
+  - AC-3: The user can adjust per-band gain per ear (0 to 50 dB) with 11 vertical sliders (value above, band
+    below) and choose a compression ratio of 1:1, 2:1 or 3:1 (default 1:1; kneepoint and timing in the tech
+    spec) from a drop-down, and reset to the automatic fit with a button.
   - AC-4: The page says an aid cannot restore normal hearing.
   - AC-6: A one-line note says what compression does.
 
@@ -143,7 +147,8 @@ interpolation between bands and time constants.
 - Acceptance:
   - AC-1: One column: title "Hearing Loss Simulator", "Hear it their way", instructions, disclaimer,
     then 1 Their hearing, 2 The sound, 3 Hearing aid, Listen, Advanced (collapsed).
-  - AC-2: Scene loudness, audiogram editing, aid fit, tinnitus and download are in Advanced.
+  - AC-2: Scene loudness, audiogram editing, aid fit and tinnitus are in Advanced; Download audio is in the
+    Listen card.
   - AC-3: The footer's first line is "Made with AI. It can have mistakes."; the second has "© 2026 Hiren
     Mistry, Mei Phing Lie" on the left and "v1.0, built {build date}" on the right.
 

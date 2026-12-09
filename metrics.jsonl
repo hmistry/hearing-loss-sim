@@ -24,3 +24,4 @@
 {"ts":"2026-12-09T20:57:54+00:00","ticket":"T-027","feature":"simulation","tier":"high","size":"M","model":null,"effort":null,"usage_pct":8,"retries":null,"review_cycles":null}
 {"ts":"2026-12-09T21:43:43+00:00","ticket":"T-024","feature":"simulation","tier":"med","size":"S","model":"haiku","effort":"low","usage_pct":12,"retries":0,"review_cycles":0}
 {"ts":"2026-12-09T21:53:01+00:00","ticket":"T-026","feature":"extras","tier":"med","size":"S","model":"haiku","effort":"low","usage_pct":15,"retries":0,"review_cycles":1}
+{"ts":"2026-12-09T22:24:03+00:00","ticket":"T-025","feature":"simulation","tier":"med","size":"M","model":"sonnet","effort":"high","usage_pct":24,"retries":0,"review_cycles":0}

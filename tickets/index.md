@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T22:13:50Z
+Generated: 2026-12-09T22:24:03Z
 
 ## audio-input
 
@@ -9,6 +9,7 @@ Generated: 2026-12-09T22:13:50Z
 | T-007 | Add noise and sweep samples | high | S | done | T-005 |
 | T-008 | Load audio files | high | S | done | T-007 |
 | T-009 | Record from the microphone | critical | M | done | T-008 |
+| T-029 | File drop area and recorder like mockup v5 | med | M | todo | T-025 |
 
 ## audiogram
 
@@ -17,6 +18,7 @@ Generated: 2026-12-09T22:13:50Z
 | T-010 | Add audiogram number entry in Advanced | high | M | done | T-017 |
 | T-011 | Add the editable audiogram chart | high | M | done | T-010 |
 | T-021 | Apply audiogram copy review fixes | med | S | done | T-011 |
+| T-031 | Audiogram controls order and checkbox style like mockup v5 | med | S | todo | T-025 |
 
 ## extras
 
@@ -34,6 +36,7 @@ Generated: 2026-12-09T22:13:50Z
 | T-012 | Implement NAL-R fit, compression and aided render | critical | M | done | T-010 |
 | T-013 | Add hearing aid controls | critical | M | done | T-012, T-011 |
 | T-022 | Apply hearing-aid copy review fixes | med | S | done | T-013 |
+| T-030 | Aid fit sliders and compression drop-down like mockup v5 | high | M | todo | T-025 |
 
 ## profiles
 
@@ -56,5 +59,6 @@ Generated: 2026-12-09T22:13:50Z
 | T-018 | Apply the visual design and page layout | med | M | done | T-003 |
 | T-019 | Reset volume on setup Skip | high | S | done | T-005 |
 | T-024 | Add copyright, version and build date to the footer | med | S | done | T-018 |
-| T-025 | Match the page styling to mockup v5 | med | M | doing | T-018 |
+| T-025 | Match the page styling to mockup v5 | med | M | done | T-018 |
 | T-027 | Fix silent audio in sound setup and playback | high | M | done | T-018 |
+| T-028 | Listen card layout like mockup v5 | med | S | todo | T-025 |

@@ -178,3 +178,17 @@ cases:
   status: todo
   title: 'Edge/invalid input: Given "Record" is chosen, when the panel opens, then one button starts and stops; choosing another
     sound stops and releases the mic'
+- id: TC-151
+  tier: med
+  type: unit
+  traces_to:
+  - T-029#AC-1
+  status: todo
+  title: Given Your file, when chosen, then the drop area shows icon, prompt and limit with no native file button and still loads a file
+- id: TC-152
+  tier: med
+  type: unit
+  traces_to:
+  - T-029#AC-2
+  status: todo
+  title: Given Record, when chosen, then a round record button, level dots, elapsed time out of 3:00 and the hint show; one button starts and stops
