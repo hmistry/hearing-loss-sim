@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T05:13:45Z
+Generated: 2026-12-09T05:23:22Z
 
 ## audio-input
 
@@ -35,8 +35,8 @@ Generated: 2026-12-09T05:13:45Z
 
 | ID | Title | Tier | Size | Status | Depends on |
 |---|---|---|---|---|---|
-| T-006 | Add hearing profile selection | high | M | doing | T-005 |
-| T-016 | Implement the sound picture data and heard rule | high | S | todo | T-006 |
+| T-006 | Add hearing profile selection | high | M | done | T-005 |
+| T-016 | Implement the sound picture data and heard rule | high | S | doing | T-006 |
 | T-017 | Draw the sound picture | high | M | todo | T-016 |
 
 ## simulation

@@ -13,3 +13,4 @@
 | T-007 | high | 1 | 1 | approved | N/A |
 | T-008 | high | 1 | 1 | approved after fix | 1 fixed (memory error code, TC-004) |
 | T-009 | critical | 2 | 2 | approved after fix | 1 fixed (page-hide mic release), 2 nice-to-have fixed |
+| T-006 | high | 1 | 1 | approved | N/A |

@@ -10,11 +10,11 @@
   },
   "status": {
    "doing": 1,
-   "done": 10,
-   "todo": 8
+   "done": 11,
+   "todo": 7
   }
  },
- "generated": "2026-12-09T05:13:45Z",
+ "generated": "2026-12-09T05:23:22Z",
  "tickets": [
   {
    "depends_on": [],
@@ -82,7 +82,7 @@
    "id": "T-006",
    "path": "tickets/profiles/T-006.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "high",
    "title": "Add hearing profile selection"
   },
@@ -203,7 +203,7 @@
    "id": "T-016",
    "path": "tickets/profiles/T-016.yaml",
    "size": "S",
-   "status": "todo",
+   "status": "doing",
    "tier": "high",
    "title": "Implement the sound picture data and heard rule"
   },

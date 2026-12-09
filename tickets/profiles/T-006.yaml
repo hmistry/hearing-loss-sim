@@ -5,8 +5,8 @@ tier: high
 size: M
 depends_on:
 - T-005
-status: doing
-note: ''
+status: done
+note: "TC-009/070 need band-hz inputs from T-010 (audiogram); expected red until then"
 fr:
 - FR-4
 spec_ref: "tech_spec.md \xA73 state.js and \xA74"
