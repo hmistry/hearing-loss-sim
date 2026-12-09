@@ -5,7 +5,7 @@ tier: med
 size: S
 depends_on:
 - T-011
-status: doing
+status: done
 note: "Applying per user decisions in docs/copy_proposal_audiogram.md"
 fr:
 - FR-8

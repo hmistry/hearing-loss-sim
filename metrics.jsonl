@@ -17,3 +17,7 @@
 {"ts":"2026-12-09T06:52:40+00:00","ticket":"T-013","feature":"hearing-aid","tier":"critical","size":"M","model":"sonnet","effort":"high","usage_pct":10,"retries":0,"review_cycles":2}
 {"ts":"2026-12-09T07:19:05+00:00","ticket":"T-015","feature":"extras","tier":"critical","size":"S","model":"sonnet","effort":"high","usage_pct":20,"retries":0,"review_cycles":2}
 {"ts":"2026-12-09T08:02:09+00:00","ticket":"T-014","feature":"extras","tier":"med","size":"S","model":"haiku","effort":"low","usage_pct":24,"retries":1,"review_cycles":2}
+{"ts":"2026-12-09T18:10:49+00:00","ticket":"T-020","feature":"profiles","tier":"med","size":"S","model":"haiku","effort":"low","usage_pct":10,"retries":0,"review_cycles":2}
+{"ts":"2026-12-09T18:10:49+00:00","ticket":"T-021","feature":"audiogram","tier":"med","size":"S","model":"haiku","effort":"low","usage_pct":10,"retries":0,"review_cycles":2}
+{"ts":"2026-12-09T18:10:49+00:00","ticket":"T-022","feature":"hearing-aid","tier":"med","size":"S","model":"haiku","effort":"low","usage_pct":10,"retries":0,"review_cycles":2}
+{"ts":"2026-12-09T18:10:50+00:00","ticket":"T-023","feature":"extras","tier":"med","size":"S","model":"haiku","effort":"low","usage_pct":10,"retries":0,"review_cycles":2}

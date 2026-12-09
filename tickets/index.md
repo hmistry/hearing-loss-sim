@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T17:56:42Z
+Generated: 2026-12-09T18:15:56Z
 
 ## audio-input
 
@@ -16,7 +16,7 @@ Generated: 2026-12-09T17:56:42Z
 |---|---|---|---|---|---|
 | T-010 | Add audiogram number entry in Advanced | high | M | done | T-017 |
 | T-011 | Add the editable audiogram chart | high | M | done | T-010 |
-| T-021 | Apply audiogram copy review fixes | med | S | doing | T-011 |
+| T-021 | Apply audiogram copy review fixes | med | S | done | T-011 |
 
 ## extras
 
@@ -24,7 +24,7 @@ Generated: 2026-12-09T17:56:42Z
 |---|---|---|---|---|---|
 | T-014 | Export WAV | med | S | done | T-013 |
 | T-015 | Add tinnitus simulation | critical | S | done | T-013 |
-| T-023 | Apply extras copy review fixes | med | S | doing | T-015 |
+| T-023 | Apply extras copy review fixes | med | S | done | T-015 |
 
 ## hearing-aid
 
@@ -32,7 +32,7 @@ Generated: 2026-12-09T17:56:42Z
 |---|---|---|---|---|---|
 | T-012 | Implement NAL-R fit, compression and aided render | critical | M | done | T-010 |
 | T-013 | Add hearing aid controls | critical | M | done | T-012, T-011 |
-| T-022 | Apply hearing-aid copy review fixes | med | S | doing | T-013 |
+| T-022 | Apply hearing-aid copy review fixes | med | S | done | T-013 |
 
 ## profiles
 
@@ -41,7 +41,7 @@ Generated: 2026-12-09T17:56:42Z
 | T-006 | Add hearing profile selection | high | M | done | T-005 |
 | T-016 | Implement the sound picture data and heard rule | high | S | done | T-006 |
 | T-017 | Draw the sound picture | high | M | done | T-016 |
-| T-020 | Apply profiles copy review fixes | med | S | doing | T-017 |
+| T-020 | Apply profiles copy review fixes | med | S | done | T-017 |
 
 ## simulation
 

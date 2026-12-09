@@ -5,7 +5,7 @@ tier: med
 size: S
 depends_on:
 - T-013
-status: doing
+status: done
 note: "Applying per user decisions in docs/copy_proposal_hearing_aid.md"
 fr:
 - FR-9
