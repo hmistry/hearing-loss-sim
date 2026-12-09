@@ -1,4 +1,4 @@
-// T-001: constants and PRESETS from tech_spec §3 and §4 (inputs to T-001#AC-1 and AC-2)
+// T-001: constants and PRESETS from tech_spec §3 and §4 (inputs to T-001#AC-1 and AC-2) TC-033, TC-035.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BANDS, RETSPL, FS_SPL, PRESETS } from '../../src/dsp/constants.js';

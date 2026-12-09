@@ -10,11 +10,11 @@
   },
   "status": {
    "doing": 1,
-   "done": 1,
-   "todo": 16
+   "done": 2,
+   "todo": 15
   }
  },
- "generated": "2026-12-09T02:57:50Z",
+ "generated": "2026-12-09T03:29:16Z",
  "tickets": [
   {
    "depends_on": [],
@@ -34,7 +34,7 @@
    "id": "T-002",
    "path": "tickets/simulation/T-002.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "critical",
    "title": "Implement limiter and render chain"
   },
@@ -46,7 +46,7 @@
    "id": "T-003",
    "path": "tickets/simulation/T-003.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "critical",
    "title": "Build the walking skeleton page"
   },

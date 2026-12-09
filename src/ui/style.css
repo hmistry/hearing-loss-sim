@@ -1,0 +1,4 @@
+/* Plain layout only: the design is T-018. */
+body { max-width: 36rem; margin: 0 auto; padding: 1rem; font-family: system-ui, sans-serif; }
+button { min-height: 44px; margin: 0 0.5rem 0.5rem 0; padding: 0 1rem; font: inherit; }
+button[aria-pressed='true'] { font-weight: bold; text-decoration: underline; }

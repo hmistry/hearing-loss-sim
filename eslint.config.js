@@ -1,12 +1,15 @@
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 const readonly = (names) => Object.fromEntries(names.map((name) => [name, 'readonly']));
-const node = readonly(['Buffer', 'URL', 'console', 'process', 'performance', 'setTimeout', 'clearTimeout']);
+const node = readonly(['Buffer', 'URL', 'console', 'process', 'performance', 'setTimeout', 'clearTimeout',
+  'setImmediate', 'structuredClone']);
 const browser = readonly([
   'AudioContext', 'Blob', 'MediaRecorder', 'OfflineAudioContext', 'URL', 'Worker', 'console', 'document',
   'navigator', 'performance', 'self', 'setInterval', 'setTimeout', 'clearInterval', 'clearTimeout',
-  'requestAnimationFrame', 'cancelAnimationFrame', 'window',
+  'requestAnimationFrame', 'cancelAnimationFrame', 'structuredClone', 'window',
 ]);
+// Filled in by scripts/build.mjs.
+const injected = readonly(['__COPY__', '__WORKER__']);
 
 export default defineConfig([
   globalIgnores(['delete/', 'dist/', 'mockups/', 'tools/', 'test-results/', 'playwright-report/']),
@@ -36,6 +39,7 @@ export default defineConfig([
   },
   // src/dsp and src/core get no environment globals: they must stay pure.
   { files: ['src/ui/**/*.js'], languageOptions: { globals: browser } },
+  { files: ['src/ui/main.js'], languageOptions: { globals: injected } },
   { files: ['scripts/**', 'tests/**', '*.config.js'], languageOptions: { globals: node } },
   // Playwright callbacks run in the page.
   { files: ['tests/acceptance/**', 'playwright.config.js'], languageOptions: { globals: browser } },
