@@ -1,7 +1,7 @@
 app:
   title: "Hearing Loss Simulator"
   tagline: "Hear it their way"
-  how: "Choose a hearing loss, pick a sound, then press Play. Switch between Original and With hearing loss to hear the difference."
+  how: "Choose a hearing loss, choose a sound, then press Play. Switch between Original and With hearing loss to hear the difference."
   made: "Made with AI. It can make mistakes."
   disclaimer: "This is an illustration, not a medical or calibrated measurement. Volume changes the result, and real hearing loss can also make sound unclear."
 steps:
@@ -28,7 +28,7 @@ setup:
   check_left: "Test left ear"
   check_right: "Test right ear"
   device: "Turn your device volume down first."
-  volume: "Adjust until this sounds like someone talking next to you"
+  volume: "Adjust until this sounds like someone talking next to you."
   reference: "Play reference voice"
   skip: "Skip"
   reopen: "Sound setup"
@@ -101,9 +101,9 @@ play:
   stop: "Stop"
   volume: "Volume"
   quiet: "This is playing. With this loss you may hear little or nothing."
-  choose_first: "Choose a sound first."
+  choose_first: "Nothing to play yet. Choose a sound first."
 audiogram:
-  title: "Audiogram"
+  title: "Audiogram (hearing test chart)"
   scene_hint: "Drag on the chart or type values (dB HL)."
   link: "Same for both ears"
   left: "Left"
@@ -135,7 +135,7 @@ errors:
   file_long: "That file is longer than 5 minutes. Choose a shorter one."
   mic_denied: "The microphone is blocked. Allow it in your browser settings, or open a file instead."
   mic_missing: "No microphone was found. Open a file or try a sample."
-  mic_unavailable: "Recording does not work from this saved page. Open a file, try a sample, or open this page from an https web address."
+  mic_unavailable: "Recording is blocked on this page. Open a file, try a sample, or open this page from an https web address."
   mic_silent: "Nothing was heard. Check your microphone and record again."
   unsupported: "This browser cannot process audio. Try a current browser."
   memory: "This clip is too long for this device. Choose a shorter one."
