@@ -1,6 +1,8 @@
 // Decides what is played. The player only ever receives what render or setupSound returned.
 import { setupSound } from '../dsp/render.js';
-import { selectProfile, setThreshold, setLinkEars } from '../core/state.js';
+import {
+  selectProfile, setThreshold, setLinkEars, setAidEnabled, setAidGain, setAidRatio, resetAid,
+} from '../core/state.js';
 
 const MODES = ['original', 'loss'];
 const SCENES = [50, 65, 80];
@@ -27,6 +29,8 @@ export function createController({
   let setup = null; // while sound setup is open: {thenPlay}
 
   // A render is only reused for the settings it was made with. The original depends on the scene alone.
+  // The second mode plays with the aid when it is on.
+  const rendering = () => (mode === 'loss' && current.aid.enabled ? 'aided' : mode);
   const keyOf = (wanted) => JSON.stringify([wanted, wanted === 'original' ? current.scene : current]);
 
   function dropJob() {
@@ -52,7 +56,7 @@ export function createController({
 
   async function start() {
     const request = ++latest;
-    const wanted = mode;
+    const wanted = rendering();
     const key = keyOf(wanted);
     try {
       let audio = cache.get(key);
@@ -97,8 +101,8 @@ export function createController({
 
   function playback() {
     const state = player.state();
-    if (setup) return { playing: false, mode, position: 0, volume: state.volume };
-    return { ...state, mode: state.playing ? state.mode : mode };
+    if (setup) return { playing: false, mode: rendering(), position: 0, volume: state.volume };
+    return { ...state, mode: state.playing ? state.mode : rendering() };
   }
 
   // Ends whatever is playing. thenPlay: Play opened it, so passing it starts the sound.
@@ -201,6 +205,19 @@ export function createController({
     },
     setLinkEars(linked) {
       change(setLinkEars(current, linked), false);
+    },
+    // The aid does not touch the original, and while it is off its edits are not heard.
+    setAidEnabled(enabled) {
+      change(setAidEnabled(current, enabled), mode !== 'original');
+    },
+    setAidGain(ear, bandIndex, value) {
+      change(setAidGain(current, ear, bandIndex, value), current.aid.enabled && mode !== 'original');
+    },
+    setAidRatio(ear, value) {
+      change(setAidRatio(current, ear, value), current.aid.enabled && mode !== 'original');
+    },
+    resetAid() {
+      change(resetAid(current), current.aid.enabled && mode !== 'original');
     },
     setVolume(next) {
       player.setVolume(next);

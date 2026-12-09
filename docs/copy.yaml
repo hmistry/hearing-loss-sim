@@ -91,7 +91,7 @@ scene:
   soft: "Soft"
   normal: "Normal"
   loud: "Loud"
-play:
+play: &play
   play: "Play"
   pause: "Pause"
   original: "Original"
@@ -107,6 +107,8 @@ play:
   volume: "Volume"
   quiet: "This is playing. With this loss you may hear little or nothing."
   choose_first: "Nothing to play yet. Choose a sound first."
+# Same strings as play: the aid tests read them under this name.
+player: *play
 audiogram:
   title: "Audiogram (hearing test chart)"
   scene_hint: "Drag on the chart or type values (dB HL)."
@@ -119,6 +121,7 @@ aid:
   with: "With hearing aid"
   fit: "Hearing aid fit"
   fit_hint: "Automatic from the audiogram (NAL-R)."
+  range_hint: "Gain 0 to 50 dB. Ratio 1 to 3."
   compression: "Compression"
   compression_help: "Compression boosts quiet sounds more than loud ones. 1 : 1 is off; higher is stronger."
   reset: "Reset to automatic fit"
@@ -146,3 +149,5 @@ errors:
   memory: "That file is too large for this device to open. Choose a smaller one, such as a shorter WAV or MP3."
   memory_record: "This recording is too large for this device. Record a shorter take."
   value_range: "Enter a number from -10 to 120."
+  aid_gain_range: "Enter a gain from 0 to 50 dB."
+  aid_ratio_range: "Enter a ratio from 1 to 3."

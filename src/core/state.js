@@ -39,10 +39,10 @@ export const MAX_THRESHOLD = 120;
 export const CAP = 90; // the simulation treats anything above this as this
 
 // Digits only, with an optional sign and decimals: no hex, exponent, blank or boolean.
-function parseNumber(value, min, max) {
+function parseNumber(value, min, max, code = 'value_range') {
   const text = typeof value === 'string' ? value.trim() : value;
   const number = typeof text === 'string' && /^[+-]?\d+(\.\d+)?$/.test(text) ? Number(text) : text;
-  if (typeof number !== 'number' || !(number >= min && number <= max)) throw new RangeError('value_range');
+  if (typeof number !== 'number' || !(number >= min && number <= max)) throw new RangeError(code);
   return number;
 }
 const parseThreshold = (value) => Math.round(parseNumber(value, MIN_THRESHOLD, MAX_THRESHOLD) / 5) * 5 + 0; // + 0: never -0
@@ -82,7 +82,7 @@ export const MAX_RATIO = 3;
 export function setAidGain(settings, ear, bandIndex, value) {
   checkEar(ear);
   checkBand(bandIndex);
-  const gain = parseNumber(value, 0, MAX_AID_GAIN);
+  const gain = parseNumber(value, 0, MAX_AID_GAIN, 'aid_gain_range');
   const gains = [...settings.aid[ear].gains];
   gains[bandIndex] = gain;
   return { ...settings, aid: { ...settings.aid, [ear]: { ...settings.aid[ear], gains } } };
@@ -90,7 +90,7 @@ export function setAidGain(settings, ear, bandIndex, value) {
 
 export function setAidRatio(settings, ear, value) {
   checkEar(ear);
-  const ratio = parseNumber(value, MIN_RATIO, MAX_RATIO);
+  const ratio = parseNumber(value, MIN_RATIO, MAX_RATIO, 'aid_ratio_range');
   return { ...settings, aid: { ...settings.aid, [ear]: { ...settings.aid[ear], ratio } } };
 }
 

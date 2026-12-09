@@ -37,6 +37,9 @@ const audiogram = document.querySelector('[data-audiogram]');
 const ears = { left: find('ear-left'), right: find('ear-right') };
 const linkEars = find('link-ears');
 const capNote = find('cap-note');
+const aidButtons = { false: find('aid-off'), true: find('aid-on') };
+const aidGains = BANDS.map((hz) => find(`aid-gain-${hz}`));
+const aidRatio = find('aid-ratio');
 const bandInputs = BANDS.map((hz) => find(`band-${hz}`));
 const soundList = document.querySelector('[data-list]');
 const lingNote = document.querySelector('[data-ling]');
@@ -50,7 +53,7 @@ const progress = busy.querySelector('progress');
 const quietNote = find('quiet-note');
 const now = document.querySelector('[data-now]');
 const error = find('error');
-const nowPlaying = { original: copy.play.now_original, loss: copy.play.now_loss };
+const nowPlaying = { original: copy.play.now_original, loss: copy.play.now_loss, aided: copy.play.now_aided };
 
 function fail(code) {
   error.dataset.code = code;
@@ -84,6 +87,8 @@ function watchLevel(stream, meter) {
   }
 }
 
+// Fitted gains show one decimal at most.
+const gainText = (gain) => String(Math.round(gain * 10) / 10);
 const codeOf = (e, fallback = 'generic') => (e instanceof RangeError && e.message in copy.errors ? e.message : fallback);
 
 function start() {
@@ -132,6 +137,11 @@ function start() {
       if (input !== document.activeElement) input.value = String(settings.ears[selectedEar][i]);
     });
     capNote.hidden = !exceedsCap(settings);
+    const aid = settings.aid[selectedEar];
+    aidGains.forEach((input, i) => {
+      if (input !== document.activeElement) input.value = gainText(aid.gains[i]);
+    });
+    if (aidRatio !== document.activeElement) aidRatio.value = String(aid.ratio);
     const measured = Math.round(audiogram.clientWidth);
     const shown = pending ? setThreshold(settings, selectedEar, pending.band, pending.value) : settings;
     const band = pending?.band ?? cursorBand;
@@ -237,6 +247,10 @@ function start() {
     for (const [name, button] of Object.entries(buttons)) {
       button.setAttribute('aria-pressed', String(controller.mode() === name));
     }
+    for (const [on, button] of Object.entries(aidButtons)) {
+      button.setAttribute('aria-pressed', String(controller.settings().aid.enabled === (on === 'true')));
+    }
+    buttons.loss.textContent = controller.settings().aid.enabled ? copy.play.aided : copy.play.loss;
     for (const [spl, button] of Object.entries(scenes)) {
       button.setAttribute('aria-pressed', String(controller.scene() === Number(spl)));
     }
@@ -498,6 +512,31 @@ function start() {
       input.value = String(controller.settings().ears[selectedEar][i]);
     });
   });
+  for (const [on, button] of Object.entries(aidButtons)) {
+    button.addEventListener('click', guarded(() => controller.setAidEnabled(on === 'true')));
+  }
+  // A rejected entry says why and puts the stored value back.
+  aidGains.forEach((input, i) => {
+    input.addEventListener('change', () => {
+      error.hidden = true;
+      try {
+        controller.setAidGain(selectedEar, i, input.value);
+      } catch (e) {
+        fail(codeOf(e));
+      }
+      input.value = gainText(controller.settings().aid[selectedEar].gains[i]);
+    });
+  });
+  aidRatio.addEventListener('change', () => {
+    error.hidden = true;
+    try {
+      controller.setAidRatio(selectedEar, aidRatio.value);
+    } catch (e) {
+      fail(codeOf(e));
+    }
+    aidRatio.value = String(controller.settings().aid[selectedEar].ratio);
+  });
+  find('aid-reset').addEventListener('click', guarded(() => controller.resetAid()));
   for (const name of ['age', 'noise']) kinds[name].addEventListener('click', guarded(() => controller.selectProfile(name)));
   kinds.overall.addEventListener('click', guarded(() => controller.selectProfile(STEPS[Number(severity.value)])));
   kinds.custom.addEventListener('click', guarded(() => {

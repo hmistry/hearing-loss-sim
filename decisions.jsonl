@@ -11,3 +11,5 @@
 {"id":"D-011","ts":"2026-12-09T06:16","feature":"N/A","step":"copy_review","tier":"low","tags":[],"decision":"profiles copy fixes deferred to T-020","why":"user: review after all remaining tickets"}
 {"id":"D-012","ts":"2026-12-09T06:33","feature":"N/A","step":"usage","tier":"low","tags":[],"decision":"soft 90->99, hard 95->100","why":"user: continue to 99% of 5h"}
 {"id":"D-013","ts":"2026-12-09T06:34","feature":"N/A","step":"copy_review","tier":"low","tags":[],"decision":"audiogram copy fixes deferred to T-021","why":"user: review after all remaining tickets"}
+{"id":"D-014","ts":"2026-12-09T06:43","feature":"N/A","step":"usage","tier":"low","tags":[],"decision":"soft 99->50, hard 100->60","why":"user: continue to 50% of 5h, window reset"}
+{"id":"D-015","ts":"2026-12-09T06:48","feature":"N/A","step":"build","tier":"med","tags":[],"decision":"acceptance fix: TC-104/TC-115 reset tab before final read","why":"user approved; helper leaves picture on every tab"}

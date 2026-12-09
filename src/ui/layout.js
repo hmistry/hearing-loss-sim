@@ -35,8 +35,9 @@ export function layout(copy, icon) {
 <p class="hint" data-ling></p>
 <div class="sr" data-list></div>
 </div>`;
-  const bandInputs = BANDS.map((hz) => `<label>${hz < 1000 ? hz : `${hz / 1000}k`}<input type="text" data-testid="band-${hz}" data-hz="${hz}" autocomplete="off" spellcheck="false"></label>`);
-  const bands = bandInputs.join('');
+  const bandInputs = (prefix) => BANDS.map((hz) => `<label>${hz < 1000 ? hz : `${hz / 1000}k`}<input type="text" data-testid="${prefix}-${hz}" data-hz="${hz}" autocomplete="off" spellcheck="false"></label>`).join('');
+  const bands = bandInputs('band');
+  const aidGains = bandInputs('aid-gain');
   const scenes = ['soft', 'normal', 'loud'].map((name) => button(`scene-${name}`, copy.scene[name])).join('');
 
   return `<h1>${t(copy.app.title)}</h1>
@@ -49,7 +50,10 @@ ${step(2, copy.steps.sound, `
 <div class="file" data-file></div>
 <div class="record" data-record></div>
 <p class="source" data-testid="source-info" role="status"></p>`)}
-${step(3, copy.steps.aid)}
+${step(3, copy.steps.aid, `
+<div class="seg" role="group" aria-label="${t(copy.steps.aid)}">${button('aid-off', copy.aid.without)}${button('aid-on', copy.aid.with)}</div>
+<p class="hint" data-testid="aid-note">${t(copy.aid.compression_help)}</p>
+<p class="hint">${t(copy.aid.limits)}</p>`)}
 <section class="card stage">
 <h2 class="title">${title(icon('ear', 16), copy.steps.listen)}</h2>
 <p class="now" data-now></p>
@@ -76,6 +80,12 @@ ${button('setup-reopen', copy.setup.reopen, ' class="pill"')}
 <div class="chart ag" data-testid="audiogram" data-audiogram tabindex="0" role="slider" aria-orientation="vertical" aria-label="${t(copy.audiogram.title)}"></div>
 <div class="bands" role="group" aria-labelledby="audiogram-title">${bands}</div>
 <p class="hint" data-testid="cap-note" role="status" hidden>${t(copy.audiogram.capped)}</p>
+<h3 id="aid-title">${t(copy.aid.fit)}</h3>
+<p class="hint">${t(copy.aid.fit_hint)}</p>
+<p class="hint">${t(copy.aid.range_hint)}</p>
+<div class="bands" role="group" aria-labelledby="aid-title">${aidGains}</div>
+<label class="ratio">${t(copy.aid.compression)}<input type="text" data-testid="aid-ratio" autocomplete="off" spellcheck="false"></label>
+${button('aid-reset', copy.aid.reset, ' class="pill reset"')}
 </details>
 <p class="made" data-testid="made-note">${t(copy.app.made)}</p>
 <dialog class="card setup" data-testid="setup" aria-labelledby="setup-title">

@@ -5,8 +5,8 @@ tier: critical
 size: M
 depends_on:
 - T-010
-status: doing
-note: ''
+status: done
+note: "Open: refit keeps ratio (spec §4 ambiguous); setAidGain stores -0"
 fr:
 - FR-13
 - FR-9

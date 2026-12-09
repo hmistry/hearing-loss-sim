@@ -6,7 +6,7 @@ size: M
 depends_on:
 - T-012
 - T-011
-status: todo
+status: doing
 note: ''
 fr:
 - FR-9

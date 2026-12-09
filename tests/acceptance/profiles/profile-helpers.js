@@ -38,5 +38,7 @@ export async function expectPictureMatchesHeard(page) {
     const n = list.filter((x) => heard(x, s)).length;
     await expect(id(page, 'heard-count')).toContainText(new RegExp(`\\b${n}\\b.*\\b${list.length}\\b`));
   }
+  // Leave the picture on the default (speech) tab, where callers read soundStates.
+  await id(page, 'view-speech').click();
   return states;
 }
