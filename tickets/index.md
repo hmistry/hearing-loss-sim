@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T21:43:43Z
+Generated: 2026-12-09T21:53:01Z
 
 ## audio-input
 
@@ -25,7 +25,7 @@ Generated: 2026-12-09T21:43:43Z
 | T-014 | Export WAV | med | S | done | T-013 |
 | T-015 | Add tinnitus simulation | critical | S | done | T-013 |
 | T-023 | Apply extras copy review fixes | med | S | done | T-015 |
-| T-026 | Export original, 3 s gap and simulated sound | med | S | todo | T-014 |
+| T-026 | Export original, 3 s gap and simulated sound | med | S | done | T-014 |
 
 ## hearing-aid
 

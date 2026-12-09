@@ -127,8 +127,9 @@ interpolation between bands and time constants.
 ### FR-10: Export
 - Priority: P3 | Tier: med | Feature: extras
 - Acceptance:
-  - AC-1: The user can download the selected version (original, impaired or aided) as a stereo WAV that
-    matches what plays, apart from the volume control.
+  - AC-1: The user can download one stereo WAV: the original sound, 3 s of silence, then the simulated
+    sound (aided when the aid is on, else with hearing loss). Each part matches what plays, apart from
+    the volume control. The same file is downloaded whichever version is selected.
 
 ### FR-11: Tinnitus
 - Priority: P3 | Tier: critical | Feature: extras

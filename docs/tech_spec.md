@@ -88,6 +88,9 @@ src/dsp/samples.js
 
 src/core/wav.js
 - `encodeWav(audio) → ArrayBuffer`: 16-bit PCM stereo.
+- `joinWithGap(first, second, seconds) → Audio`: first, then `seconds` of silence, then second; same sample
+  rate (throws `RangeError` if they differ). Export = `joinWithGap(original, simulated, 3)`; both parts are
+  the cached renders, so the limiter and sample rate are unchanged. A 300 s clip gives about 600 s.
 
 src/core/state.js
 - `initialSettings() → Settings` (§4)

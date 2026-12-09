@@ -7,26 +7,37 @@ import { assertSafe } from '../simulation/audio-helpers.js';
 
 const LSB = 2 / 32768;
 
-async function wavMatchesRender() {
+async function exportJoinsOriginalGapSimulated() {
   const { render } = await load.render();
-  const { encodeWav } = await src('core/wav.js');
-  const settings = await settingsWith('moderate', { enabled: false });
-  for (const mode of ['original', 'loss', 'aided']) {
-    const s = mode === 'aided' ? await settingsWith('moderate', { enabled: false }, true) : settings;
-    const out = await render(source(), s, mode);
-    const wav = decodeWav(encodeWav(out));
+  const { encodeWav, joinWithGap } = await src('core/wav.js');
+  const src0 = source();
+  for (const mode of ['loss', 'aided']) {
+    const s = await settingsWith('moderate', { enabled: false }, mode === 'aided');
+    const orig = await render(src0, s, 'original');
+    const sim = await render(src0, s, mode);
+    const wav = decodeWav(encodeWav(joinWithGap(orig, sim, 3)));
     assert.equal(wav.format, 1, 'PCM');
     assert.equal(wav.channels, 2);
     assert.equal(wav.bits, 16);
     assert.equal(wav.sampleRate, 48000);
-    assert.equal(wav.left.length, out.left.length, `${mode} length`);
-    for (let i = 0; i < out.left.length; i += 7) {
-      assert.ok(Math.abs(wav.left[i] - out.left[i]) <= LSB, `${mode} left[${i}]`);
-      assert.ok(Math.abs(wav.right[i] - out.right[i]) <= LSB, `${mode} right[${i}]`);
+    const gap = 3 * 48000;
+    assert.equal(wav.left.length, orig.left.length + gap + sim.left.length, `${mode} length`);
+    const sections = [[orig, 0], [sim, orig.left.length + gap]];
+    for (const [a, off] of sections) {
+      for (let i = 0; i < a.left.length; i += 7) {
+        assert.ok(Math.abs(wav.left[off + i] - a.left[i]) <= LSB, `${mode} left[${off + i}]`);
+        assert.ok(Math.abs(wav.right[off + i] - a.right[i]) <= LSB, `${mode} right[${off + i}]`);
+      }
+    }
+    for (let i = orig.left.length; i < orig.left.length + gap; i++) {
+      assert.ok(wav.left[i] === 0 && wav.right[i] === 0, `${mode} gap frame ${i} is zero`);
     }
   }
+  const a = audio(new Float32Array(10), new Float32Array(10));
+  const b = { left: new Float32Array(10), right: new Float32Array(10), sampleRate: 44100 };
+  assert.throws(() => joinWithGap(a, b, 3), RangeError);
 }
-test('TC-029 stereo 16-bit WAV of each render mode matches the render output (no volume involved)', wavMatchesRender);
+test('TC-029 export WAV is original render, 3 s of silence, then simulated render (loss or aided), stereo 16-bit; mismatched rates throw RangeError', exportJoinsOriginalGapSimulated);
 
 async function tinnitusOnlyChosenEar() {
   const { render } = await load.render();

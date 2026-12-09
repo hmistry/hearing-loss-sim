@@ -106,3 +106,17 @@ cases:
   - T-026#AC-1
   status: todo
   title: Given a sound, when exported, then the WAV is original, 3 s of silence, then the simulated render, 16-bit stereo, unaffected by volume
+- id: TC-148
+  tier: med
+  type: unit
+  traces_to:
+  - T-026#AC-1
+  status: todo
+  title: Given two renders, when joined, then first, 3 s of zeros, then second; sample rates must match and inputs are not changed
+- id: TC-149
+  tier: med
+  type: unit
+  traces_to:
+  - T-026#AC-1
+  status: todo
+  title: Given a selected mode, when exported, then original, then loss or aided per the aid setting, joined with a 3 s gap

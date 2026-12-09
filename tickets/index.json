@@ -9,11 +9,11 @@
    "simulation": 10
   },
   "status": {
-   "done": 25,
-   "todo": 2
+   "done": 26,
+   "todo": 1
   }
  },
- "generated": "2026-12-09T21:43:43Z",
+ "generated": "2026-12-09T21:53:01Z",
  "tickets": [
   {
    "depends_on": [],
@@ -322,7 +322,7 @@
    "id": "T-026",
    "path": "tickets/extras/T-026.yaml",
    "size": "S",
-   "status": "todo",
+   "status": "done",
    "tier": "med",
    "title": "Export original, 3 s gap and simulated sound"
   },

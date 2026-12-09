@@ -32,35 +32,46 @@ async function renderedOf(page, mode) {
   return get(mode);
 }
 
-for (const [testId, label] of [['TC-029', 'download matches the selected version, unaffected by volume']]) {
-  test(`${testId} ${label}`, async ({ page }) => {
-    test.setTimeout(120000);
-    const maxDiff = (a, b, step) => {
-      let m = 0;
-      for (let i = 0; i < b.length; i += step) m = Math.max(m, Math.abs(a[i] - b[i]));
-      return m;
-    };
-    await ready(page);
-    await expect(id(page, 'export')).toContainText(copy.extras.export);
-    for (const [btn, mode, vol] of [['mode-original', 'original', '1'], ['mode-processed', 'loss', '0.2']]) {
+test('TC-029 download is original, 3 s silence, then simulated render; same in both modes; unaffected by volume', async ({ page }) => {
+  test.setTimeout(180000);
+  const maxDiff = (a, b, off, step) => {
+    let m = 0;
+    for (let i = 0; i < b.length; i += step) m = Math.max(m, Math.abs(a[off + i] - b[i]));
+    return m;
+  };
+  const check = (wav, orig, sim) => {
+    const gap = 3 * wav.sampleRate;
+    expect(wav.channels).toBe(2);
+    expect(wav.bits).toBe(16);
+    expect(wav.left.length).toBe(orig.left.length + gap + sim.left.length);
+    expect(Math.max(maxDiff(wav.left, orig.left, 0, 13), maxDiff(wav.right, orig.right, 0, 13))).toBeLessThanOrEqual(2 / 32768);
+    const o = orig.left.length;
+    let nz = 0;
+    for (let i = 0; i < gap; i++) if (wav.left[o + i] !== 0 || wav.right[o + i] !== 0) nz++;
+    expect(nz).toBe(0);
+    expect(Math.max(maxDiff(wav.left, sim.left, o + gap, 13), maxDiff(wav.right, sim.right, o + gap, 13))).toBeLessThanOrEqual(2 / 32768);
+  };
+  await ready(page);
+  await expect(id(page, 'export')).toContainText(copy.extras.export);
+  for (const aided of [false, true]) {
+    if (aided) await id(page, 'aid-on').click();
+    const simMode = aided ? 'aided' : 'loss';
+    const orig = await renderedOf(page, 'original');
+    const sim = await renderedOf(page, simMode);
+    const files = [];
+    for (const [btn, vol] of [['mode-original', '1'], ['mode-processed', '0.2'], ['mode-processed', '1']]) {
       await id(page, btn).click();
       await commit(id(page, 'volume'), vol);
       const wav = await download(page);
-      expect(wav.channels).toBe(2);
-      expect(wav.bits).toBe(16);
-      const want = await renderedOf(page, mode);
-      expect(wav.left.length).toBe(want.left.length);
-      expect(Math.max(maxDiff(wav.left, want.left, 13), maxDiff(wav.right, want.right, 13))).toBeLessThanOrEqual(2 / 32768);
+      check(wav, orig, sim);
+      files.push(wav);
     }
-    // With the aid on, processed exports the aided render.
-    await id(page, 'aid-on').click();
-    await id(page, 'mode-processed').click();
-    const wav = await download(page);
-    const want = await renderedOf(page, 'aided');
-    expect(wav.left.length).toBe(want.left.length);
-    expect(Math.abs(wav.left[1000] - want.left[1000])).toBeLessThanOrEqual(2 / 32768);
-  });
-}
+    for (const f of files.slice(1)) {
+      expect(f.left.length).toBe(files[0].left.length);
+      expect(Math.max(maxDiff(f.left, files[0].left, 0, 13), maxDiff(f.right, files[0].right, 0, 13))).toBeLessThanOrEqual(2 / 32768);
+    }
+  }
+});
 
 async function tinnitusOn(page) {
   await ready(page);

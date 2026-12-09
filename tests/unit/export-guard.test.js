@@ -34,17 +34,27 @@ test('TC-106 Export while a play render is in flight waits for it instead of can
   const exported = h.controller.exportAudio();
   assert.equal(h.calls.length, 1, 'export must not start a second render');
   assert.equal(h.cancels(), 0, 'export must not cancel the play render');
-  for (const p of h.pending) p.resolve(audio());
-  assert.ok(await exported, 'export gets the render output');
-  assert.equal(h.calls.length, 1, 'export reuses the play render from the cache');
+  h.pending[0].resolve(audio());
+  await new Promise((resolve) => setImmediate(resolve));
+  // The export joins the original with the simulated sound: the play render (loss) is reused, the original is new.
+  assert.deepEqual(h.calls, ['loss', 'original'], 'export reuses the play render and adds only the original');
+  assert.equal(h.cancels(), 0, 'still nothing cancelled');
+  h.pending[1].resolve(audio());
+  const out = await exported;
+  assert.ok(out, 'export gets the joined output');
+  assert.equal(out.left.length, 2 + 3 * 48000, 'original, 3 s gap, loss');
+  assert.equal(h.calls.length, 2, 'no further render');
 });
 
 test('TC-106 a second Export while one is running is ignored', async () => {
   const h = harness();
   const first = h.controller.exportAudio();
   const second = h.controller.exportAudio();
-  assert.equal(h.calls.length, 1, 'only one export render');
-  for (const p of h.pending) p.resolve(audio());
+  assert.equal(h.calls.length, 1, 'only one export render at a time');
+  h.pending[0].resolve(audio());
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(h.calls.length, 2, 'the second render of the one export');
+  h.pending[1].resolve(audio());
   assert.ok(await first);
   assert.equal(await second, null);
 });

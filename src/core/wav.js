@@ -31,3 +31,17 @@ export function encodeWav({ left, right, sampleRate }) {
   }
   return buf;
 }
+
+// Joins two renders with silence between them, as one clip. Pure: the inputs are not changed.
+export function joinWithGap(first, second, seconds) {
+  if (first.sampleRate !== second.sampleRate) throw new RangeError('sample rate');
+  if (!Number.isFinite(seconds) || seconds < 0) throw new RangeError('gap');
+  const gap = Math.round(seconds * first.sampleRate);
+  const join = (a, b) => {
+    const out = new Float32Array(a.length + gap + b.length);
+    out.set(a, 0);
+    out.set(b, a.length + gap);
+    return out;
+  };
+  return { left: join(first.left, second.left), right: join(first.right, second.right), sampleRate: first.sampleRate };
+}

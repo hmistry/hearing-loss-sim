@@ -5,8 +5,8 @@ tier: med
 size: S
 depends_on:
 - T-014
-status: todo
-note: ''
+status: done
+note: "Export = original+3 s gap+simulated; review fixes (snapshot, no extra copies); unit+node acc 304, chromium extras pass"
 fr:
 - FR-10
 spec_ref: "tech_spec.md §3 wav.js; prod_spec.md FR-10"

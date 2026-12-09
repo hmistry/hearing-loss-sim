@@ -1,5 +1,6 @@
 // Decides what is played. The player only ever receives what render or setupSound returned.
 import { setupSound } from '../dsp/render.js';
+import { joinWithGap } from '../core/wav.js';
 import {
   selectProfile, setThreshold, setLinkEars, setAidEnabled, setAidGain, setAidRatio, resetAid,
   setTinnitusEnabled, setTinnitusFreq, setTinnitusLevel, setTinnitusEar,
@@ -10,6 +11,7 @@ const SCENES = [50, 65, 80];
 // A 5-minute render is over 100 MB, so only this many are kept.
 const CACHE_SIZE = 2;
 const DEFAULT_VOLUME = 0.25;
+const EXPORT_GAP_S = 3;
 
 const copyAudio = (a) => a && { left: a.left.slice(), right: a.right.slice(), sampleRate: a.sampleRate };
 
@@ -28,14 +30,14 @@ export function createController({
   let quietRender = false; // the render last given to the player is nearly silent
   let ready = false; // sound setup was completed or skipped
   let setup = null; // while sound setup is open: {thenPlay}
-  let exporting = false; // an export render is in flight; it is not tracked as job
+  let exporting = false; // an export (both of its renders) is in flight; its renders are not tracked as job
 
   // A render is only reused for the settings it was made with. The original depends on the scene alone.
   // The second mode plays with the aid when it is on.
   const rendering = () => (mode === 'loss' && current.aid.enabled ? 'aided' : mode);
   // Pitch, level and ear do not matter while ringing is off.
-  const keyOf = (wanted) =>
-    JSON.stringify([wanted, wanted === 'original' ? current.scene : { ...current, tinnitus: current.tinnitus.enabled ? current.tinnitus : false }]);
+  const keyOf = (wanted, settings = current) =>
+    JSON.stringify([wanted, wanted === 'original' ? settings.scene : { ...settings, tinnitus: settings.tinnitus.enabled ? settings.tinnitus : false }]);
 
   function dropJob() {
     if (!job) return;
@@ -150,29 +152,41 @@ export function createController({
 
   const getRendered = (name) => copyAudio(cache.get(keyOf(name))) ?? null;
 
-  // The render of the selected mode, for download. Volume is not part of it; setup does not gate it.
-  // Shares the one render worker with playback: a playback render in flight is waited for, not cancelled,
-  // and the export then uses its output or renders again. A second Export while one runs does nothing.
-  // A render cancelled by a Play or setting change makes the export return null rather than an error.
+  // One mode's render for download. Shares the one render worker with playback: a playback render in flight is
+  // waited for, not cancelled, and the export then uses its output or renders again.
+  // Returns null when the source changed meanwhile, or when a render was cancelled by a Play or setting change.
+  // `settings` is the snapshot the export began with, so both parts of the file come from the same settings.
+  // The result is not copied: the caller only reads it (joinWithGap makes the one new buffer).
+  async function exportRender(wanted, settings) {
+    for (;;) {
+      const from = source;
+      const key = keyOf(wanted, settings);
+      const cached = cache.get(key);
+      if (cached) return cached;
+      if (job) {
+        await job.result.catch(() => {});
+        continue;
+      }
+      trim(CACHE_SIZE - 1); // make room before the memory is needed
+      const audio = await render(from, settings, wanted, () => {});
+      // Kept for playback and for the next download; skipped if the source changed meanwhile.
+      if (from === source) remember(key, audio);
+      return from === source ? audio : null;
+    }
+  }
+
+  // The original, then the simulated sound (aided when the aid is on, else loss), joined with a 3 s gap.
+  // Whatever mode is selected. A second Export while one runs does nothing.
   async function exportAudio() {
     if (!source || exporting) return null;
     exporting = true;
     try {
-      for (;;) {
-        const from = source;
-        const wanted = rendering();
-        const key = keyOf(wanted);
-        const cached = cache.get(key);
-        if (cached) return copyAudio(cached);
-        if (job) {
-          await job.result.catch(() => {});
-          continue;
-        }
-        const audio = await render(from, current, wanted, () => {});
-        // Kept for playback and for the next download; skipped if the source changed meanwhile.
-        if (from === source) remember(key, audio);
-        return copyAudio(audio);
-      }
+      const from = source;
+      const snapshot = current; // settings are replaced, never changed in place
+      const original = await exportRender('original', snapshot);
+      const simulated = original && (await exportRender(snapshot.aid.enabled ? 'aided' : 'loss', snapshot));
+      if (!original || !simulated || from !== source) return null;
+      return joinWithGap(original, simulated, EXPORT_GAP_S);
     } catch (error) {
       if (error?.message === 'cancelled') return null;
       throw error;
