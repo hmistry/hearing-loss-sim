@@ -39,11 +39,10 @@ test('TC-015 toggling Original/processed or scene during playback keeps position
   await keepsPosition(page, () => id(page, 'scene-soft').click());
 });
 
-test('TC-016 stop, volume, meter and the quiet note are available during playback', async ({ page }) => {
+test('TC-016 volume, meter and the quiet note are available during playback', async ({ page }) => {
   await open(page);
   await startPlaying(page);
-  for (const name of ['stop', 'volume', 'meter']) await expect(id(page, name)).toBeVisible();
-  await expect(id(page, 'stop')).toBeEnabled();
+  for (const name of ['volume', 'meter']) await expect(id(page, name)).toBeVisible();
   await expect(id(page, 'volume')).toBeEnabled();
   await expect(id(page, 'quiet-note')).toBeHidden();
   await openAdvanced(page);
@@ -56,7 +55,7 @@ test('TC-016 stop, volume, meter and the quiet note are available during playbac
   await expect(id(page, 'quiet-note')).toContainText(copy.play.quiet);
   if (!(await playback(page)).playing) await id(page, 'play').click();
   await waitPlaying(page);
-  await id(page, 'stop').click();
+  await id(page, 'play').click();
   await waitPlaying(page, false);
 });
 

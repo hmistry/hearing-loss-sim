@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T22:24:03Z
+Generated: 2026-12-09T22:27:18Z
 
 ## audio-input
 
@@ -61,4 +61,4 @@ Generated: 2026-12-09T22:24:03Z
 | T-024 | Add copyright, version and build date to the footer | med | S | done | T-018 |
 | T-025 | Match the page styling to mockup v5 | med | M | done | T-018 |
 | T-027 | Fix silent audio in sound setup and playback | high | M | done | T-018 |
-| T-028 | Listen card layout like mockup v5 | med | S | todo | T-025 |
+| T-028 | Listen card layout like mockup v5 | med | S | done | T-025 |

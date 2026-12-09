@@ -496,7 +496,6 @@ function start() {
   recordTile.addEventListener('click', guarded(openRecordPanel));
   for (const [name, button] of Object.entries(tiles)) button.addEventListener('click', guarded(() => loadSample(name)));
   play.addEventListener('click', guarded(() => controller.togglePlay()));
-  find('stop').addEventListener('click', guarded(() => controller.stop()));
   find('export').addEventListener('click', guarded(async () => {
     let audio;
     try {

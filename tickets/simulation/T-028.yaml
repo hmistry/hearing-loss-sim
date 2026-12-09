@@ -5,8 +5,8 @@ tier: med
 size: S
 depends_on:
 - T-025
-status: todo
-note: ''
+status: done
+note: "Listen: no Stop; Sound setup+Download row; volume own line; unit 3 new, sim specs pass"
 fr:
 - FR-6
 - FR-12
