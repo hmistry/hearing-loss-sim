@@ -90,7 +90,7 @@ src/core/wav.js
 - `encodeWav(audio) → ArrayBuffer`: 16-bit PCM stereo.
 - `joinWithGap(first, second, seconds) → Audio`: first, then `seconds` of silence, then second; same sample
   rate (throws `RangeError` if they differ). Export = `joinWithGap(original, simulated, 3)`; both parts are
-  the cached renders, so the limiter and sample rate are unchanged. A 300 s clip gives about 600 s.
+  the cached renders, so the limiter and sample rate are unchanged. A 180 s clip gives about 360 s.
 
 src/core/state.js
 - `initialSettings() → Settings` (§4)
@@ -100,7 +100,7 @@ src/core/state.js
   outside -10..120 or non-numeric; with `linkEars` sets both ears; profile becomes 'custom', `custom` is
   updated, aid gains refit.
 - `setLinkEars(settings, bool)`, `setAidEnabled`, `setAidGain`, `setAidRatio`, `resetAid` likewise.
-- `checkClip(durationSeconds)`: throws `RangeError('file_long')` above 300.
+- `checkClip(durationSeconds)`: throws `RangeError('file_long')` above 180.
 
 src/core/picture.js
 - `SPEECH` (23) and `EVERYDAY` (13): `{id, hz, level /*dB HL*/, ling?}`, positions as in `mockups/v5/v5.js`.

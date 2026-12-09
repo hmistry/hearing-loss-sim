@@ -29,11 +29,11 @@ const keepsPrevious = async ({ page }) => {
   expect(await errorCode(page)).toBe('file_read');
   await expect(id(page, 'error')).toContainText(/wav|mp3|m4a/i);
   expect(await source(page)).toEqual(before);
-  await id(page, 'file-input').setInputFiles(wavFile('too-long.wav', 301));
+  await id(page, 'file-input').setInputFiles(wavFile('too-long.wav', 181));
   await expect(id(page, 'error')).toHaveAttribute('data-code', 'file_long');
   expect(await source(page)).toEqual(before);
 };
-test('TC-004 unreadable or over-300 s file shows an error and keeps the previous audio', keepsPrevious);
+test('TC-004 unreadable or over-180 s file shows an error and keeps the previous audio', keepsPrevious);
 test('TC-076 coded errors file_read and file_long; previous source stays (T-008#AC-2)', keepsPrevious);
 
 test('TC-117 choosing Your file opens a picker that also accepts drops', async ({ page }) => {

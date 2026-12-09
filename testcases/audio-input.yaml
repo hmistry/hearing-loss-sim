@@ -26,7 +26,7 @@ cases:
   traces_to:
   - FR-2
   status: todo
-  title: Given an unreadable or over-300 s file, then an error shows and previous audio stays
+  title: Given an unreadable or over-180 s file, then an error shows and previous audio stays
 - id: TC-005
   tier: critical
   type: acceptance
@@ -84,7 +84,7 @@ cases:
   traces_to:
   - T-008#AC-2
   status: todo
-  title: Given an unreadable, over-300 s or too-large file, when chosen, then the coded error shows and the previous source
+  title: Given an unreadable, over-180 s or too-large file, when chosen, then the coded error shows and the previous source
     stays
 - id: TC-076
   tier: high
@@ -92,7 +92,7 @@ cases:
   traces_to:
   - T-008#AC-2
   status: todo
-  title: Given an unreadable, over-300 s or too-large file, when chosen, then the coded error shows and the previous source
+  title: Given an unreadable, over-180 s or too-large file, when chosen, then the coded error shows and the previous source
     stays
 - id: TC-077
   tier: critical

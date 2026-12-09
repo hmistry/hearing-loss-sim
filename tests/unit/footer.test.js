@@ -20,8 +20,8 @@ test('TC-142 T-024#AC-1: built page shows the made note, then © line with v1.0 
 });
 
 test('TC-143 T-024#AC-2: Ling note copy reads as the new text', () => {
-  assert.equal(copy.picture.ling, 'Circled on the chart: the Ling Six sounds (m, oo, ah, ee, sh, s), are used by audiologists for a quick hearing check.');
-  assert.ok(html.includes('Circled on the chart: the Ling Six sounds (m, oo, ah, ee, sh, s), are used by audiologists for a quick hearing check.'));
+  assert.equal(copy.picture.ling, 'Circled on the chart: the Ling Six sounds (m, oo, ah, ee, sh, s) are used by audiologists for a quick hearing check.');
+  assert.ok(html.includes('Circled on the chart: the Ling Six sounds (m, oo, ah, ee, sh, s) are used by audiologists for a quick hearing check.'));
 });
 
 test('T-024#AC-1: layout() does not throw when meta is omitted and shows default version', () => {

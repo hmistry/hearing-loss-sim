@@ -38,7 +38,7 @@ Audiogram bands: 125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000 Hz
 ### FR-2: Load an audio file
 - Priority: P0 | Tier: high | Feature: audio-input
 - Acceptance:
-  - AC-1: Given a WAV, MP3 or M4A of up to 5 minutes, when chosen, then name and duration show and it plays.
+  - AC-1: Given a WAV, MP3 or M4A of up to 3 minutes, when chosen, then name and duration show and it plays.
   - AC-3: Choosing "Your file" opens a picker below the sound tiles that also accepts drag and drop.
   - AC-2: Given an unreadable or over-long file, when chosen, then a message says why and what to do, and
     the previously loaded audio stays.
@@ -163,7 +163,7 @@ interpolation between bands and time constants.
 - NFR-2: Audio stays in memory on the device; nothing is uploaded or stored.
 - NFR-3: Current Chrome, Edge, Firefox, Safari, iOS Safari and Android Chrome; usable at 360 px width. Recording on phones needs
   the file served over HTTPS; opening it from phone storage is best-effort.
-- NFR-4: Processing a 30 s clip takes at most 5 s on a laptop and 15 s on a phone. A 5-minute clip
+- NFR-4: Processing a 30 s clip takes at most 5 s on a laptop and 15 s on a phone. A 3-minute clip
   processes with progress and cancel, without freezing the page.
 - NFR-6: Audio processing is plain functions on sample arrays, testable without a browser.
 - NFR-5: WCAG 2.1 AA: keyboard operable, labelled controls, contrast.

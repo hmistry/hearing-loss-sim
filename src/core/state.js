@@ -122,7 +122,7 @@ export function setTinnitusEar(settings, ear) {
 
 export const exceedsCap = (settings) => [...settings.ears.left, ...settings.ears.right].some((value) => value > CAP);
 
-export const MAX_CLIP_SECONDS = 300;
+export const MAX_CLIP_SECONDS = 180;
 
 export function checkClip(durationSeconds) {
   if (!(durationSeconds <= MAX_CLIP_SECONDS)) throw new RangeError('file_long');

@@ -21,10 +21,10 @@ const code = async (promise) => {
   return 'no error';
 };
 
-test('TC-004 TC-076 T-008#AC-2 checkClip allows up to 300 s and throws file_long above', () => {
+test('TC-004 TC-076 T-008#AC-2 checkClip allows up to 180 s and throws file_long above', () => {
   checkClip(0.5);
-  checkClip(300);
-  assert.throws(() => checkClip(300.01), (e) => e instanceof RangeError && e.message === 'file_long');
+  checkClip(180);
+  assert.throws(() => checkClip(180.01), (e) => e instanceof RangeError && e.message === 'file_long');
   assert.throws(() => checkClip(Number.NaN), RangeError);
 });
 
@@ -54,9 +54,9 @@ test('TC-004 TC-076 T-008#AC-2 an unreadable file is file_read', async () => {
   assert.equal(await code(loadAudioFile(unreadable, decoded(1))), 'file_read');
 });
 
-test('TC-004 TC-076 T-008#AC-2 a file over 300 s is file_long; 300 s is accepted', async () => {
-  assert.equal(await code(loadAudioFile(fakeFile('long.wav'), decoded(301))), 'file_long');
-  assert.equal(await code(loadAudioFile(fakeFile('edge.wav'), decoded(300))), 'no error');
+test('TC-004 TC-076 T-008#AC-2 a file over 180 s is file_long; 180 s is accepted', async () => {
+  assert.equal(await code(loadAudioFile(fakeFile('long.wav'), decoded(181))), 'file_long');
+  assert.equal(await code(loadAudioFile(fakeFile('edge.wav'), decoded(180))), 'no error');
 });
 
 test('TC-076 T-008#AC-2 a too-large file is memory, before it is read; allocation failures are memory', async () => {

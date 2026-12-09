@@ -8,7 +8,7 @@ import {
 
 const MODES = ['original', 'loss'];
 const SCENES = [50, 65, 80];
-// A 5-minute render is over 100 MB, so only this many are kept.
+// A 3-minute render is over 60 MB, so only this many are kept.
 const CACHE_SIZE = 2;
 const DEFAULT_VOLUME = 0.25;
 const EXPORT_GAP_S = 3;
