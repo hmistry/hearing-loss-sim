@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T22:27:18Z
+Generated: 2026-12-09T22:33:10Z
 
 ## audio-input
 
@@ -18,7 +18,7 @@ Generated: 2026-12-09T22:27:18Z
 | T-010 | Add audiogram number entry in Advanced | high | M | done | T-017 |
 | T-011 | Add the editable audiogram chart | high | M | done | T-010 |
 | T-021 | Apply audiogram copy review fixes | med | S | done | T-011 |
-| T-031 | Audiogram controls order and checkbox style like mockup v5 | med | S | todo | T-025 |
+| T-031 | Audiogram controls order and checkbox style like mockup v5 | med | S | done | T-025 |
 
 ## extras
 

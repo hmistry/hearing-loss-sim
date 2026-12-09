@@ -9,11 +9,11 @@
    "simulation": 11
   },
   "status": {
-   "done": 28,
-   "todo": 3
+   "done": 29,
+   "todo": 2
   }
  },
- "generated": "2026-12-09T22:27:18Z",
+ "generated": "2026-12-09T22:33:10Z",
  "tickets": [
   {
    "depends_on": [],
@@ -382,7 +382,7 @@
    "id": "T-031",
    "path": "tickets/audiogram/T-031.yaml",
    "size": "S",
-   "status": "todo",
+   "status": "done",
    "tier": "med",
    "title": "Audiogram controls order and checkbox style like mockup v5"
   }

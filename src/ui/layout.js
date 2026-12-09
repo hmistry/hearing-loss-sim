@@ -80,8 +80,8 @@ ${slider(' data-testid="volume"')}
 <div class="seg" role="group" aria-labelledby="scene-label">${scenes}</div>
 <h3 id="audiogram-title">${t(copy.audiogram.title)}</h3>
 <p class="hint">${t(copy.audiogram.scene_hint)}</p>
-<div class="seg" role="group" aria-label="${t(copy.extras.ear)}">${button('ear-left', copy.extras.ear_left)}${button('ear-right', copy.extras.ear_right)}</div>
-<label class="link"><input type="checkbox" data-testid="link-ears" checked>${t(copy.audiogram.link)}</label>
+<label class="link chk"><input type="checkbox" data-testid="link-ears" checked>${t(copy.audiogram.link)}</label>
+<div class="seg" id="earseg" role="group" aria-label="${t(copy.extras.ear)}"><button type="button" data-testid="ear-left" class="ear-l"><span aria-hidden="true">✕ </span>${t(copy.extras.ear_left)}</button><button type="button" data-testid="ear-right" class="ear-r"><span aria-hidden="true">○ </span>${t(copy.extras.ear_right)}</button></div>
 <div class="chart ag" data-testid="audiogram" data-audiogram tabindex="0" role="slider" aria-orientation="vertical" aria-label="${t(copy.audiogram.title)}"></div>
 <div class="bands" role="group" aria-labelledby="audiogram-title">${bands}</div>
 <p class="hint" data-testid="cap-note" role="status" hidden>${t(copy.audiogram.capped)}</p>
@@ -91,7 +91,8 @@ ${slider(' data-testid="volume"')}
 <div class="bands" role="group" aria-labelledby="aid-title">${aidGains}</div>
 <label class="ratio">${t(copy.aid.compression)}<input type="text" data-testid="aid-ratio" autocomplete="off" spellcheck="false"></label>
 ${button('aid-reset', copy.aid.reset, ' class="pill reset"')}
-<label class="link"><input type="checkbox" data-testid="tinnitus">${t(copy.extras.tinnitus)}</label>
+<h3 id="extras-title">${t(copy.extras.title)}</h3>
+<label class="link chk"><input type="checkbox" data-testid="tinnitus">${t(copy.extras.tinnitus)}</label>
 <div class="ringing" data-tinnitus hidden>
 <p class="hint" data-testid="tinnitus-note">${t(copy.extras.tinnitus_help)}</p>
 <label class="ratio"><span>${t(copy.extras.pitch)}</span><input type="text" data-testid="tinnitus-pitch" autocomplete="off" spellcheck="false"></label>

@@ -5,8 +5,8 @@ tier: med
 size: S
 depends_on:
 - T-025
-status: todo
-note: ''
+status: done
+note: "Audiogram order, ear colours, 26 px checkbox in 44 px input, Extras heading; node 320, chromium audiogram+extras 17 pass"
 fr:
 - FR-8
 - FR-11
