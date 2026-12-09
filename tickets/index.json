@@ -10,11 +10,11 @@
   },
   "status": {
    "doing": 1,
-   "done": 2,
-   "todo": 15
+   "done": 3,
+   "todo": 14
   }
  },
- "generated": "2026-12-09T03:29:16Z",
+ "generated": "2026-12-09T03:41:58Z",
  "tickets": [
   {
    "depends_on": [],
@@ -46,7 +46,7 @@
    "id": "T-003",
    "path": "tickets/simulation/T-003.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "critical",
    "title": "Build the walking skeleton page"
   },
@@ -227,7 +227,7 @@
    "id": "T-018",
    "path": "tickets/simulation/T-018.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "med",
    "title": "Apply the visual design and page layout"
   }

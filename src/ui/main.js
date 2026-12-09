@@ -7,28 +7,11 @@ import { createController } from './controller.js';
 
 const copy = __COPY__;
 
-function element(parent, tag, testid, text = '') {
-  const node = parent.appendChild(document.createElement(tag));
-  if (testid) node.dataset.testid = testid;
-  node.textContent = text;
-  if (tag === 'button') node.type = 'button';
-  return node;
-}
-
-const app = document.getElementById('app');
-element(app, 'h1', '', copy.app.title);
-const sounds = element(app, 'p');
-const voice = element(sounds, 'button', 'sample-voice', copy.input.voice);
-const modes = element(app, 'p');
-const buttons = {
-  original: element(modes, 'button', 'mode-original', copy.play.original),
-  loss: element(modes, 'button', 'mode-processed', copy.play.loss),
-};
-const controls = element(app, 'p');
-const play = element(controls, 'button', 'play', copy.play.play);
-const error = element(app, 'p', 'error');
-error.setAttribute('role', 'alert');
-error.hidden = true;
+const find = (testid) => document.querySelector(`[data-testid="${testid}"]`);
+const voice = find('sample-voice');
+const buttons = { original: find('mode-original'), loss: find('mode-processed') };
+const play = find('play');
+const error = find('error');
 
 function fail(code) {
   error.dataset.code = code;
@@ -41,7 +24,8 @@ function start() {
   const renderer = createRenderer(new Worker(url));
   let controller = null;
   const update = () => {
-    play.textContent = controller.active() ? copy.play.stop : copy.play.play;
+    play.dataset.playing = String(controller.active());
+    play.setAttribute('aria-label', controller.active() ? copy.play.stop : copy.play.play);
     for (const [mode, button] of Object.entries(buttons)) {
       button.setAttribute('aria-pressed', String(controller.mode() === mode));
     }

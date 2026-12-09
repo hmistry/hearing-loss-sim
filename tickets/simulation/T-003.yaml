@@ -5,7 +5,7 @@ tier: critical
 size: M
 depends_on:
 - T-002
-status: doing
+status: done
 note: ''
 fr:
 - FR-1

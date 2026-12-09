@@ -1,8 +1,9 @@
-// Builds dist/hearing-sim.html: one file, with the JS, worker, CSS and copy inlined.
+// Builds dist/hearing-sim.html: one file, with the JS, worker, CSS, copy, fonts and icons inlined.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { parse } from 'yaml';
+import { escapeHtml, layout } from '../src/ui/layout.js';
 
 const path = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 
@@ -17,9 +18,33 @@ async function bundle(entry, define = {}) {
   return result.outputFiles[0].text;
 }
 
-const escapeHtml = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+// Latin subsets only, as data URIs: the page may not fetch anything.
+function fontFaces() {
+  return [['Figtree', 'figtree'], ['Newsreader', 'newsreader']].map(([family, name]) => {
+    const file = `node_modules/@fontsource-variable/${name}/files/${name}-latin-wght-normal.woff2`;
+    const data = readFileSync(path(file)).toString('base64');
+    return `@font-face{font-family:${family};font-weight:200 800;`
+      + `src:url(data:font/woff2;base64,${data}) format('woff2')}\n`;
+  }).join('');
+}
 
-export function page({ title, css, js }) {
+// The OFL and ISC texts travel with what they cover. URL schemes are dropped: the page holds no links.
+function licences() {
+  const files = ['@fontsource-variable/figtree', '@fontsource-variable/newsreader', 'lucide-static'];
+  const texts = files.map((name) => `${name}\n${readFileSync(path(`node_modules/${name}/LICENSE`), 'utf8')}`);
+  return `/*!\n${texts.join('\n').replace(/https?:\/\//g, '').replaceAll('*/', '* /')}\n*/\n`;
+}
+
+// One Lucide icon as inline SVG, so only the icons the layout asks for are embedded.
+function icon(name, size) {
+  const svg = readFileSync(path(`node_modules/lucide-static/icons/${name}.svg`), 'utf8');
+  const shapes = svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>'));
+  return `<svg data-icon="${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" `
+    + 'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    + `${shapes.replace(/\s*\n\s*/g, '')}</svg>`;
+}
+
+export function page({ title, css, js, body = '' }) {
   // Both rewrites keep a JS string's value while stopping the HTML parser from acting on it.
   const script = js.replace(/<\/(script)/gi, '<\\/$1').replaceAll('<!--', '<\\!--');
   return `<!doctype html>
@@ -33,7 +58,9 @@ export function page({ title, css, js }) {
 ${css}</style>
 </head>
 <body>
-<main id="app"></main>
+<main>
+${body}
+</main>
 <script>
 ${script}</script>
 </body>
@@ -45,7 +72,8 @@ export async function buildHtml() {
   const copy = parse(readFileSync(path('docs/copy.yaml'), 'utf8'));
   const worker = await bundle('src/ui/worker.js');
   const js = await bundle('src/ui/main.js', { __COPY__: JSON.stringify(copy), __WORKER__: JSON.stringify(worker) });
-  return page({ title: copy.app.title, css: readFileSync(path('src/ui/style.css'), 'utf8'), js });
+  const css = licences() + fontFaces() + readFileSync(path('src/ui/style.css'), 'utf8');
+  return page({ title: copy.app.title, css, js, body: layout(copy, icon) });
 }
 
 export function checkSize(html) {
