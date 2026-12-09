@@ -5,8 +5,8 @@ tier: med
 size: M
 depends_on:
 - T-025
-status: todo
-note: ''
+status: done
+note: "File drop area and round-button recorder like mock; unit 325, audio-input chromium 16 pass; record colour var(--right)"
 fr:
 - FR-2
 - FR-3

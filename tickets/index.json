@@ -9,11 +9,11 @@
    "simulation": 11
   },
   "status": {
-   "done": 29,
-   "todo": 2
+   "done": 30,
+   "todo": 1
   }
  },
- "generated": "2026-12-09T22:33:10Z",
+ "generated": "2026-12-09T22:38:11Z",
  "tickets": [
   {
    "depends_on": [],
@@ -358,7 +358,7 @@
    "id": "T-029",
    "path": "tickets/audio-input/T-029.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "done",
    "tier": "med",
    "title": "File drop area and recorder like mockup v5"
   },

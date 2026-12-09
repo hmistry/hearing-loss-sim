@@ -53,6 +53,7 @@ export function layout(copy, icon, meta = { version: '1.0', built: '' }) {
 ${step(1, copy.steps.hearing, hearing)}
 ${step(2, copy.steps.sound, `
 <div class="tiles">${tiles}${fileTile}${recordTile}</div>
+<template data-upload>${icon('upload', 26)}</template>
 <div class="file" data-file></div>
 <div class="record" data-record></div>
 <p class="source" data-testid="source-info" role="status"></p>`)}

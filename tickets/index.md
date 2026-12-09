@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T22:33:10Z
+Generated: 2026-12-09T22:38:11Z
 
 ## audio-input
 
@@ -9,7 +9,7 @@ Generated: 2026-12-09T22:33:10Z
 | T-007 | Add noise and sweep samples | high | S | done | T-005 |
 | T-008 | Load audio files | high | S | done | T-007 |
 | T-009 | Record from the microphone | critical | M | done | T-008 |
-| T-029 | File drop area and recorder like mockup v5 | med | M | todo | T-025 |
+| T-029 | File drop area and recorder like mockup v5 | med | M | done | T-025 |
 
 ## audiogram
 

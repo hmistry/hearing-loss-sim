@@ -2,7 +2,8 @@
 import { makeSample } from '../dsp/samples.js';
 import { initialSettings, setThreshold, exceedsCap, MIN_THRESHOLD, MAX_THRESHOLD } from '../core/state.js';
 import { describeSource, loadAudioFile } from '../core/source.js';
-import { startRecording, stopOnPageHide } from '../core/recorder.js';
+import { MAX_SECONDS, startRecording, stopOnPageHide } from '../core/recorder.js';
+import { clock, elapsedOf } from './clock.js';
 import { encodeWav } from '../core/wav.js';
 import { LOSS_SHARE } from '../dsp/render.js';
 import { createRenderer } from './renderer.js';
@@ -68,7 +69,6 @@ function fail(code) {
   error.hidden = false;
 }
 
-const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
 // The level of a live stream, 0..1, drawn into a <meter>. Failing to draw it never affects the recording.
 function watchLevel(stream, meter) {
@@ -374,11 +374,11 @@ function start() {
     input.type = 'file';
     input.accept = 'audio/*,.wav,.mp3,.m4a';
     input.dataset.testid = 'file-input';
-    const prompt = document.createElement('span');
+    const prompt = document.createElement('b');
     prompt.textContent = copy.input.file_prompt;
     const hint = document.createElement('small');
     hint.textContent = copy.input.file_hint;
-    zone.append(prompt, hint, input);
+    zone.append(document.querySelector('[data-upload]').content.cloneNode(true), prompt, hint, input);
     input.addEventListener('change', () => {
       const [file] = input.files;
       input.value = '';
@@ -433,12 +433,11 @@ function start() {
     }
     session = take;
     ui.button.disabled = false;
-    ui.button.textContent = copy.play.stop;
+    ui.button.classList.add('recording');
+    ui.button.setAttribute('aria-label', copy.play.stop);
     ui.hint.hidden = true;
-    ui.elapsed.hidden = false;
-    ui.level.hidden = false;
     const tick = () => {
-      ui.elapsed.textContent = copy.input.elapsed.replace('{time}', clock(take.elapsed()));
+      ui.elapsed.textContent = elapsedOf(take.elapsed(), MAX_SECONDS);
     };
     tick();
     const ticking = setInterval(tick, 250);
@@ -452,7 +451,7 @@ function start() {
       }
     } catch (e) {
       if (request === loading) {
-        ui.elapsed.hidden = true;
+        ui.elapsed.textContent = elapsedOf(0, MAX_SECONDS);
         ui.hint.hidden = false;
         fail(codeOf(e));
       }
@@ -462,9 +461,10 @@ function start() {
       unhide();
       if (session === take) session = null;
       play.disabled = session !== null;
-      ui.button.textContent = copy.input.record;
+      ui.button.classList.remove('recording');
+      ui.button.setAttribute('aria-label', copy.input.record);
       ui.button.disabled = false;
-      ui.level.hidden = true;
+      ui.level.value = 0;
     }
   };
   const openRecordPanel = () => {
@@ -472,25 +472,24 @@ function start() {
     filePanel.hidden = true;
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'go';
+    button.className = 'recbtn';
     button.dataset.testid = 'record';
-    button.textContent = copy.input.record;
+    button.setAttribute('aria-label', copy.input.record);
     const hint = document.createElement('small');
     hint.textContent = copy.input.record_hint;
     const elapsed = document.createElement('span');
     elapsed.dataset.testid = 'record-elapsed';
     elapsed.setAttribute('role', 'status');
-    elapsed.hidden = true;
+    elapsed.textContent = elapsedOf(0, MAX_SECONDS);
     const level = document.createElement('meter');
     level.dataset.testid = 'record-level';
     level.min = 0;
     level.max = 1;
     level.value = 0;
-    level.hidden = true;
     level.setAttribute('aria-label', copy.play.recording_level);
     button.addEventListener('click', guarded(record));
     panel = { button, hint, elapsed, level };
-    recordPanel.append(button, hint, elapsed, level);
+    recordPanel.append(button, level, elapsed, hint);
   };
   fileTile.addEventListener('click', guarded(openFilePanel));
   recordTile.addEventListener('click', guarded(openRecordPanel));

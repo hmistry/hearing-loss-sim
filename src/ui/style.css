@@ -73,14 +73,23 @@ details[open] > summary.title::after { content: "▴"; }
 @media (max-width: 420px) { .card { padding: 16px; } }
 .tiles button[aria-pressed="true"] { background: var(--soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent); font-weight: 600; }
 .file:empty, .record:empty { display: none; }
-.drop { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding: 14px; border: 1px dashed var(--line); border-radius: 14px; background: var(--card); color: var(--mute); font-size: var(--t4); }
+.drop { display: block; margin-top: 12px; padding: 14px; border: 2px dashed var(--line); border-radius: 14px; background: var(--card); color: var(--mute); font-size: var(--t4); text-align: center; cursor: pointer; }
 .drop.over { border-color: var(--turq); }
-.drop input { max-width: 100%; margin-top: 6px; font: inherit; }
+.drop input { display: none; }
+.drop svg { display: block; margin: 0 auto 4px; color: var(--accent); }
+.drop small { display: block; }
+.drop b { display: block; color: var(--ink); font-size: var(--t3); }
 .source { min-height: 24px; margin: 8px 0 0; color: var(--mute); font-size: var(--t4); }
 
-.record { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 8px; padding: 14px; border: 1px dashed var(--line); border-radius: 14px; background: var(--card); color: var(--mute); font-size: var(--t4); }
-.record .go { min-height: 44px; padding: 6px 20px; background: var(--stage); color: var(--card); border: 0; border-radius: 99px; font: inherit; font-weight: 600; }
-.record meter { width: 100%; }
+.record { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 12px; padding: 14px; border: 2px dashed var(--line); border-radius: 14px; background: var(--card); color: var(--mute); font-size: var(--t4); text-align: center; }
+.recbtn { display: grid; place-items: center; width: 68px; height: 68px; min-height: 0; padding: 0; border-radius: 50%; border: 4px solid var(--line); background: var(--card); }
+.recbtn::after { content: ""; width: 34px; height: 34px; border-radius: 50%; background: var(--right); transition: .2s; }
+.recbtn.recording::after { width: 24px; height: 24px; border-radius: 5px; }
+.record meter { width: 100%; max-width: 240px; height: 8px; appearance: none; background: none; }
+.record meter::-webkit-meter-bar { height: 8px; border: 0; border-radius: 0; background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 9px); }
+.record meter::-webkit-meter-optimum-value { background: repeating-linear-gradient(90deg, var(--turq) 0 6px, transparent 6px 9px); }
+.record meter::-moz-meter-bar { background: repeating-linear-gradient(90deg, var(--turq) 0 6px, transparent 6px 9px); }
+.record [data-testid="record-elapsed"] { color: var(--ink); font-size: var(--t3); }
 
 .amount { margin-top: 12px; }
 .amount input { width: 100%; min-height: 44px; accent-color: var(--turq); }
