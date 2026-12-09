@@ -1,0 +1,44 @@
+import { defineConfig, globalIgnores } from 'eslint/config';
+
+const readonly = (names) => Object.fromEntries(names.map((name) => [name, 'readonly']));
+const node = readonly(['Buffer', 'URL', 'console', 'process', 'performance', 'setTimeout', 'clearTimeout']);
+const browser = readonly([
+  'AudioContext', 'Blob', 'MediaRecorder', 'OfflineAudioContext', 'URL', 'Worker', 'console', 'document',
+  'navigator', 'performance', 'self', 'setInterval', 'setTimeout', 'clearInterval', 'clearTimeout',
+  'requestAnimationFrame', 'cancelAnimationFrame', 'window',
+]);
+
+export default defineConfig([
+  globalIgnores(['delete/', 'dist/', 'mockups/', 'tools/', 'test-results/', 'playwright-report/']),
+  {
+    files: ['**/*.js', '**/*.mjs'],
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
+    rules: {
+      'constructor-super': 'error',
+      eqeqeq: 'error',
+      'no-const-assign': 'error',
+      'no-constant-condition': 'error',
+      'no-dupe-args': 'error',
+      'no-dupe-keys': 'error',
+      'no-duplicate-case': 'error',
+      'no-empty': 'error',
+      'no-fallthrough': 'error',
+      'no-redeclare': 'error',
+      'no-self-assign': 'error',
+      'no-undef': 'error',
+      'no-unreachable': 'error',
+      'no-unused-vars': 'error',
+      'no-var': 'error',
+      'prefer-const': 'error',
+      'use-isnan': 'error',
+      'valid-typeof': 'error',
+    },
+  },
+  // src/dsp and src/core get no environment globals: they must stay pure.
+  { files: ['src/ui/**/*.js'], languageOptions: { globals: browser } },
+  { files: ['scripts/**', 'tests/**', '*.config.js'], languageOptions: { globals: node } },
+  // Playwright callbacks run in the page.
+  { files: ['tests/acceptance/**', 'playwright.config.js'], languageOptions: { globals: browser } },
+  // Acceptance tests are locked during Dev, so unused imports there cannot be fixed.
+  { files: ['tests/acceptance/**'], rules: { 'no-unused-vars': 'off' } },
+]);

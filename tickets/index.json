@@ -9,10 +9,11 @@
    "simulation": 6
   },
   "status": {
-   "todo": 18
+   "doing": 1,
+   "todo": 17
   }
  },
- "generated": "2026-12-09T02:00:21Z",
+ "generated": "2026-12-09T02:53:35Z",
  "tickets": [
   {
    "depends_on": [],
@@ -20,7 +21,7 @@
    "id": "T-001",
    "path": "tickets/simulation/T-001.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "high",
    "title": "Implement constants, scene scaling and hearing loss DSP"
   },
