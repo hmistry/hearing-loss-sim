@@ -5,6 +5,7 @@ const MODES = ['original', 'loss'];
 const SCENES = [50, 65, 80];
 // A 5-minute render is over 100 MB, so only this many are kept.
 const CACHE_SIZE = 2;
+const DEFAULT_VOLUME = 0.25;
 
 const copyAudio = (a) => a && { left: a.left.slice(), right: a.right.slice(), sampleRate: a.sampleRate };
 
@@ -145,6 +146,12 @@ export function createController({
     togglePlay,
     openSetup: () => openSetup(),
     closeSetup,
+    // Skip: passes setup like Ready, but volume goes back to the default.
+    skipSetup() {
+      if (!setup) return;
+      player.setVolume(DEFAULT_VOLUME);
+      closeSetup(true);
+    },
     setupOpen: () => setup !== null,
     playSetupSound(name) {
       const audio = setupSound(name);

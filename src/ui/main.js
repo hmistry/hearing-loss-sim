@@ -112,9 +112,11 @@ function start() {
   for (const [testid, sound] of [['check-left', 'left'], ['check-right', 'right'], ['reference', 'reference']]) {
     find(testid).addEventListener('click', inSetup(() => controller.playSetupSound(sound)));
   }
-  for (const testid of ['setup-skip', 'setup-done']) {
-    find(testid).addEventListener('click', guarded(() => controller.closeSetup(true)));
-  }
+  find('setup-done').addEventListener('click', guarded(() => controller.closeSetup(true)));
+  find('setup-skip').addEventListener('click', guarded(() => {
+    controller.skipSetup();
+    for (const volume of volumes) volume.value = String(controller.playback().volume);
+  }));
   // Escape: dismissed, so nothing was passed. The event is queued, so setup may be open again by now.
   setup.addEventListener('close', () => {
     if (!setup.open) controller.closeSetup(false);

@@ -118,7 +118,7 @@ position, volume}}`, read-only.
 mic_silent, unsupported, value_range, generic. A failed or cancelled load keeps the previous source.
 
 Player rules
-- No audio before setup is completed or skipped; opening setup stops playback. Volume stays 0.25 on skip.
+- No audio before setup is completed or skipped; opening setup stops playback. Skip sets volume to 0.25.
 - Volume slider 0..1 maps to gain slider² (at most 1) with a 50 ms ramp. Play, pause, stop and mode
   switches fade 50 ms; the old source ends before the new one starts. `play` toggles to pause.
 - Setting changes apply on release, Enter or blur. The newest render supersedes older ones; old audio plays

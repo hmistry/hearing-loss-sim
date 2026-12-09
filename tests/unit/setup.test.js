@@ -255,3 +255,18 @@ test('TC-061 T-005#AC-1 the setup dialog starts closed, can be skipped and reope
   assert.ok(body.includes('data-testid="setup-reopen"'));
   assert.equal(body.match(/data-testid="volume"/g).length, 1);
 });
+
+test('TC-135 T-019#AC-1 Skip resets a raised volume to 0.25, Ready keeps it', async () => {
+  for (const [name, close, expected] of [['skip', (c) => c.skipSetup(), 0.25], ['ready', (c) => c.closeSetup(true), 0.8]]) {
+    const { context, controller } = fresh();
+    controller.togglePlay();
+    await tick();
+    controller.setVolume(0.8);
+    assert.equal(controller.playback().volume, 0.8, `${name}: raised in setup`);
+    close(controller);
+    await tick();
+    assert.equal(controller.setupOpen(), false, name);
+    assert.equal(controller.playback().volume, expected, name);
+    assert.equal(context.sources.length, 1, `${name}: the asked-for play still starts`);
+  }
+});

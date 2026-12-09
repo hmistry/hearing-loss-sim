@@ -6,15 +6,15 @@
    "extras": 2,
    "hearing-aid": 2,
    "profiles": 3,
-   "simulation": 6
+   "simulation": 7
   },
   "status": {
    "doing": 1,
-   "done": 5,
+   "done": 6,
    "todo": 12
   }
  },
- "generated": "2026-12-09T04:04:14Z",
+ "generated": "2026-12-09T04:30:01Z",
  "tickets": [
   {
    "depends_on": [],
@@ -70,7 +70,7 @@
    "id": "T-005",
    "path": "tickets/simulation/T-005.yaml",
    "size": "S",
-   "status": "doing",
+   "status": "done",
    "tier": "critical",
    "title": "Add sound setup and safety notices"
   },
@@ -230,6 +230,18 @@
    "status": "done",
    "tier": "med",
    "title": "Apply the visual design and page layout"
+  },
+  {
+   "depends_on": [
+    "T-005"
+   ],
+   "feature": "simulation",
+   "id": "T-019",
+   "path": "tickets/simulation/T-019.yaml",
+   "size": "S",
+   "status": "doing",
+   "tier": "high",
+   "title": "Reset volume on setup Skip"
   }
  ]
 }

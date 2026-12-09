@@ -361,3 +361,17 @@ cases:
   - T-018#AC-2
   status: todo
   title: Given the network off, when opened, then embedded fonts and icons render, at 360 px without horizontal scroll
+- id: TC-135
+  tier: high
+  type: unit
+  traces_to:
+  - T-019#AC-1
+  status: todo
+  title: Given volume raised in setup, when Skip is pressed, then volume and its slider are 0.25
+- id: TC-136
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-019#AC-1
+  status: todo
+  title: Given volume raised in setup, when Skip is pressed, then volume and its slider are 0.25
