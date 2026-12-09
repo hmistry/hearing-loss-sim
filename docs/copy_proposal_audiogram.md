@@ -14,3 +14,12 @@ On hold until the user reviews it after all tickets are done. Source: audiogram 
 10. Ear group (src/ui/layout.js:74). Before: aria-labelledby the chart title, read as "Audiogram, Left". After: aria-label from extras.ear "Ear".
 
 No change: audiogram.title, audiogram.link, left/right tone, glossary terms.
+
+## Decisions (user review)
+- 1-4 Value text, "1k" form in both places, band_k key, band aria-label: apply (use the "1k" form).
+- 5 Scene hint: apply.
+- 6 Range error: apply.
+- 7 Range template with {lo} and {hi}: apply.
+- 8 Cap note next step: apply.
+- 9 One pair of ear strings: apply.
+- 10 "Ear" group label: apply.
