@@ -1,0 +1,29 @@
+id: T-027
+title: Fix silent audio in sound setup and playback
+feature: simulation
+tier: high
+size: M
+depends_on:
+- T-018
+status: todo
+note: ''
+fr:
+- FR-7
+- FR-6
+spec_ref: "tech_spec.md §3 player.js and Player rules"
+description: 'Bug: the user hears nothing in sound setup (left/right check tones) nor in Original and
+  simulated playback. Find the root cause on a real device, fix it, and add a test that would have caught
+  it. Hypotheses: AudioContext stays suspended (resume() not awaited, started outside a user gesture);
+  output gain volume squared at the 0.25 default (0.0625) plus quiet render levels; output device or
+  channel routing; fade or ramp leaves gain at 0; the setup volume reset (T-019) lands at silence.'
+acceptance:
+- id: AC-1
+  text: Given the setup check tones and Original and simulated playback, when played at default volume,
+    then sound comes out and the context is running
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+- 'edge: suspended context, volume 0 and 1, repeated play and stop'
+technical_notes: 'Needs the user browser, OS and output device, and whether it is silent in every
+  browser. Headless tests cannot hear, so assert context.state, gain values and rendered RMS. 
+  Keep the limiter and safe-volume rules (FR-7).'
+out_of_scope: N/A

@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T18:39:46Z
+Generated: 2026-12-09T18:40:49Z
 
 ## audio-input
 
@@ -57,3 +57,4 @@ Generated: 2026-12-09T18:39:46Z
 | T-019 | Reset volume on setup Skip | high | S | done | T-005 |
 | T-024 | Add copyright, version and build date to the footer | med | S | todo | T-018 |
 | T-025 | Match the page styling to mockup v5 | med | M | todo | T-018 |
+| T-027 | Fix silent audio in sound setup and playback | high | M | todo | T-018 |

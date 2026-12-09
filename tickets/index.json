@@ -6,14 +6,14 @@
    "extras": 4,
    "hearing-aid": 3,
    "profiles": 4,
-   "simulation": 9
+   "simulation": 10
   },
   "status": {
    "done": 23,
-   "todo": 3
+   "todo": 4
   }
  },
- "generated": "2026-12-09T18:39:46Z",
+ "generated": "2026-12-09T18:40:49Z",
  "tickets": [
   {
    "depends_on": [],
@@ -325,6 +325,18 @@
    "status": "todo",
    "tier": "med",
    "title": "Export original, 3 s gap and simulated sound"
+  },
+  {
+   "depends_on": [
+    "T-018"
+   ],
+   "feature": "simulation",
+   "id": "T-027",
+   "path": "tickets/simulation/T-027.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "high",
+   "title": "Fix silent audio in sound setup and playback"
   }
  ]
 }
