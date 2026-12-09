@@ -45,6 +45,13 @@ export function labelBox(x, y, anchor, name) {
   return { x0, x1: x0 + w, y0: y - 10, y1: y - 10 + LINE };
 }
 
+// The count line "19 of 23 speech sounds heard" as the figures, the words and the numbers behind the dashes.
+export function splitCount(text) {
+  const m = /^(\d+) of (\d+) (.+)$/.exec(text);
+  return m ? { figures: `${m[1]} of ${m[2]}`, label: m[3], heard: Number(m[1]), total: Number(m[2]) }
+    : { figures: text, label: '', heard: 0, total: 0 };
+}
+
 export function buildPicture({ settings, view, width, copy, icons }) {
   const { list, lo, hi, count, height } = VIEWS[view];
   const text = copy.picture;

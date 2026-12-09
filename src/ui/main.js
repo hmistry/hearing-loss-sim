@@ -9,7 +9,7 @@ import { createRenderer } from './renderer.js';
 import { createPlayer } from './player.js';
 import { createController, errorCode } from './controller.js';
 import { BANDS } from '../dsp/constants.js';
-import { buildPicture } from './picture.js';
+import { buildPicture, splitCount } from './picture.js';
 import { bandName } from './bands.js';
 import { buildAudiogram } from './audiogram.js';
 import { nearestBand, dbAt, keyEdit } from '../core/audiogram.js';
@@ -125,7 +125,18 @@ function start() {
     drawn = { settings, view, width };
     const picture = buildPicture({ settings, view, width, copy, icons });
     chart.innerHTML = picture.svg;
-    heardCount.textContent = picture.count;
+    const { figures, label, heard, total } = splitCount(picture.count);
+    const figuresEl = document.createElement('strong');
+    figuresEl.textContent = figures;
+    const dots = document.createElement('span'); // one dash per sound, decoration for the figures
+    dots.className = 'dots';
+    dots.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < total; i++) {
+      const dash = document.createElement('i');
+      if (i >= heard) dash.className = 'off';
+      dots.append(dash);
+    }
+    heardCount.replaceChildren(figuresEl, ...(label ? [' ', label] : []), dots);
     soundList.innerHTML = picture.list;
     lingNote.textContent = picture.ling;
     lingNote.hidden = !picture.ling;

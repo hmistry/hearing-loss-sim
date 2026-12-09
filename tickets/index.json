@@ -9,11 +9,11 @@
    "simulation": 10
   },
   "status": {
-   "done": 26,
-   "todo": 1
+   "doing": 1,
+   "done": 26
   }
  },
- "generated": "2026-12-09T22:05:38Z",
+ "generated": "2026-12-09T22:13:50Z",
  "tickets": [
   {
    "depends_on": [],
@@ -310,7 +310,7 @@
    "id": "T-025",
    "path": "tickets/simulation/T-025.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "med",
    "title": "Match the page styling to mockup v5"
   },
