@@ -14,3 +14,9 @@ export function initialSettings() {
     tinnitus: { enabled: false, freq: 4000, levelDb: -45, ear: 'both' },
   };
 }
+
+export const MAX_CLIP_SECONDS = 300;
+
+export function checkClip(durationSeconds) {
+  if (!(durationSeconds <= MAX_CLIP_SECONDS)) throw new RangeError('file_long');
+}

@@ -1,7 +1,7 @@
 // Page entry. __COPY__ (docs/copy.yaml) and __WORKER__ (worker script) are filled in by scripts/build.mjs.
 import { makeSample } from '../dsp/samples.js';
 import { initialSettings } from '../core/state.js';
-import { describeSource } from '../core/source.js';
+import { describeSource, loadAudioFile } from '../core/source.js';
 import { LOSS_SHARE } from '../dsp/render.js';
 import { createRenderer } from './renderer.js';
 import { createPlayer } from './player.js';
@@ -11,6 +11,8 @@ const copy = __COPY__;
 
 const find = (testid) => document.querySelector(`[data-testid="${testid}"]`);
 const tiles = Object.fromEntries(['voice', 'noise', 'sweep'].map((name) => [name, find(`sample-${name}`)]));
+const fileTile = document.querySelector('[data-tile="file"]');
+const filePanel = document.querySelector('[data-file]');
 const sourceInfo = find('source-info');
 const buttons = { original: find('mode-original'), loss: find('mode-processed') };
 const scenes = { 50: find('scene-soft'), 65: find('scene-normal'), 80: find('scene-loud') };
@@ -87,12 +89,72 @@ function start() {
       fail(errorCode(e));
     }
   };
-  const loadSample = (name) => {
-    const audio = makeSample(name);
+  const showSource = (label, audio, pressed) => {
     controller.load(audio);
-    sourceInfo.textContent = describeSource(copy.input[name], audio.left.length / audio.sampleRate);
-    for (const [tile, button] of Object.entries(tiles)) button.setAttribute('aria-pressed', String(tile === name));
+    sourceInfo.textContent = describeSource(label, audio.left.length / audio.sampleRate);
+    for (const [tile, button] of Object.entries({ ...tiles, file: fileTile })) {
+      button.setAttribute('aria-pressed', String(tile === pressed));
+    }
   };
+  let loading = 0; // only the newest choice may replace the source
+  const loadSample = (name) => {
+    loading++;
+    showSource(copy.input[name], makeSample(name), name);
+  };
+  // 48 kHz context: the browser resamples while decoding. Two channels at most.
+  const decode = async (bytes) => {
+    const buffer = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(bytes);
+    const channels = Array.from({ length: Math.min(2, buffer.numberOfChannels) }, (_, c) => buffer.getChannelData(c));
+    return { sampleRate: buffer.sampleRate, channels };
+  };
+  // A failed load leaves the previous source, its info line and its pressed tile as they were.
+  const loadFile = async (file) => {
+    if (!file) return;
+    error.hidden = true;
+    const request = ++loading;
+    try {
+      const { name, audio } = await loadAudioFile(file, decode);
+      if (request === loading) showSource(name, audio, 'file');
+    } catch (e) {
+      if (request === loading) fail(e instanceof RangeError && e.message in copy.errors ? e.message : 'file_read');
+    }
+  };
+  // The picker is made when "Your file" is chosen; from then on the sound card is also a drop target.
+  const openFilePanel = () => {
+    if (filePanel.firstChild) return;
+    const zone = document.createElement('label');
+    zone.className = 'drop';
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'audio/*,.wav,.mp3,.m4a';
+    input.dataset.testid = 'file-input';
+    const prompt = document.createElement('span');
+    prompt.textContent = copy.input.file_prompt;
+    const hint = document.createElement('small');
+    hint.textContent = copy.input.file_hint;
+    zone.append(prompt, hint, input);
+    input.addEventListener('change', () => {
+      const [file] = input.files;
+      input.value = '';
+      loadFile(file);
+    });
+    // The whole sound card takes the drop, so a miss by a few pixels does not open the file in the browser.
+    const card = filePanel.closest('section');
+    card.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      zone.classList.add('over');
+    });
+    card.addEventListener('dragleave', (event) => {
+      if (!card.contains(event.relatedTarget)) zone.classList.remove('over');
+    });
+    card.addEventListener('drop', (event) => {
+      event.preventDefault();
+      zone.classList.remove('over');
+      loadFile(event.dataTransfer?.files[0]);
+    });
+    filePanel.append(zone);
+  };
+  fileTile.addEventListener('click', guarded(openFilePanel));
   for (const [name, button] of Object.entries(tiles)) button.addEventListener('click', guarded(() => loadSample(name)));
   play.addEventListener('click', guarded(() => controller.togglePlay()));
   find('stop').addEventListener('click', guarded(() => controller.stop()));

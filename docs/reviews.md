@@ -10,3 +10,4 @@
 
 - T-018: error off-screen at 360 px; faint focus ring; duplicated escapeHtml (all fixed).
 - T-005: dialog repeated card styles and added a raw colour (fixed).
+| T-007 | high | 1 | 1 | approved | N/A |

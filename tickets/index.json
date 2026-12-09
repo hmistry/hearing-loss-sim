@@ -10,11 +10,11 @@
   },
   "status": {
    "doing": 1,
-   "done": 7,
-   "todo": 11
+   "done": 8,
+   "todo": 10
   }
  },
- "generated": "2026-12-09T04:41:32Z",
+ "generated": "2026-12-09T04:44:27Z",
  "tickets": [
   {
    "depends_on": [],
@@ -94,7 +94,7 @@
    "id": "T-007",
    "path": "tickets/audio-input/T-007.yaml",
    "size": "S",
-   "status": "doing",
+   "status": "done",
    "tier": "high",
    "title": "Add noise and sweep samples"
   },
@@ -106,7 +106,7 @@
    "id": "T-008",
    "path": "tickets/audio-input/T-008.yaml",
    "size": "S",
-   "status": "todo",
+   "status": "doing",
    "tier": "high",
    "title": "Load audio files"
   },
