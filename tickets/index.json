@@ -2,19 +2,19 @@
  "counts": {
   "feature": {
    "audio-input": 3,
-   "audiogram": 2,
+   "audiogram": 3,
    "extras": 2,
    "hearing-aid": 2,
    "profiles": 4,
    "simulation": 7
   },
   "status": {
-   "blocked": 1,
+   "blocked": 2,
    "done": 15,
    "todo": 4
   }
  },
- "generated": "2026-12-09T06:33:55Z",
+ "generated": "2026-12-09T06:34:26Z",
  "tickets": [
   {
    "depends_on": [],
@@ -254,6 +254,18 @@
    "status": "blocked",
    "tier": "med",
    "title": "Apply profiles copy review fixes"
+  },
+  {
+   "depends_on": [
+    "T-011"
+   ],
+   "feature": "audiogram",
+   "id": "T-021",
+   "path": "tickets/audiogram/T-021.yaml",
+   "size": "S",
+   "status": "blocked",
+   "tier": "med",
+   "title": "Apply audiogram copy review fixes"
   }
  ]
 }

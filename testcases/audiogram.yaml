@@ -78,3 +78,10 @@ cases:
   status: todo
   title: Given the chart, when a point is dragged, touched or keyed, then the selected ear nearest band updates and applies
     on release
+- id: TC-139
+  tier: med
+  type: unit
+  traces_to:
+  - T-021#AC-1
+  status: todo
+  title: Given the approved copy table, when strings change, then no user-facing string is a code literal and copy matches

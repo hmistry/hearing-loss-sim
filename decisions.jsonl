@@ -9,3 +9,5 @@
 {"id":"D-009","ts":"2026-12-09T04:40","feature":"N/A","step":"usage","tier":"low","tags":[],"decision":"soft_stop_pct 50->70","why":"user: run next feature up to 70% of 5h"}
 {"id":"D-010","ts":"2026-12-09T05:12","feature":"N/A","step":"usage","tier":"low","tags":[],"decision":"soft 70->90, hard 85->95","why":"user: continue up to 90% of 5h"}
 {"id":"D-011","ts":"2026-12-09T06:16","feature":"N/A","step":"copy_review","tier":"low","tags":[],"decision":"profiles copy fixes deferred to T-020","why":"user: review after all remaining tickets"}
+{"id":"D-012","ts":"2026-12-09T06:33","feature":"N/A","step":"usage","tier":"low","tags":[],"decision":"soft 90->99, hard 95->100","why":"user: continue to 99% of 5h"}
+{"id":"D-013","ts":"2026-12-09T06:34","feature":"N/A","step":"copy_review","tier":"low","tags":[],"decision":"audiogram copy fixes deferred to T-021","why":"user: review after all remaining tickets"}

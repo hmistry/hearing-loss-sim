@@ -1,0 +1,22 @@
+id: T-021
+title: Apply audiogram copy review fixes
+feature: audiogram
+tier: med
+size: S
+depends_on:
+- T-011
+status: blocked
+note: "On hold: user reviews after all tickets are done. Proposal only."
+fr:
+- FR-8
+spec_ref: docs/copy.yaml audiogram keys
+description: Proposal only, from the audiogram copy review. Not applied; the user reviews it after all
+  other tickets are done. Needs user approval before Dev starts.
+acceptance:
+- id: AC-1
+  text: Given the table in docs/copy_proposal_audiogram.md is approved, when the strings change, then
+    no user-facing string is a code literal and the copy matches the table
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: Before/after table in docs/copy_proposal_audiogram.md (items 1-10).
+out_of_scope: Profiles and hearing-aid strings.
