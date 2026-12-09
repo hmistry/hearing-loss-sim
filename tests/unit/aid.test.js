@@ -8,6 +8,7 @@ import { scaleToScene } from '../../src/dsp/level.js';
 import { simulateLoss } from '../../src/dsp/loss.js';
 import { limit } from '../../src/dsp/safety.js';
 import { render } from '../../src/dsp/render.js';
+import { assertSameAudio, makeup } from './helpers/same-audio.js';
 
 const FS = 48000;
 const K = [-17, -17, -8, -3, 1, 1, -1, -2, -2, -2, -2];
@@ -94,8 +95,8 @@ test('TC-096 T-012#AC-2 edge: G=0 is 0 dB, cap 50 dB, silence silent, input inta
   const copy = { left: input.left.slice(), right: input.right.slice() };
   const out = applyAid(input, aidOf(flat(0), 3));
   assert.ok(Math.abs(gainDb(input, out)) <= 0.5, 'G = 0 gives 0 dB even with compression');
-  assert.deepEqual(input.left, copy.left);
-  assert.deepEqual(input.right, copy.right);
+  assertSameAudio(input.left, copy.left, 'input left');
+  assertSameAudio(input.right, copy.right, 'input right');
   const quiet = toneSpl(4, 30);
   assert.ok(gainDb(quiet, applyAid(quiet, aidOf(flat(50), 3))) <= 52, 'never above 50 dB');
   const silent = applyAid(audio(new Float32Array(FS)), aidOf(flat(40), 2));
@@ -118,12 +119,12 @@ const voiceLike = () => audio(Float32Array.from({ length: FS }, (_, i) => 0.05 *
 test('TC-097 T-012#AC-3 aided is scene scaling, aid, loss, limit; other modes ignore the aid', () => {
   const input = voiceLike();
   const s = settings('moderate');
-  const want = limit(simulateLoss(applyAid(scaleToScene(input, s.scene), s.aid), s.ears));
+  const want = limit(makeup(simulateLoss(applyAid(scaleToScene(input, s.scene), s.aid), s.ears)));
   const got = render(input, s, 'aided');
   assert.ok(maxDiff(got.left, want.left) < 1e-6 && maxDiff(got.right, want.right) < 1e-6);
   const off = { ...s, aid: { ...s.aid, enabled: false } };
-  assert.deepEqual(render(input, s, 'loss'), render(input, off, 'loss'));
-  assert.deepEqual(render(input, s, 'original'), render(input, off, 'original'));
+  assertSameAudio(render(input, s, 'loss'), render(input, off, 'loss'), 'loss');
+  assertSameAudio(render(input, s, 'original'), render(input, off, 'original'), 'original');
   assert.ok(rmsDb(got.left) > rmsDb(render(input, s, 'loss').left) + 1, 'the aid makes the loss output louder');
   assert.throws(() => render(input, s, 'bogus'), RangeError);
 });
@@ -131,7 +132,7 @@ test('TC-097 T-012#AC-3 aided is scene scaling, aid, loss, limit; other modes ig
 test('TC-099 T-012#AC-3 edge: normal ears equal loss, silence and tiny input are safe, progress is 0..1', () => {
   const input = voiceLike();
   const s = settings('normal');
-  assert.deepEqual(render(input, s, 'aided'), render(input, s, 'loss'));
+  assertSameAudio(render(input, s, 'aided'), render(input, s, 'loss'), 'aided');
   const silent = render(audio(new Float32Array(FS)), settings('severe'), 'aided');
   assert.ok(silent.left.every((v) => v === 0) && silent.right.every((v) => v === 0));
   for (const n of [0, 1, 100, 2047]) {

@@ -1,4 +1,4 @@
-// Playback. Give play() only render() output: nothing here limits the level.
+// Playback. Give play() only render() output: nothing here limits the level. The volume is the gain.
 const VOLUME = 0.25;
 const FADE = 0.05; // seconds, for fades and volume changes
 const METER_SAMPLES = 2048;
@@ -31,11 +31,12 @@ export function createPlayer({ createContext, onEnded = () => {} }) {
     if (!context) {
       context = createContext();
       output = context.createGain();
-      output.gain.value = volume * volume;
-      volumeRamp = { from: volume * volume, to: volume * volume, at: 0 };
+      output.gain.value = volume;
+      volumeRamp = { from: volume, to: volume, at: 0 };
       output.connect(context.destination);
     }
-    if (context.state !== 'running') context.resume();
+    // Called in the click; a refusal is ignored, the next click asks again.
+    if (context.state !== 'running') Promise.resolve(context.resume()).catch(() => {});
   }
 
   function setVolume(next) {
@@ -43,7 +44,7 @@ export function createPlayer({ createContext, onEnded = () => {} }) {
     volume = clamp01(next);
     if (!context) return;
     const now = context.currentTime;
-    volumeRamp = { from: reached(volumeRamp, now), to: volume * volume, at: now };
+    volumeRamp = { from: reached(volumeRamp, now), to: volume, at: now };
     rampParam(output.gain, volumeRamp);
   }
 

@@ -9,6 +9,7 @@ import { render } from '../../src/dsp/render.js';
 import { createRenderer } from '../../src/ui/renderer.js';
 import { createPlayer } from '../../src/ui/player.js';
 import * as controls from '../../src/ui/controller.js';
+import { assertSameAudio } from './helpers/same-audio.js';
 
 const { createController } = controls;
 const scope = { postMessage: null };
@@ -350,16 +351,16 @@ test('TC-052 T-004#AC-1 original is not rendered again when only the hearing los
   assert.equal(controller.rendered('aided'), null);
 });
 
-test('TC-055 T-004#AC-2 volume is slider squared, ramped over 50 ms', async () => {
+test('TC-055 T-004#AC-2 volume is the slider value, ramped over 50 ms', async () => {
   const { context, controller, play } = direct();
   await play();
   const { gain } = context.gains[0];
-  near(gain.value, 0.0625);
+  near(gain.value, 0.25);
   context.currentTime = 1;
   controller.setVolume(0.6);
-  near(gain.at(1), 0.0625);
-  near(gain.at(1.025), (0.0625 + 0.36) / 2);
-  near(gain.at(1.05), 0.36);
+  near(gain.at(1), 0.25);
+  near(gain.at(1.025), (0.25 + 0.6) / 2);
+  near(gain.at(1.05), 0.6);
   assert.equal(controller.playback().volume, 0.6);
   context.currentTime = 2;
   controller.setVolume(0);
@@ -377,7 +378,7 @@ test('TC-055 T-004#AC-2 fast movement ramps on from the level reached', async ()
   controller.setVolume(1);
   context.currentTime = 1.025;
   controller.setVolume(0);
-  near(gain.at(1.025), (0.0625 + 1) / 2);
+  near(gain.at(1.025), (0.25 + 1) / 2);
   near(gain.at(1.075), 0);
   assert.ok(gain.peak() <= 1);
 });
@@ -390,7 +391,7 @@ test('TC-055 T-004#AC-2 edge: out-of-range values are clamped, non-numbers ignor
     context.currentTime += 1;
     controller.setVolume(value);
     assert.equal(controller.playback().volume, volume, String(value));
-    near(gain.at(context.currentTime + 0.05), volume * volume, String(value));
+    near(gain.at(context.currentTime + 0.05), volume, String(value));
   }
   assert.ok(gain.peak() <= 1);
   assert.ok(gain.events.every((e) => Number.isFinite(e.value) && e.value >= 0));
@@ -401,7 +402,7 @@ test('TC-055 T-004#AC-2 volume set before the first play is used from the start'
   controller.setVolume(0.5);
   assert.equal(context.gains.length, 0);
   await play();
-  near(context.gains[0].gain.at(0), 0.25);
+  near(context.gains[0].gain.at(0), 0.5); // linear: the gain is the slider value
 });
 
 test('TC-058 T-004#AC-3 cancel stops playback, ends the worker and never plays the stale or late audio', async () => {
@@ -424,7 +425,7 @@ test('TC-058 T-004#AC-3 cancel stops playback, ends the worker and never plays t
   controller.togglePlay();
   await flush();
   assert.equal(workers.length, 2, 'a new worker takes over');
-  assert.deepEqual(context.sources[1].buffer.data[0], rendered('loss', 50).left);
+  assertSameAudio(context.sources[1].buffer.data[0], rendered('loss', 50).left, 'loss 50');
 });
 
 test('TC-058 T-004#AC-3 a newer change supersedes the waiting render', async () => {
@@ -438,7 +439,7 @@ test('TC-058 T-004#AC-3 a newer change supersedes the waiting render', async () 
   await tick();
   assert.deepEqual(errors, []);
   assert.equal(context.sources.length, 2);
-  assert.deepEqual(context.sources[1].buffer.data[0], rendered('loss', 80).left);
+  assertSameAudio(context.sources[1].buffer.data[0], rendered('loss', 80).left, 'loss 80');
   assert.equal(controller.busy(), false);
 });
 
@@ -451,7 +452,7 @@ test('TC-058 T-004#AC-3 edge: going back to a cached setting drops the waiting r
   assert.equal(controller.busy(), false);
   assert.equal(workers[0].terminated, true);
   await flush();
-  assert.deepEqual(context.sources.at(-1).buffer.data[0], rendered('loss').left);
+  assertSameAudio(context.sources.at(-1).buffer.data[0], rendered('loss').left, 'loss');
   assertOneAtATime(context);
 });
 
@@ -465,7 +466,7 @@ test('TC-058 T-004#AC-3 edge: asking again for the waiting render does not resta
   controller.setScene(80);
   assert.equal(workers.filter((w) => !w.terminated).length, 1);
   await flush();
-  assert.deepEqual(context.sources.at(-1).buffer.data[0], rendered('original', 80).left);
+  assertSameAudio(context.sources.at(-1).buffer.data[0], rendered('original', 80).left, 'original 80');
 });
 
 test('TC-058 T-004#AC-3 edge: play during the first render cancels it; stop twice is harmless', async () => {

@@ -136,7 +136,7 @@ const paramsSince = (page, i) => page.evaluate((n) => globalThis.__spy.params.sl
 const paramCount = (page) => page.evaluate(() => globalThis.__spy.params.length);
 const peakOf = (p) => p.max ?? p.value;
 
-test('TC-056 volume gain is slider squared, ramped over 50 ms and never above 1', async ({ page }) => {
+test('TC-056 volume gain equals the slider, ramped over 50 ms and never above 1', async ({ page }) => {
   await open(page);
   await startPlaying(page);
   for (const slider of [0.6, 0.3, 0.9]) {
@@ -145,8 +145,8 @@ test('TC-056 volume gain is slider squared, ramped over 50 ms and never above 1'
     await page.waitForTimeout(200);
     const calls = await paramsSince(page, start);
     const ramp = calls.find((p) => p.name !== 'value' && p.name !== 'setValueAtTime'
-      && Math.abs(p.value - slider * slider) < 0.005);
-    expect(ramp, `ramp to ${slider * slider}: ${JSON.stringify(calls)}`).toBeTruthy();
+      && Math.abs(p.value - slider) < 0.005);
+    expect(ramp, `ramp to ${slider}: ${JSON.stringify(calls)}`).toBeTruthy();
     expect((await playback(page)).volume).toBeCloseTo(slider, 5);
   }
   for (const p of await paramsSince(page, 0)) expect(peakOf(p)).toBeLessThanOrEqual(1);

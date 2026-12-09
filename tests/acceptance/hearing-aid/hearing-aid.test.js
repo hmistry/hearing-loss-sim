@@ -105,7 +105,10 @@ async function chain(source, s) {
   const { simulateLoss } = await load.loss();
   const { limit } = await load.safety();
   const scaled = scaleToScene(source, s.scene);
-  return limit(simulateLoss(applyAid(scaled, s.aid), s.ears));
+  const { MAKEUP_DB } = await load.render();
+  const g = 10 ** (MAKEUP_DB / 20);
+  const lossOut = simulateLoss(applyAid(scaled, s.aid), s.ears);
+  return limit({ ...lossOut, left: lossOut.left.map((v) => v * g), right: lossOut.right.map((v) => v * g) });
 }
 
 test('TC-025 aided render equals loss simulation applied to the aided original', async () => {

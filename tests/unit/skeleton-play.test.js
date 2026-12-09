@@ -8,6 +8,7 @@ import { render } from '../../src/dsp/render.js';
 import { createRenderer } from '../../src/ui/renderer.js';
 import { createPlayer } from '../../src/ui/player.js';
 import { createController } from '../../src/ui/controller.js';
+import { assertSameAudio } from './helpers/same-audio.js';
 
 const scope = { postMessage: null };
 globalThis.self = scope;
@@ -92,8 +93,8 @@ function setup({ worker = fakeWorker() } = {}) {
 const expected = (mode) => render(makeSample('voice'), initialSettings(), mode);
 const assertPlays = (source, mode) => {
   const want = expected(mode);
-  assert.deepEqual(source.buffer.data[0], want.left);
-  assert.deepEqual(source.buffer.data[1], want.right);
+  assertSameAudio(source.buffer.data[0], want.left, `${mode} left`);
+  assertSameAudio(source.buffer.data[1], want.right, `${mode} right`);
   assert.equal(source.buffer.sampleRate, 48000);
 };
 
@@ -103,7 +104,7 @@ test('TC-049 T-003#AC-2 nothing sounds until play; loading renders and starts no
   assert.deepEqual(controller.playback(), { playing: false, mode: 'loss', position: 0, volume: 0.25 });
 });
 
-test('TC-049 T-003#AC-2 play sends render(loss) to the output at gain 0.25 squared', async () => {
+test('TC-049 T-003#AC-2 play sends render(loss) to the output at gain 0.25', async () => {
   const { worker, context, controller, errors } = setup();
   controller.togglePlay();
   assert.equal(context.resumed, 1, 'context unlocked inside the click, before the render');
@@ -118,7 +119,7 @@ test('TC-049 T-003#AC-2 play sends render(loss) to the output at gain 0.25 squar
   assert.equal(source.to, context.gains[1], 'source goes through its fade gain');
   assert.equal(source.to.to, context.gains[0], 'then through the volume gain');
   assert.equal(context.gains[0].to, context.destination);
-  assert.equal(context.gains[0].gain.value, 0.0625);
+  assert.equal(context.gains[0].gain.value, 0.25);
   context.currentTime = 1.5;
   assert.deepEqual(controller.playback(), { playing: true, mode: 'loss', position: 1.5, volume: 0.25 });
 });
@@ -273,8 +274,8 @@ test('TC-049 T-003#AC-2 the test hook is read-only: changing what it returns cha
   hook.getSource().left.fill(1);
   hook.getSettings().scene = 80;
   hook.getPlayback().volume = 1;
-  assert.deepEqual(hook.getRendered('loss'), expected('loss'));
-  assert.deepEqual(hook.getSource(), makeSample('voice'));
+  assertSameAudio(hook.getRendered('loss'), expected('loss'), 'rendered');
+  assertSameAudio(hook.getSource(), makeSample('voice'), 'source');
   assert.equal(hook.getSettings().scene, 65);
   assert.equal(hook.getPlayback().volume, 0.25);
   controller.togglePlay();

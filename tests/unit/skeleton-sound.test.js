@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { PRESETS } from '../../src/dsp/constants.js';
 import { makeSample } from '../../src/dsp/samples.js';
 import { initialSettings } from '../../src/core/state.js';
+import { assertSameAudio } from './helpers/same-audio.js';
 
 const FS = 48000;
 const rmsDb = (x, from = 0, to = x.length) => {
@@ -16,9 +17,9 @@ test('TC-049 T-003#AC-2 voice is 6 s of 48 kHz stereo, identical on every call',
   const a = makeSample('voice');
   assert.equal(a.sampleRate, FS);
   assert.equal(a.left.length, 6 * FS);
-  assert.deepEqual(a.right, a.left);
+  assertSameAudio(a.right, a.left, 'channels');
   assert.notEqual(a.right.buffer, a.left.buffer);
-  assert.deepEqual(makeSample('voice'), a);
+  assertSameAudio(makeSample('voice'), a, 'repeat');
 });
 
 test('TC-049 T-003#AC-2 voice is audible, finite, within full scale and has syllables', () => {

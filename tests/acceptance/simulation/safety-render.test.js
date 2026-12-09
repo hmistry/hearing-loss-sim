@@ -109,19 +109,25 @@ test('TC-042 limit edge: silence, empty, short, just under the limit, quiet with
 });
 
 test('TC-044 render original and loss are scene-scaled and limited; input not mutated', async () => {
-  const { render } = await load.render();
+  const { render, MAKEUP_DB } = await load.render();
   const input = audio(sine(1000, 0.2, 2 * FS));
   const before = clone(input);
   for (const scene of [50, 65, 80]) {
     const s = await settings({ scene });
     const original = render(input, s, 'original');
-    assert.ok(Math.abs(rmsDb(original.left) - (scene - 100)) <= 0.5, `${scene}: ${rmsDb(original.left)}`);
+    // Scene level plus the fixed makeup; the window-RMS stage caps loud results at about -10 dBFS.
+    const wantDb = scene - 100 + MAKEUP_DB;
+    const gotDb = rmsDb(original.left);
+    if (wantDb <= -11) assert.ok(Math.abs(gotDb - wantDb) <= 0.5, `${scene}: ${gotDb} want ${wantDb}`);
+    else assert.ok(gotDb <= -9.9 && gotDb >= -13, `${scene}: ${gotDb} capped near -10`);
     assertSafe(original);
     const loss = render(input, s, 'loss');
     assert.equal(loss.left.length, input.left.length);
     assertSafe(loss);
     // default 'age' profile has 15 dB HL at 1 kHz, so loss is quieter than the scaled original
-    assert.ok(rmsDb(loss.left) < rmsDb(original.left) - 3);
+    // When the original hits the RMS cap, the loss render is capped too, so only require not louder.
+    if (wantDb <= -11) assert.ok(rmsDb(loss.left) < rmsDb(original.left) - 3);
+    else assert.ok(rmsDb(loss.left) <= rmsDb(original.left) + 0.1);
     const none = await settings({ scene, ears: { left: flat(0), right: flat(0) } });
     assertSame(render(input, none, 'loss').left, original.left, 1e-6, 'no loss equals original');
   }

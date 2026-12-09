@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { limit } from '../../src/dsp/safety.js';
+import { assertSameAudio } from './helpers/same-audio.js';
 
 const FS = 48000;
 const WINDOW = 6000;
@@ -96,8 +97,8 @@ test('TC-040 T-002#AC-2 quiet audio is unchanged, in new arrays', () => {
   for (const x of [...inputs, Float32Array.of(0.3), square(5999, 0.31)]) {
     const input = audio(x);
     const out = limit(input);
-    assert.deepEqual(out.left, x);
-    assert.deepEqual(out.right, x);
+    assertSameAudio(out.left, x, 'left');
+    assertSameAudio(out.right, x, 'right');
     assert.notEqual(out.left, input.left);
     assert.notEqual(out.right, input.right);
   }
@@ -109,8 +110,8 @@ test('TC-040 T-002#AC-2 audio away from a loud part is unchanged in both channel
   const quiet = sine(0.1, 2 * FS);
   const out = limit(audio(x, quiet));
   for (const [got, want] of [[out.left, x], [out.right, quiet]]) {
-    assert.deepEqual(got.subarray(0, FS - 12000), want.subarray(0, FS - 12000));
-    assert.deepEqual(got.subarray(FS + 15000), want.subarray(FS + 15000));
+    assertSameAudio(got.subarray(0, FS - 12000), want.subarray(0, FS - 12000), 'before');
+    assertSameAudio(got.subarray(FS + 15000), want.subarray(FS + 15000), 'after');
   }
 });
 
@@ -148,6 +149,6 @@ test('TC-040 T-002#AC-2 quiet audio with non-finite samples only has those zeroe
   const want = x.slice();
   want[100] = 0;
   want[200] = 0;
-  assert.deepEqual(limit(audio(x)).left, want);
-  assert.deepEqual(x, before);
+  assertSameAudio(limit(audio(x)).left, want, 'limited');
+  assertSameAudio(x, before, 'input mutated');
 });

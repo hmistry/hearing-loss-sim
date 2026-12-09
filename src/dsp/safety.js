@@ -35,20 +35,43 @@ function windowGains(x) {
   return gain;
 }
 
-export function limit({ left, right, sampleRate }) {
-  if (left.length !== right.length) throw new RangeError('channel lengths');
-  const l = Float32Array.from(left, clamp);
-  const r = Float32Array.from(right, clamp);
-  // One curve for both channels, so the balance between the ears is kept: the louder one sets it.
-  const gain = windowGains(l);
-  const other = windowGains(r);
-  for (let i = 0; i < gain.length; i++) gain[i] = Math.min(gain[i], other[i]);
-  // Ramps only ever lower the gain: back out after a loud part, and in ahead of it.
+// Ramps only ever lower the gain: back out after a loud part, and in ahead of it.
+function rampDown(gain) {
   for (let i = 1; i < gain.length; i++) gain[i] = Math.min(gain[i], gain[i - 1] + RAMP_STEP);
   for (let i = gain.length - 2; i >= 0; i--) gain[i] = Math.min(gain[i], gain[i + 1] + RAMP_STEP);
+}
+
+// One gain curve for both channels, so the balance between the ears is kept: the louder one sets it.
+function applyGain(l, r, gain) {
   for (let i = 0; i < gain.length; i++) {
     l[i] *= gain[i];
     r[i] *= gain[i];
+  }
+}
+
+export function limit({ left, right, sampleRate }) {
+  if (left.length !== right.length) throw new RangeError('channel lengths');
+  const finite = (v) => (Number.isFinite(v) ? v : 0);
+  const l = Float32Array.from(left, finite);
+  const r = Float32Array.from(right, finite);
+  // Peaks first: a peak over the ceiling is scaled down with a ramp, not clipped, so loud audio is not distorted.
+  const peak = new Float32Array(l.length);
+  for (let i = 0; i < peak.length; i++) {
+    const loudest = Math.max(Math.abs(l[i]), Math.abs(r[i]));
+    peak[i] = loudest > CEILING ? CEILING / loudest : 1;
+  }
+  rampDown(peak);
+  applyGain(l, r, peak);
+  // Then the short-term level, measured on what the peak stage lets through.
+  const gain = windowGains(l);
+  const other = windowGains(r);
+  for (let i = 0; i < gain.length; i++) gain[i] = Math.min(gain[i], other[i]);
+  rampDown(gain);
+  applyGain(l, r, gain);
+  // Rounding only: the stages above already hold every sample within the ceiling.
+  for (let i = 0; i < l.length; i++) {
+    l[i] = clamp(l[i]);
+    r[i] = clamp(r[i]);
   }
   return { left: l, right: r, sampleRate };
 }

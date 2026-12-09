@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FS_SPL } from '../../src/dsp/constants.js';
 import { scaleToScene } from '../../src/dsp/level.js';
+import { assertSameAudio } from './helpers/same-audio.js';
 
 const FS = 48000;
 const audio = (left, right = Float32Array.from(left)) => ({ left, right, sampleRate: FS });
@@ -16,10 +17,10 @@ test('TC-035 T-001#AC-2 one gain reaches spl-100 dBFS at 50, 65 and 80 SPL', () 
   for (const spl of [50, 65, 80]) {
     const out = scaleToScene(input, spl);
     assert.ok(Math.abs(rmsDb(out.left) - (spl - FS_SPL)) < 0.01);
-    assert.deepEqual(out.right, out.left);
+    assertSameAudio(out.right, out.left, 'channels');
     assert.equal(out.sampleRate, FS);
   }
-  assert.deepEqual(input.left, sine(0.1), 'input mutated');
+  assertSameAudio(input.left, sine(0.1), 'input mutated');
 });
 
 test('TC-035 T-001#AC-2 boost is at most 40 dB and silence stays silent', () => {

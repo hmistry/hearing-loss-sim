@@ -5,7 +5,8 @@ import { PRESETS } from '../../src/dsp/constants.js';
 import { scaleToScene } from '../../src/dsp/level.js';
 import { simulateLoss } from '../../src/dsp/loss.js';
 import { limit } from '../../src/dsp/safety.js';
-import { render } from '../../src/dsp/render.js';
+import { render, MAKEUP_DB } from '../../src/dsp/render.js';
+import { assertSameAudio, assertDifferentAudio, makeup } from './helpers/same-audio.js';
 
 const FS = 48000;
 const audio = (left, right = Float32Array.from(left)) => ({ left, right, sampleRate: FS });
@@ -20,15 +21,15 @@ const clicks = () => {
   return x;
 };
 
-test('TC-043 T-002#AC-3 original is scene-scaled then limited', () => {
+test('TC-043 T-002#AC-3 original is scene-scaled, given the playback makeup, then limited', () => {
   for (const scene of [50, 65, 80]) {
     const out = render(audio(sine(0.5)), settings(scene), 'original');
-    assert.ok(Math.abs(rmsDb(out.left) - (scene - 100)) < 0.1, `${scene}: ${rmsDb(out.left)}`);
+    assert.ok(Math.abs(rmsDb(out.left) - Math.min(scene - 100 + MAKEUP_DB, -10)) < 0.1, `${scene}: ${rmsDb(out.left)}`);
   }
   const scaled = scaleToScene(audio(clicks()), 80);
   assert.ok(peak(scaled.left) > 0.891, 'the input must need limiting');
   const out = render(audio(clicks()), settings(80), 'original');
-  assert.deepEqual(out, limit(scaled));
+  assertSameAudio(out, limit(makeup(scaled)), 'original');
   assert.ok(peak(out.left) <= 0.891);
 });
 
@@ -36,9 +37,9 @@ test('TC-043 T-002#AC-3 loss is scene-scaled, passed through the loss, then limi
   const s = { scene: 80, ears: { left: PRESETS.severe, right: PRESETS.normal } };
   const input = audio(clicks());
   const out = render(input, s, 'loss');
-  assert.deepEqual(out, limit(simulateLoss(scaleToScene(input, 80), s.ears)));
+  assertSameAudio(out, limit(makeup(simulateLoss(scaleToScene(input, 80), s.ears))), 'loss');
   assert.ok(peak(out.right) <= 0.891);
-  assert.notDeepEqual(out.left, out.right);
+  assertDifferentAudio(out.left, out.right, 'ears');
 });
 
 test('TC-043 T-002#AC-3 input and settings are not mutated', () => {
@@ -54,8 +55,8 @@ test('TC-043 T-002#AC-3 input and settings are not mutated', () => {
     assert.notEqual(out.right, input.right);
     assert.ok(out.left.every(Number.isFinite));
   }
-  assert.deepEqual(input.left, before.left);
-  assert.deepEqual(input.right, before.right);
+  assertSameAudio(input.left, before.left, 'input left');
+  assertSameAudio(input.right, before.right, 'input right');
   assert.equal(JSON.stringify(s), copy);
 });
 
@@ -63,8 +64,8 @@ test('TC-043 T-002#AC-3 silent, empty and tiny input', () => {
   for (const mode of ['original', 'loss']) {
     for (const n of [0, 1, 100, FS]) {
       const out = render(audio(new Float32Array(n)), settings(80), mode);
-      assert.deepEqual(out.left, new Float32Array(n));
-      assert.deepEqual(out.right, new Float32Array(n));
+      assertSameAudio(out.left, new Float32Array(n), `silent ${n}`);
+      assertSameAudio(out.right, new Float32Array(n), `silent ${n}`);
       assert.equal(out.sampleRate, FS);
     }
   }
@@ -96,7 +97,7 @@ test('TC-043 T-002#AC-3 loss reports real fractions about every 100 STFT frames'
       if (i < seen.length - 1) assert.ok(seen[i] - seen[i - 1] <= 100 / frames + 1e-9, `${seen}`);
     }
     assert.ok(seen.at(-2) > 0.6, `${seen}`);
-    assert.deepEqual(out, render(input, { scene: 65, ears }, 'loss'));
+    assertSameAudio(out, render(input, { scene: 65, ears }, 'loss'), 'repeat');
   }
 });
 

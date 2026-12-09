@@ -12,6 +12,7 @@ import { limit } from '../../src/dsp/safety.js';
 import { createPlayer } from '../../src/ui/player.js';
 import { createController } from '../../src/ui/controller.js';
 import { layout } from '../../src/ui/layout.js';
+import { assertSameAudio, makeup } from './helpers/same-audio.js';
 
 const FS = 48000;
 const tick = () => new Promise((resolve) => setImmediate(resolve));
@@ -187,9 +188,9 @@ test('TC-064 T-005#AC-2 edge: other ear names are rejected', () => {
 });
 
 test('TC-064 T-005#AC-2 setup sounds are the tones and the 65 dB voice, through limit', () => {
-  assert.deepEqual(renders.setupSound('left'), limit(samples.checkTone('left')));
-  assert.deepEqual(renders.setupSound('right'), limit(samples.checkTone('right')));
-  assert.deepEqual(renders.setupSound('reference'), limit(scaleToScene(samples.makeSample('voice'), 65)));
+  assertSameAudio(renders.setupSound('left'), limit(makeup(samples.checkTone('left'))), 'left');
+  assertSameAudio(renders.setupSound('right'), limit(makeup(samples.checkTone('right'))), 'right');
+  assertSameAudio(renders.setupSound('reference'), limit(makeup(scaleToScene(samples.makeSample('voice'), 65))), 'reference');
 });
 
 test('TC-064 T-005#AC-2 setup plays the same buffers whatever the settings', async () => {
@@ -206,7 +207,8 @@ test('TC-064 T-005#AC-2 setup plays the same buffers whatever the settings', asy
       controller.playSetupSound(name);
       const { buffer, offset } = context.sources[i];
       const expected = renders.setupSound(name);
-      assert.deepEqual(buffer.data, [expected.left, expected.right], name);
+      assertSameAudio(buffer.data[0], expected.left, `${name} left`);
+      assertSameAudio(buffer.data[1], expected.right, `${name} right`);
       assert.equal(offset, 0);
     }
     assert.equal(calls.length, 0, 'not rendered with the settings');

@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BANDS, RETSPL, PRESETS } from '../../src/dsp/constants.js';
 import { lossOutputHL, simulateLoss } from '../../src/dsp/loss.js';
+import { assertSameAudio } from './helpers/same-audio.js';
 
 const FS = 48000;
 const flat = (t) => new Array(11).fill(t);
@@ -45,9 +46,9 @@ test('T-001#AC-1 same length, input unchanged, ears independent, no-loss ear unc
     const input = tone(4, 70, n);
     const out = simulateLoss(input, { left: flat(40), right: flat(0) });
     assert.equal(out.left.length, n);
-    assert.deepEqual(out.right, input.right);
+    assertSameAudio(out.right, input.right, 'right');
     assert.notEqual(out.right, input.right);
-    assert.deepEqual(input.left, tone(4, 70, n).left);
+    assertSameAudio(input.left, tone(4, 70, n).left, 'input left');
     assert.equal(out.sampleRate, FS);
   }
 });

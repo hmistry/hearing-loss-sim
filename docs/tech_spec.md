@@ -25,9 +25,9 @@ browser `npx playwright test`. Node 24.
 ## 2. Architecture
 ```
 sample | file | mic → source {L,R @48 kHz} → scene scaling
-   original: ─────────────────────────────→ limiter → player (volume, fades)
-   loss:     → hearing loss ──→ +tinnitus → limiter → player / WAV
-   aided:    → aid → hearing loss → +tinnitus → limiter → player / WAV
+   original: ──────────────────────→ makeup ─────────→ limiter → player (volume, fades)
+   loss:     → hearing loss ──────→ makeup → +tinnitus → limiter → player / WAV
+   aided:    → aid → hearing loss → makeup → +tinnitus → limiter → player / WAV
 ```
 `src/dsp/` and `src/core/` are pure (no DOM, no Web Audio). `src/ui/` holds DOM, decode, mic, playback.
 Walking skeleton: build → voice sample → Age-related → worker render with limiter → toggle and play.
@@ -67,8 +67,9 @@ src/dsp/aid.js
   dB = G + (65 − max(L_spl,50))·(1 − 1/ratio), clamped 0..50. G = 0 gives 0 dB.
 
 src/dsp/safety.js
-- `limit(audio) → Audio`: non-finite samples become 0; hard clamp to ±0.891 (-1 dBFS); then gain
-  reduction, ramped in ahead of the loud part, so that every 6000-sample window at any offset has RMS
+- `limit(audio) → Audio`: non-finite samples become 0; samples over ±0.891 (-1 dBFS) are scaled
+  down by a gain ramped in ahead of and out after the peak, never clipped; then gain
+  reduction, ramped the same way, so that every 6000-sample window at any offset has RMS
   ≤ -10 dBFS (+0.01 dB) per channel. One gain curve for both channels (the louder one sets it). Shorter audio counts as one window. Quieter audio is unchanged.
 - `addTinnitus(audio, {freq, levelDb, ear}) → Audio`: sine with peak levelDb dBFS. levelDb is clamped to
   -60..-20 and freq to 1000..10000.
@@ -81,9 +82,9 @@ src/dsp/render.js
 src/dsp/samples.js
 - `makeSample('voice'|'noise'|'sweep') → Audio`, 6 s, seeded, identical on every call.
   Voice: pulse train through formants, syllable envelope, high-frequency consonant bursts.
-- `checkTone('left'|'right') → Audio`: 1 s, 1 kHz, -35 dBFS, other channel silent.
+- `checkTone('left'|'right') → Audio`: 1 s, 1 kHz, -35 dBFS before the playback makeup, other channel silent.
 - Check tones and the reference voice (`scaleToScene(makeSample('voice'), 65)`) ignore user settings and
-  pass through `limit` only.
+  take the playback makeup (+14 dB, `MAKEUP_DB`), then `limit`: the tones play at -21 dBFS RMS.
 
 src/core/wav.js
 - `encodeWav(audio) → ArrayBuffer`: 16-bit PCM stereo.
@@ -119,7 +120,7 @@ mic_silent, unsupported, value_range, generic. A failed or cancelled load keeps 
 
 Player rules
 - No audio before setup is completed or skipped; opening setup stops playback. Skip sets volume to 0.25.
-- Volume slider 0..1 maps to gain slider² (at most 1) with a 50 ms ramp. Play, pause, stop and mode
+- Volume slider 0..1 maps linearly to gain (at most 1) with a 50 ms ramp. Play, pause, stop and mode
   switches fade 50 ms; the old source ends before the new one starts. `play` toggles to pause.
 - Setting changes apply on release, Enter or blur. The newest render supersedes older ones; old audio plays
   until the new one is ready. Cancel stops playback; stale audio is never played as the new setting.

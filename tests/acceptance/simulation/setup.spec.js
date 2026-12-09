@@ -95,14 +95,14 @@ test('TC-065 check tones and reference have fixed levels regardless of settings'
   await open(page);
   await id(page, 'play').click();
   const before = await setupSounds(page);
-  // 1 s tone at -35 dBFS (RMS or peak reading), other channel silent
+  // 1 s tone at -21 dBFS RMS, other channel silent
   expect(before.left.length).toBe(48000);
-  expect(before.left.left.rms).toBeGreaterThan(-39);
-  expect(before.left.left.rms).toBeLessThan(-34);
+  expect(before.left.left.rms).toBeGreaterThan(-25);
+  expect(before.left.left.rms).toBeLessThan(-20);
   expect(before.left.right.peak).toBe(0);
-  // voice scaled to 65 dB SPL; ungated RMS is a little below the gated -35 dBFS
-  expect(before.reference.left.rms).toBeGreaterThan(-42);
-  expect(before.reference.left.rms).toBeLessThan(-33);
+  // voice scaled to 65 dB SPL; ungated RMS is a little below the gated -21 dBFS
+  expect(before.reference.left.rms).toBeGreaterThan(-28);
+  expect(before.reference.left.rms).toBeLessThan(-19);
   await changeSettings(page);
   const after = await setupSounds(page);
   for (const name of ['left', 'right', 'reference']) {
@@ -115,8 +115,8 @@ test('TC-066 edge: right tone is right only; repeated presses stay at the same l
   await open(page);
   await id(page, 'play').click();
   const first = await heard(page, 'check-right');
-  expect(first.right.rms).toBeGreaterThan(-39);
-  expect(first.right.rms).toBeLessThan(-34);
+  expect(first.right.rms).toBeGreaterThan(-25);
+  expect(first.right.rms).toBeLessThan(-20);
   expect(first.left.peak).toBe(0);
   for (let i = 0; i < 4; i++) await id(page, 'check-right').click();
   await changeSettings(page);

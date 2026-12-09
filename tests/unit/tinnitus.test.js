@@ -6,6 +6,7 @@ import { render } from '../../src/dsp/render.js';
 import {
   initialSettings, selectProfile, setTinnitusEnabled, setTinnitusFreq, setTinnitusLevel, setTinnitusEar,
 } from '../../src/core/state.js';
+import { assertSameAudio } from './helpers/same-audio.js';
 
 const FS = 48000;
 const silent = (n = FS) => ({ left: new Float32Array(n), right: new Float32Array(n), sampleRate: FS });
@@ -36,7 +37,7 @@ test('TC-107 T-015#AC-1 addTinnitus puts a sine at the level in the chosen ear o
   const a = silent();
   const before = a.left.slice();
   const l = addTinnitus(a, { freq: 4000, levelDb: -40, ear: 'left' });
-  assert.deepEqual(a.left, before);
+  assertSameAudio(a.left, before, 'input');
   assert.equal(l.sampleRate, FS);
   assert.equal(l.left.length, FS);
   assert.ok(Math.abs(peakDb(l.left) + 40) < 0.1);
@@ -52,7 +53,7 @@ test('TC-107 T-015#AC-1 addTinnitus puts a sine at the level in the chosen ear o
 test('TC-107 T-015#AC-1 the tone is added on top of the audio', () => {
   const base = { left: sine(500, 0.1), right: sine(500, 0.1), sampleRate: FS };
   const out = addTinnitus(base, { freq: 4000, levelDb: -40, ear: 'right' });
-  assert.deepEqual(out.left, base.left);
+  assertSameAudio(out.left, base.left, 'untouched ear');
   assert.ok(Math.abs(toneDb(out.right, 500) + 20) < 0.5);
   assert.ok(Math.abs(toneDb(out.right, 4000) + 40) < 0.5);
 });
@@ -65,15 +66,15 @@ test('TC-107 T-015#AC-1 render adds it to loss and aided in the chosen ear, neve
     const ref = render(src, settings, mode);
     const out = render(src, on(settings, { freq: 4000, levelDb: -40, ear: 'left' }), mode);
     assert.ok(toneDb(out.left, 4000) - toneDb(ref.left, 4000) > 10, `${mode} left has the tone`);
-    assert.deepEqual(out.right, ref.right, `${mode} right unchanged`);
+    assertSameAudio(out.right, ref.right, `${mode} right unchanged`);
     const hi = render(src, on(settings, { freq: 8000, levelDb: -40, ear: 'right' }), mode);
     assert.ok(toneDb(hi.right, 8000) > toneDb(hi.right, 4000) + 10, `${mode} pitch followed`);
-    assert.deepEqual(hi.left, ref.left, `${mode} left unchanged`);
+    assertSameAudio(hi.left, ref.left, `${mode} left unchanged`);
   }
   const ref = render(src, base, 'original');
   const out = render(src, on(base, { ear: 'both' }), 'original');
-  assert.deepEqual(out.left, ref.left);
-  assert.deepEqual(out.right, ref.right);
+  assertSameAudio(out.left, ref.left, 'left');
+  assertSameAudio(out.right, ref.right, 'right');
 });
 
 test('TC-109 T-015#AC-1 edge: disabled or absent tinnitus changes nothing; a bad ear or non-number throws', () => {
@@ -81,10 +82,10 @@ test('TC-109 T-015#AC-1 edge: disabled or absent tinnitus changes nothing; a bad
   const src = source();
   const ref = render(src, base, 'loss');
   const off = render(src, { ...base, tinnitus: { ...base.tinnitus, ear: 'left', levelDb: -20 } }, 'loss');
-  assert.deepEqual(off.left, ref.left);
+  assertSameAudio(off.left, ref.left, 'off');
   const { tinnitus, ...without } = base;
   assert.ok(tinnitus);
-  assert.deepEqual(render(src, without, 'loss').left, ref.left, 'settings without tinnitus still render');
+  assertSameAudio(render(src, without, 'loss').left, ref.left, 'settings without tinnitus still render');
   const a = silent(100);
   for (const ear of ['middle', '', undefined, null, 'LEFT']) {
     assert.throws(() => addTinnitus(a, { freq: 4000, levelDb: -40, ear }), RangeError, String(ear));
@@ -126,6 +127,7 @@ test('TC-110 T-015#AC-2 render with extreme tinnitus keeps the output limits', (
 test('TC-112 T-015#AC-2 edge: the tone is at most -20 dBFS before the limiter, even on a quiet source', () => {
   const settings = on(selectProfile(initialSettings(), 'normal'), { levelDb: 0, freq: 4000, ear: 'both' });
   const out = render(source(0.001), settings, 'loss');
+  // The tone is added after the playback makeup, so its level is the level in the output.
   assert.ok(toneDb(out.left, 4000) <= -19.5);
   const silentOut = render({ ...silent(2 * FS) }, settings, 'loss');
   assert.ok(Math.abs(peakDb(silentOut.left) + 20) < 0.3, 'a silent input still carries the tone');

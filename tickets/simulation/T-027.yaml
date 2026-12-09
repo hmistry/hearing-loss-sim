@@ -5,8 +5,8 @@ tier: high
 size: M
 depends_on:
 - T-018
-status: todo
-note: ''
+status: done
+note: "Peak-aware limiter added; unit 243, node acc 45, chromium sim 18 pass; lint clean; real-device check pending"
 fr:
 - FR-7
 - FR-6

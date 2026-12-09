@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { makeSample } from '../../src/dsp/samples.js';
 import { describeSource } from '../../src/core/source.js';
 import { buildHtml } from '../../scripts/build.mjs';
+import { assertSameAudio, assertDifferentAudio } from './helpers/same-audio.js';
 
 const FS = 48000;
 const KINDS = ['voice', 'noise', 'sweep'];
@@ -16,8 +17,8 @@ test('TC-071 T-007#AC-1 each sample is identical on every call, 6 s stereo, fini
     assert.equal(a.left.length, 6 * FS, kind);
     assert.equal(a.right.length, 6 * FS, kind);
     assert.ok(a.left instanceof Float32Array && a.right instanceof Float32Array, kind);
-    assert.deepEqual(a.left, b.left, `${kind} left`);
-    assert.deepEqual(a.right, b.right, `${kind} right`);
+    assertSameAudio(a.left, b.left, `${kind} left`);
+    assertSameAudio(a.right, b.right, `${kind} right`);
     assert.ok(a.left.every(Number.isFinite), kind);
     const peak = a.left.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
     assert.ok(peak > 0.05 && peak <= 1, `${kind} peak ${peak}`);
@@ -27,9 +28,9 @@ test('TC-071 T-007#AC-1 each sample is identical on every call, 6 s stereo, fini
 
 test('TC-071 T-007#AC-1 the three samples differ from each other', () => {
   const [v, n, s] = KINDS.map((k) => makeSample(k).left);
-  assert.notDeepEqual(v, n);
-  assert.notDeepEqual(v, s);
-  assert.notDeepEqual(n, s);
+  assertDifferentAudio(v, n, 'voice, noise');
+  assertDifferentAudio(v, s, 'voice, sweep');
+  assertDifferentAudio(n, s, 'noise, sweep');
 });
 
 test('TC-071 T-007#AC-1 sweep rises in pitch; noise is voice plus noise in the pauses', () => {

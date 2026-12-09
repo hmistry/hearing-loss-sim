@@ -9,11 +9,11 @@
    "simulation": 10
   },
   "status": {
-   "done": 23,
-   "todo": 4
+   "done": 24,
+   "todo": 3
   }
  },
- "generated": "2026-12-09T18:40:49Z",
+ "generated": "2026-12-09T20:57:54Z",
  "tickets": [
   {
    "depends_on": [],
@@ -334,7 +334,7 @@
    "id": "T-027",
    "path": "tickets/simulation/T-027.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "done",
    "tier": "high",
    "title": "Fix silent audio in sound setup and playback"
   }
