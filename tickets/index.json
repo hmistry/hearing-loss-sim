@@ -10,12 +10,11 @@
   },
   "status": {
    "blocked": 1,
-   "doing": 1,
-   "done": 14,
+   "done": 15,
    "todo": 4
   }
  },
- "generated": "2026-12-09T06:29:21Z",
+ "generated": "2026-12-09T06:33:55Z",
  "tickets": [
   {
    "depends_on": [],
@@ -143,7 +142,7 @@
    "id": "T-011",
    "path": "tickets/audiogram/T-011.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "high",
    "title": "Add the editable audiogram chart"
   },

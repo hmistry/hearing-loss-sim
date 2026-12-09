@@ -5,8 +5,8 @@ tier: high
 size: M
 depends_on:
 - T-010
-status: doing
-note: ''
+status: done
+note: "Nice: reuse MIN/MAX_THRESHOLD; clear dragging on Escape/blur; aria text hardcoded Hz"
 fr:
 - FR-8
 spec_ref: "tech_spec.md \xA75 FR-8"
