@@ -19,6 +19,9 @@ acceptance:
 - id: AC-2
   text: Given denied, missing, unavailable or silent mic, when recording is tried, then the coded error
     shows, tracks are stopped and the previous source stays
+- id: AC-3
+  text: Given "Record" is chosen, when the panel opens, then one button starts and stops; choosing another
+    sound stops and releases the mic
 test_requirements:
 - 'unit: each AC, tagged with its ticket AC id'
 - 'edge: invalid and boundary inputs per AC'

@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-08T20:03:37Z
+Generated: 2026-12-09T02:00:21Z
 
 ## audio-input
 
@@ -14,7 +14,7 @@ Generated: 2026-12-08T20:03:37Z
 
 | ID | Title | Tier | Size | Status | Depends on |
 |---|---|---|---|---|---|
-| T-010 | Add audiogram number entry in an expandable section | high | M | todo | T-006 |
+| T-010 | Add audiogram number entry in Advanced | high | M | todo | T-017 |
 | T-011 | Add the editable audiogram chart | high | M | todo | T-010 |
 
 ## extras
@@ -36,6 +36,8 @@ Generated: 2026-12-08T20:03:37Z
 | ID | Title | Tier | Size | Status | Depends on |
 |---|---|---|---|---|---|
 | T-006 | Add hearing profile selection | high | M | todo | T-005 |
+| T-016 | Implement the sound picture data and heard rule | high | S | todo | T-006 |
+| T-017 | Draw the sound picture | high | M | todo | T-016 |
 
 ## simulation
 
@@ -44,5 +46,6 @@ Generated: 2026-12-08T20:03:37Z
 | T-001 | Implement constants, scene scaling and hearing loss DSP | high | M | todo | N/A |
 | T-002 | Implement limiter and render chain | critical | M | todo | T-001 |
 | T-003 | Build the walking skeleton page | critical | M | todo | T-002 |
-| T-004 | Complete the player | critical | M | todo | T-003 |
+| T-004 | Complete the player | critical | M | todo | T-018 |
 | T-005 | Add sound setup and safety notices | critical | S | todo | T-004 |
+| T-018 | Apply the visual design and page layout | med | M | todo | T-003 |

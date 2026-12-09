@@ -122,18 +122,40 @@ cases:
   traces_to:
   - T-013#AC-2
   status: todo
-  title: Given the aid disabled while selected, when toggled, then mode falls back to loss
+  title: Given the aid switched on or off, when toggled, then the second mode label, audio and sound picture follow
 - id: TC-104
   tier: critical
   type: acceptance
   traces_to:
   - T-013#AC-2
   status: todo
-  title: Given the aid disabled while selected, when toggled, then mode falls back to loss
+  title: Given the aid switched on or off, when toggled, then the second mode label, audio and sound picture follow
 - id: TC-105
   tier: critical
   type: edge
   traces_to:
   - T-013#AC-2
   status: todo
-  title: 'Edge/invalid input: Given the aid disabled while selected, when toggled, then mode falls back to loss'
+  title: 'Edge/invalid input: Given the aid switched on or off, when toggled, then the second mode label, audio and sound
+    picture follow'
+- id: TC-124
+  tier: critical
+  type: unit
+  traces_to:
+  - T-012#AC-4
+  status: todo
+  title: Given the aid enabled, when heard runs, then fitted gains bring back the expected sounds
+- id: TC-125
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-012#AC-4
+  status: todo
+  title: Given the aid enabled, when heard runs, then fitted gains bring back the expected sounds
+- id: TC-126
+  tier: critical
+  type: edge
+  traces_to:
+  - T-012#AC-4
+  status: todo
+  title: 'Edge/invalid input: Given the aid enabled, when heard runs, then fitted gains bring back the expected sounds'

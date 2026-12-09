@@ -10,7 +10,8 @@ note: ''
 fr:
 - FR-1
 spec_ref: "tech_spec.md \xA73 samples.js"
-description: makeSample noise and sweep, seeded; sample picker with source info.
+description: makeSample noise and sweep, seeded; sample picker with source info. Sound tiles; voice loaded
+  on open.
 acceptance:
 - id: AC-1
   text: Given any sample id, when makeSample runs twice, then results are identical 6 s stereo audio,

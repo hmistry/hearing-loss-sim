@@ -1,0 +1,25 @@
+id: T-018
+title: Apply the visual design and page layout
+feature: simulation
+tier: med
+size: M
+depends_on:
+- T-003
+status: todo
+note: ''
+fr:
+- FR-12
+spec_ref: "tech_spec.md \xA77"
+description: Column layout, header, instructions, disclaimer, footer, step cards, collapsed Advanced,
+  theme, embedded fonts and icons.
+acceptance:
+- id: AC-1
+  text: Given the built page, when opened, then header, disclaimer, cards in FR-12 order and footer show,
+    Advanced collapsed
+- id: AC-2
+  text: Given the network off, when opened, then embedded fonts and icons render, at 360 px without horizontal
+    scroll
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: Reference mockups/v5.
+out_of_scope: N/A

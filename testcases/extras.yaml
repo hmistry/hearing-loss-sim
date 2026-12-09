@@ -71,3 +71,24 @@ cases:
   status: todo
   title: 'Edge/invalid input: Given level or pitch out of range, when applied, then it is clamped and output limits still
     hold'
+- id: TC-121
+  tier: critical
+  type: unit
+  traces_to:
+  - T-015#AC-3
+  status: todo
+  title: Given Advanced, when Add ringing is ticked, then the note, pitch, level and ear controls show
+- id: TC-122
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-015#AC-3
+  status: todo
+  title: Given Advanced, when Add ringing is ticked, then the note, pitch, level and ear controls show
+- id: TC-123
+  tier: critical
+  type: edge
+  traces_to:
+  - T-015#AC-3
+  status: todo
+  title: 'Edge/invalid input: Given Advanced, when Add ringing is ticked, then the note, pitch, level and ear controls show'

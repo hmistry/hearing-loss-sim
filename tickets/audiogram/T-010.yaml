@@ -1,26 +1,25 @@
 id: T-010
-title: Add audiogram number entry in an expandable section
+title: Add audiogram number entry in Advanced
 feature: audiogram
 tier: high
 size: M
 depends_on:
-- T-006
+- T-017
 status: todo
 note: ''
 fr:
 - FR-8
-- FR-12
 spec_ref: "tech_spec.md \xA73 state.js"
-description: setThreshold, copyEar, details section with ear selector and number inputs, cap note.
+description: setThreshold, setLinkEars, ear selector, number inputs, cap note, inside Advanced.
 acceptance:
 - id: AC-1
   text: Given an entry, when committed, then it rounds to 5, rejects out-of-range or non-numeric, and
     sets profile Custom
 - id: AC-2
-  text: Given the first view, when loaded, then no dB or audiogram shows until the labelled section is
-    opened
+  text: Given Same for both ears on, when a band is edited, then both ears change; off, only the selected
+    ear
 - id: AC-3
-  text: Given copy left or right, when used, then all bands copy; above 90 the cap note shows
+  text: Given a threshold above 90, when set, then the cap note shows
 test_requirements:
 - 'unit: each AC, tagged with its ticket AC id'
 technical_notes: N/A

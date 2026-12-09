@@ -4,11 +4,11 @@ type: prd
 feature: hearing-sim
 tier: critical
 status: draft
-version: 1
+version: 2
 updated: 2026-12-08
 tags: [ui, audio]
 ---
-# PRD: Hearing Sim
+# PRD: Hearing Loss Simulator
 
 ## 1. Problem
 People with normal hearing cannot picture what hearing loss sounds like. Family members mistake it for
@@ -32,13 +32,14 @@ Audiogram bands: 125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000 Hz
 ### FR-1: Built-in samples
 - Priority: P0 | Tier: high | Feature: audio-input
 - Acceptance:
-  - AC-1: Given the page just opened, when the user picks a sample, then it is loaded and playable.
+  - AC-1: The voice sample is loaded when the page opens; picking another sample loads it, playable.
   - AC-2: Samples are synthesised in the page: speech-like voice, the same in noise, and a tone sweep.
 
 ### FR-2: Load an audio file
 - Priority: P0 | Tier: high | Feature: audio-input
 - Acceptance:
   - AC-1: Given a WAV, MP3 or M4A of up to 5 minutes, when chosen, then name and duration show and it plays.
+  - AC-3: Choosing "Your file" opens a picker below the sound tiles that also accepts drag and drop.
   - AC-2: Given an unreadable or over-long file, when chosen, then a message says why and what to do, and
     the previously loaded audio stays.
 
@@ -50,15 +51,17 @@ Audiogram bands: 125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000 Hz
     cancellation, noise suppression and auto gain are off.
   - AC-2: Given the microphone is denied, missing or blocked for local files, then a message explains it
     file and sample input still work, and previously loaded audio stays. A silent take is reported.
-  - AC-3: The microphone is released as soon as recording stops.
+  - AC-3: The microphone is released as soon as recording stops, including when another sound is chosen.
+  - AC-4: Choosing "Record" opens a recorder below the sound tiles; one button starts and stops.
 
 ### FR-4: Hearing profiles
 - Priority: P0 | Tier: high | Feature: profiles
 - Acceptance:
-  - AC-1: The user can choose Normal, Mild, Moderate, Severe, Age-related (high-frequency) or Noise
-    damage (4 kHz notch), each with a one-line plain description. Age-related is preselected.
+  - AC-1: The user chooses Age, Noise, Overall or Custom, each with a name and one-line plain
+    description. Overall shows a slider: Typical, Mild, Moderate, Severe. Age is preselected.
   - AC-2: When a preset is chosen, then both ears take its audiogram. Custom values are kept for the
     session and return when Custom is chosen again.
+  - AC-3: Choosing Custom opens Advanced at the audiogram.
 
 ### FR-5: Hearing loss simulation
 - Priority: P0 | Tier: high | Feature: simulation
@@ -77,8 +80,8 @@ interpolation between bands and time constants.
 ### FR-6: Compare playback
 - Priority: P0 | Tier: high | Feature: simulation
 - Acceptance:
-  - AC-1: The user can switch between Original and With hearing loss (and With hearing aid, once FR-9
-    exists) during playback, keeping the position.
+  - AC-1: A two-way toggle switches between Original and With hearing loss during playback, keeping the
+    position. With the hearing aid on, the second choice reads With hearing aid.
   - AC-2: When the profile or scene level changes during playback, then audio is reprocessed and resumes
     at the same position; a busy state shows while processing.
   - AC-3: A Stop control and the volume stay reachable during playback. A level indicator shows it is
@@ -92,22 +95,25 @@ interpolation between bands and time constants.
   - AC-2: Before first playback one screen says to turn device volume down and use headphones, offers
     optional left and right check tones, and sets volume against a reference voice ("like someone
     talking next to you"). It can be skipped and reopened. Volume starts low.
-  - AC-3: The page states that this is an illustration, not a medical or calibrated measurement, that
+  - AC-3: Under the instructions, the page states that this is an illustration, not a medical or calibrated measurement, that
     changing volume changes the result, and that real hearing loss can also make sound unclear.
 
 ### FR-8: Custom audiogram
 - Priority: P1 | Tier: high | Feature: audiogram
 - Acceptance:
-  - AC-1: An audiogram chart (frequency across, dB HL increasing downward) shows both ears, told apart by
-    shape as well as colour. One ear is edited at a time; controls are 44 px; a touch on the chart picks the nearest band.
+  - AC-1: An audiogram chart in Advanced has gridlines at all bands and 10 dB steps and titled axes
+    (Pitch in Hz; Loudness in dB HL, increasing downward). Right ear is red circles, left ear blue
+    crosses with a dashed line. Controls are 44 px; a touch picks the nearest band.
   - AC-2: The user can edit any point by drag, touch, keyboard or number entry; the profile becomes
     Custom and the next playback uses it.
   - AC-3: Entry is rounded to 5 dB; out-of-range or non-numeric entry is rejected with a message.
-  - AC-4: "Copy left to right" (and reverse) copies all bands.
+  - AC-4: "Same for both ears" is on by default: an edit sets that band in both ears. Off, only the
+    selected ear changes.
 
 ### FR-9: Hearing aid compensation
 - Priority: P2 | Tier: critical | Feature: hearing-aid
 - Acceptance:
+  - AC-5: The hearing aid is switched on in step 3 (Without / With hearing aid).
   - AC-1: With the aid on, audio runs original → aid → impaired ear.
   - AC-2: Default gain per ear and band follows the NAL-R formula from that audiogram, never below 0 dB
     or above 50 dB; 125 Hz uses the 250 Hz constant and 8000 Hz the 6000 Hz one. A band with threshold ≤ 0 gets 0 dB, as does an
@@ -116,6 +122,7 @@ interpolation between bands and time constants.
     reset
     to the automatic fit.
   - AC-4: The page says an aid cannot restore normal hearing.
+  - AC-6: A one-line note says what compression does.
 
 ### FR-10: Export
 - Priority: P3 | Tier: med | Feature: extras
@@ -127,14 +134,27 @@ interpolation between bands and time constants.
 - Priority: P3 | Tier: critical | Feature: extras
 - Acceptance:
   - AC-1: Off by default. When on, a tone is added to the impaired and aided versions, with pitch
-    (1000 to 10000 Hz), level and ear (left, right, both).
+    (1000 to 10000 Hz), level and ear (left, right, both). A one-line note says what tinnitus is.
   - AC-2: Tinnitus level starts low and never exceeds -20 dBFS; FR-7 AC-1 still holds.
 
 ### FR-12: Plain-first layout
-- Priority: P1 | Tier: med | Feature: audiogram
+- Priority: P1 | Tier: med | Feature: simulation
 - Acceptance:
-  - AC-1: The first view offers sound, profile and play, with no dB figures or audiogram.
-  - AC-2: Audiogram, dB values and aid settings open from clearly labelled expandable sections.
+  - AC-1: One column: title "Hearing Loss Simulator", "Hear it their way", instructions, disclaimer,
+    then 1 Their hearing, 2 The sound, 3 Hearing aid, Listen, Advanced (collapsed).
+  - AC-2: Scene loudness, audiogram editing, aid fit, tinnitus and download are in Advanced.
+  - AC-3: The footer says "Made with AI. It can make mistakes."
+
+### FR-13: Sound picture
+- Priority: P1 | Tier: high | Feature: profiles
+- Acceptance:
+  - AC-1: Step 1 shows a chart with both ears' thresholds, styled as FR-8 AC-1, with tabs Speech sounds
+    (23, within a speech banana; Ling Six circled) and Everyday sounds (13).
+  - AC-2: A sound is heard if either ear's threshold at its pitch is below its level. Others fade, and the
+    chart says "Faded sounds are not heard".
+  - AC-3: A count "n of m ... heard" matches the unfaded sounds and updates with any threshold change.
+  - AC-4: With the hearing aid on, each ear's aid gain at that pitch is added to the sound's level.
+  - AC-5: The list of heard and missed sounds is available to screen readers.
 
 ## 5. Non-functional requirements
 - NFR-1: One .html file, at most 2 MB, working with the network off; a content security policy blocks all network requests.
@@ -145,6 +165,8 @@ interpolation between bands and time constants.
   processes with progress and cancel, without freezing the page.
 - NFR-6: Audio processing is plain functions on sample arrays, testable without a browser.
 - NFR-5: WCAG 2.1 AA: keyboard operable, labelled controls, contrast.
+- NFR-7: Visual design follows `mockups/v5` (where it differs from this PRD, the PRD wins): blue,
+  turquoise and yellow; Newsreader and Figtree in four sizes; Lucide line icons; all embedded.
 
 ## 6. Success metrics
 | Metric | Target | How measured |
@@ -159,4 +181,5 @@ interpolation between bands and time constants.
 | Loud output harms hearing | critical | FR-7 limiter; capped aid gain and tinnitus |
 | Plausible but wrong simulation | high | FR-5 measurable criteria |
 | Mic blocked on local files (mainly phones) | med | FR-3 AC-2; hosting over HTTPS avoids it |
+| Sound picture positions are approximate (one point per sound, from a school chart) | high | Audiologist check before teaching use |
 | Synthetic voice is less convincing than speech | med | File and recording inputs cover real speech |

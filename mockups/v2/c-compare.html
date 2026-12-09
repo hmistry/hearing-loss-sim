@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C · Hold to compare</title><link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#faf8f5}
+main{max-width:520px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border-radius:24px;padding:18px;margin-top:14px;box-shadow:0 2px 14px #0000000d}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;margin-right:8px}
+.big{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--accent)}
+#severity{margin-top:6px}.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tiles button{border:0;background:var(--bg);border-radius:16px;padding:10px 2px;font-size:13px;line-height:1.2}
+.tiles span{display:block;font-size:26px}.tiles button[aria-pressed=true]{background:var(--accent);color:#fff}
+.stage{text-align:center;background:var(--ink);color:#fff;border-radius:28px;padding:20px;margin-top:14px;transition:background .15s}
+.stage.holding{background:var(--accent)}
+#play{width:104px;height:104px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:34px}
+#hold{width:100%;min-height:60px;margin-top:14px;border-radius:999px;border:2px solid #fff8;background:none;color:#fff;font-weight:600;user-select:none;touch-action:none}
+.stage p{margin:6px 0}
+</style></head><body><main>
+<h1>Hear it their way</h1><p class="hint">Set up a listener, then press play.</p>
+<div class="card"><h2><span class="n">1</span>Their hearing</h2>
+ <div class="big"><div><h2 id="name" style="color:var(--ink);margin:0"></h2><p class="hint" id="desc"></p></div><span id="spark"></span></div>
+ <div class="seg" id="kind" style="margin-top:10px"><button data-id="age">Age</button><button data-id="noise">Noise</button><button data-id="level">Overall</button><button data-id="custom">Custom</button></div>
+ <div id="amount" hidden><input type="range" id="severity" min="0" max="3" value="1" aria-label="Amount of loss"><div class="ticks"><span>Typical</span><span>Mild</span><span>Moderate</span><span>Severe</span></div></div></div>
+<div class="card"><h2><span class="n">2</span>The sound</h2><div class="tiles" id="sounds"></div></div>
+<div class="card"><h2><span class="n">3</span>Hearing aid</h2><div class="seg" id="aid"><button aria-pressed="true">Without</button><button aria-pressed="false">With hearing aid</button></div></div>
+<div class="stage" id="stage"><p id="now"></p><div class="wave" id="wave"></div><button id="play" aria-label="Play">▶</button>
+ <button id="hold">Press and hold for the original</button></div>
+<details class="card" id="more"><summary style="min-height:32px;cursor:pointer">Explore: audiogram, aid fit, extras</summary><div id="adv"></div></details>
+</main><script src="shared.js"></script><script>
+const press=(box,b)=>$$("button",box).forEach(x=>x.setAttribute("aria-pressed",x===b));
+const SEV=["normal","mild","moderate","severe"];let holding=false;
+$("#sounds").innerHTML=SOUNDS.map(([id,n,i])=>`<button aria-pressed="${id==="voice"}"><span>${i}</span>${n}</button>`).join("");
+$("#sounds").onclick=e=>{const b=e.target.closest("button");b&&press($("#sounds"),b);};
+$("#severity").oninput=e=>setProfile(SEV[+e.target.value]);
+$("#kind").onclick=e=>{const id=e.target.dataset.id;if(!id)return;if(id==="custom"){S.profile="custom";$("#more").open=true;changed();$("#more").scrollIntoView({behavior:"smooth"});}else setProfile(id==="level"?SEV[+$("#severity").value]:id);};
+$("#aid").onclick=e=>{const b=e.target.closest("button");if(b){press($("#aid"),b);S.aid=b!==$("#aid").firstElementChild;changed();}};
+const now=()=>$("#now").textContent=holding?"Playing the original":S.aid?"With hearing loss and a hearing aid":"With hearing loss";
+const hold=v=>{holding=v;$("#stage").classList.toggle("holding",v);now();};
+const h=$("#hold");h.onpointerdown=e=>{h.setPointerCapture(e.pointerId);hold(true);};h.onpointerup=h.onpointercancel=h.onblur=()=>hold(false);
+h.onkeydown=e=>[" ","Enter"].includes(e.key)&&hold(true);h.onkeyup=()=>hold(false);
+$("#wave").innerHTML="<i></i>".repeat(28);
+listeners.push(()=>{const p=profile(),i=SEV.indexOf(S.profile);$("#name").textContent=p.name;$("#desc").textContent=p.desc;
+ $("#spark").innerHTML=spark(S.ears.l,110,52);$("#amount").hidden=i<0;if(i>=0)$("#severity").value=i;
+ press($("#kind"),$(`#kind [data-id="${i<0?S.profile:"level"}"]`));now();});
+advanced($("#adv"));player($("#play"),on=>$("#play").textContent=on?"❚❚":"▶");changed();
+</script></body></html>

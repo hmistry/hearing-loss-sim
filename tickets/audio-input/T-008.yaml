@@ -17,6 +17,8 @@ acceptance:
 - id: AC-2
   text: Given an unreadable, over-300 s or too-large file, when chosen, then the coded error shows and
     the previous source stays
+- id: AC-3
+  text: Given "Your file" is chosen, when a file is dropped or picked in the panel, then it loads
 test_requirements:
 - 'unit: each AC, tagged with its ticket AC id'
 technical_notes: N/A

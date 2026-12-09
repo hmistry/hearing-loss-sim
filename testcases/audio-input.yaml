@@ -5,7 +5,7 @@ cases:
   traces_to:
   - FR-1
   status: todo
-  title: Given a fresh page, when each sample is picked, then it loads and plays
+  title: Voice loads on open; each sample loads and plays
 - id: TC-002
   tier: high
   type: acceptance
@@ -140,3 +140,41 @@ cases:
   status: todo
   title: 'Edge/invalid input: Given denied, missing, unavailable or silent mic, when recording is tried, then the coded error
     shows, tracks are stopped and the previous source stays'
+- id: TC-116
+  tier: high
+  type: unit
+  traces_to:
+  - T-008#AC-3
+  status: todo
+  title: Given "Your file" is chosen, when a file is dropped or picked in the panel, then it loads
+- id: TC-117
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-008#AC-3
+  status: todo
+  title: Given "Your file" is chosen, when a file is dropped or picked in the panel, then it loads
+- id: TC-118
+  tier: critical
+  type: unit
+  traces_to:
+  - T-009#AC-3
+  status: todo
+  title: Given "Record" is chosen, when the panel opens, then one button starts and stops; choosing another sound stops and
+    releases the mic
+- id: TC-119
+  tier: critical
+  type: acceptance
+  traces_to:
+  - T-009#AC-3
+  status: todo
+  title: Given "Record" is chosen, when the panel opens, then one button starts and stops; choosing another sound stops and
+    releases the mic
+- id: TC-120
+  tier: critical
+  type: edge
+  traces_to:
+  - T-009#AC-3
+  status: todo
+  title: 'Edge/invalid input: Given "Record" is chosen, when the panel opens, then one button starts and stops; choosing another
+    sound stops and releases the mic'

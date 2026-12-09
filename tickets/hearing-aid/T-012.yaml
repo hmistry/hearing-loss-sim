@@ -8,6 +8,7 @@ depends_on:
 status: todo
 note: ''
 fr:
+- FR-13
 - FR-9
 spec_ref: "tech_spec.md \xA73 aid.js"
 description: aid.js, aided mode in render, aid state functions with refit rules. README note on unverified
@@ -21,6 +22,8 @@ acceptance:
     formula within 2 dB
 - id: AC-3
   text: Given mode aided, when rendered, then chain is original, aid, loss, limit
+- id: AC-4
+  text: Given the aid enabled, when heard runs, then fitted gains bring back the expected sounds
 test_requirements:
 - 'unit: each AC, tagged with its ticket AC id'
 - 'edge: invalid and boundary inputs per AC'

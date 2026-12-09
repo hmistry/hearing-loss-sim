@@ -57,6 +57,6 @@ trace:
 ui:                            # used when project.ui is true
   paths: [src]                 # where UI code lives (style budget, copy check)
   copy_catalog: docs/copy.yaml
-  style_budget: { font_sizes: 4, input_styles: 2, colors: 12 }
+  style_budget: { font_sizes: 4, input_styles: 2, colors: 18 }
 checks:
   secrets_ignore: []           # glob patterns the secrets scan skips (e.g. test fixtures)

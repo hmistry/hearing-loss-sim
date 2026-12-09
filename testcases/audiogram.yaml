@@ -5,14 +5,14 @@ cases:
   traces_to:
   - FR-8
   status: todo
-  title: Chart shows both ears with distinct shapes; copy works; above-90 note shows
+  title: Chart has gridlines, axis titles, red circles right and blue crosses left; above-90 note shows
 - id: TC-022
   tier: high
   type: acceptance
   traces_to:
   - FR-8
   status: todo
-  title: Editing by keyboard, pointer or number makes profile Custom and changes the next render
+  title: Editing by keyboard, pointer or number, linked or single ear, makes Custom and changes the next render
 - id: TC-023
   tier: high
   type: acceptance
@@ -20,13 +20,6 @@ cases:
   - FR-8
   status: todo
   title: Entry rounds to 5; out of range or non-numeric is rejected with a message
-- id: TC-024
-  tier: med
-  type: acceptance
-  traces_to:
-  - FR-12
-  status: todo
-  title: First view shows no dB or audiogram; labelled sections expand to them
 - id: TC-083
   tier: high
   type: unit
@@ -47,28 +40,28 @@ cases:
   traces_to:
   - T-010#AC-2
   status: todo
-  title: Given the first view, when loaded, then no dB or audiogram shows until the labelled section is opened
+  title: Given Same for both ears on, when a band is edited, then both ears change; off, only the selected ear
 - id: TC-086
   tier: high
   type: acceptance
   traces_to:
   - T-010#AC-2
   status: todo
-  title: Given the first view, when loaded, then no dB or audiogram shows until the labelled section is opened
+  title: Given Same for both ears on, when a band is edited, then both ears change; off, only the selected ear
 - id: TC-087
   tier: high
   type: unit
   traces_to:
   - T-010#AC-3
   status: todo
-  title: Given copy left or right, when used, then all bands copy; above 90 the cap note shows
+  title: Given a threshold above 90, when set, then the cap note shows
 - id: TC-088
   tier: high
   type: acceptance
   traces_to:
   - T-010#AC-3
   status: todo
-  title: Given copy left or right, when used, then all bands copy; above 90 the cap note shows
+  title: Given a threshold above 90, when set, then the cap note shows
 - id: TC-089
   tier: high
   type: unit

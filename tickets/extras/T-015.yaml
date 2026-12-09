@@ -17,6 +17,8 @@ acceptance:
     never in original
 - id: AC-2
   text: Given level or pitch out of range, when applied, then it is clamped and output limits still hold
+- id: AC-3
+  text: Given Advanced, when Add ringing is ticked, then the note, pitch, level and ear controls show
 test_requirements:
 - 'unit: each AC, tagged with its ticket AC id'
 - 'edge: invalid and boundary inputs per AC'

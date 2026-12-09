@@ -17,10 +17,10 @@ tags: [ui]
 | Term | Use | Never |
 |---|---|---|
 | Person affected | "someone with hearing loss" | "impaired person", "sufferer" |
-| Processed audio | "With hearing loss" | "impaired audio", "degraded" |
+| Processed audio | "With hearing loss" | "processed", "impaired audio", "degraded" |
 | Aided audio | "With hearing aid" | "fixed", "restored" |
 | Threshold chart | "Audiogram (hearing test chart)" | |
 
 - Error pattern: what happened + why (if known) + what to do next.
-- Units: "dB HL", "Hz", "kHz"; only inside expandable sections.
+- Units: "dB HL", "Hz", "k"; only on chart axes and inside Advanced.
 - All user-facing strings live in docs/copy.yaml; code references keys, not literals.

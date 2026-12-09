@@ -4,14 +4,14 @@ feature: simulation
 tier: critical
 size: M
 depends_on:
-- T-003
+- T-018
 status: todo
 note: ''
 fr:
 - FR-6
 spec_ref: "tech_spec.md \xA73 Player rules"
-description: Pause/stop, mode switch in place, scene selector, volume taper and ramps, meter, quiet note,
-  busy/progress/cancel, render cache of 2, window.__hearingSim.
+description: Pause/stop, Original/With hearing loss toggle in place, scene selector (in Advanced), volume
+  taper and ramps, meter, quiet note, busy/progress/cancel, render cache of 2, window.__hearingSim.
 acceptance:
 - id: AC-1
   text: Given playback, when mode or scene changes, then it resumes at the same position after 50 ms fades

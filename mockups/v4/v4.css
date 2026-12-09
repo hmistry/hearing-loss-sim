@@ -1,0 +1,6 @@
+h1,h3,.title,.who b,.count strong{color:var(--accent)}
+.stage .title{color:var(--stage-ink)}
+h1{margin:0}.statement{font-size:20px;margin:2px 0 8px}.how{color:var(--mute);margin:0 0 16px}
+.ag .banana{fill:#e9b949;opacity:.22}.ag .limit{fill:none;stroke:var(--accent);stroke-width:2.5}
+.ag .snd text{font-size:14px;font-weight:600;fill:var(--ink)}.ag .snd circle{fill:var(--card);stroke:var(--accent);stroke-width:1.5}
+.ag .snd{transition:opacity .35s}.ag .snd.gone{opacity:.22}

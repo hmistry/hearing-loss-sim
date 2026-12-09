@@ -10,13 +10,14 @@ note: ''
 fr:
 - FR-4
 spec_ref: "tech_spec.md \xA73 state.js and \xA74"
-description: selectProfile and preset cards with descriptions; custom retention.
+description: selectProfile; Age/Noise/Overall/Custom control with severity slider, name and description;
+  custom retention.
 acceptance:
 - id: AC-1
-  text: Given any preset, when chosen, then both ears take its audiogram and playback resumes in place
-    with it
+  text: Given Age, Noise or a severity step, when chosen, then both ears take that audiogram and playback
+    resumes in place with it
 - id: AC-2
-  text: Given stored custom values, when Custom is reselected, then they return
+  text: Given stored custom values, when Custom is chosen, then they return and Advanced opens
 test_requirements:
 - 'unit: each AC, tagged with its ticket AC id'
 technical_notes: N/A

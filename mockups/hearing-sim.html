@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearing Sim mockup</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d2327;--muted:#5b656d;--line:#d5d2ca;--accent:#0b6e75;--tint:#e3f1f1;--left:#1f5fbf;--right:#b3261e;--warn:#fff4d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 16px 140px}
+h1{font-size:26px;margin:8px 0 0}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:4px 0}
+small,.small{font-size:13px;color:var(--muted)}
+section,details,dialog{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+summary{font-size:19px;font-weight:600;cursor:pointer;min-height:32px}
+button,input[type=number],select,.file{font:inherit;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:8px 14px}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--tint);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:600}
+input[type=range]{accent-color:var(--accent);min-height:44px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.grid button{text-align:left}
+.grid span{display:block}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px}
+.bar>div{max-width:720px;margin:0 auto}
+.player{display:flex;gap:10px;align-items:center;margin-top:8px}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;background:var(--accent)}
+.note{background:var(--warn);border-radius:8px;padding:8px 12px;margin-top:8px}
+.bands{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:8px}
+.bands label{font-size:13px;color:var(--muted)}
+.bands input{width:100%}
+svg{width:100%;height:auto;touch-action:none;margin-top:8px}
+svg text{font-size:13px;fill:var(--muted)}
+dialog{max-width:440px;width:calc(100% - 32px);margin:auto}
+dialog::backdrop{background:#1d232799}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Hearing Sim</h1>
+  <p>Hear what someone with hearing loss might hear.</p>
+  <p class="small">Mockup: buttons and sections work, but there is no sound.</p>
+  <div class="row"><button id="reopen">Sound setup</button></div>
+
+  <section>
+    <h2>1. Choose a sound</h2>
+    <p class="small">Try a sample</p>
+    <div class="row" data-group="source">
+      <button aria-pressed="true">Voice-like sound</button>
+      <button aria-pressed="false">Voice-like sound in noise</button>
+      <button aria-pressed="false">Tone sweep</button>
+    </div>
+    <div class="row">
+      <label class="file">Open an audio file<input type="file" accept="audio/*" hidden id="file"></label>
+      <button id="rec">● Record</button>
+    </div>
+    <div id="recbox" hidden>
+      <p>Recording: <b id="secs">0</b> of 180 seconds</p>
+      <p class="small">Microphone level</p><div class="meter"><i style="width:45%"></i></div>
+    </div>
+    <p class="small" id="info">Loaded: Voice-like sound, 0:06</p>
+  </section>
+
+  <section>
+    <h2>2. Choose a hearing profile</h2>
+    <div class="grid" data-group="profile" id="profiles"></div>
+    <p style="margin-top:12px">How loud is the scene?</p>
+    <div class="seg" data-group="scene">
+      <button aria-pressed="false">Soft</button><button aria-pressed="true">Normal</button><button aria-pressed="false">Loud</button>
+    </div>
+  </section>
+
+  <details id="ag">
+    <summary>Audiogram (hearing test chart)</summary>
+    <div class="seg" style="margin-top:12px" data-group="ear">
+      <button aria-pressed="true" data-ear="l">✕ Left ear</button><button aria-pressed="false" data-ear="r">○ Right ear</button>
+    </div>
+    <svg id="chart" viewBox="0 0 360 300" role="img" aria-label="Audiogram"></svg>
+    <p class="small">Tap or drag on the chart, or type values below (dB HL).</p>
+    <div class="bands" id="bands"></div>
+    <div class="row"><button id="lr">Copy left to right</button><button id="rl">Copy right to left</button></div>
+    <p class="note" id="cap" hidden>Losses above 90 dB HL are simulated as 90.</p>
+  </details>
+
+  <details>
+    <summary>Hearing aid settings</summary>
+    <div class="row"><label class="row"><input type="checkbox" id="aid"> Use a hearing aid</label></div>
+    <p class="small">A hearing aid helps, but cannot restore normal hearing.</p>
+    <p class="small">Gain (dB), for the ear selected below</p>
+    <div class="seg" data-group="aidear"><button aria-pressed="true">Left ear</button><button aria-pressed="false">Right ear</button></div>
+    <div class="bands" id="gains"></div>
+    <div class="row"><label>Compression <select><option>1 : 1</option><option>1.5 : 1</option><option>2 : 1</option><option>3 : 1</option></select></label>
+      <button>Reset to automatic fit</button></div>
+  </details>
+
+  <details>
+    <summary>More options</summary>
+    <div class="row"><label class="row"><input type="checkbox" id="tin"> Add ringing (tinnitus)</label></div>
+    <div id="tinbox" hidden>
+      <label class="small">Pitch<input type="range" min="1000" max="10000" value="4000"></label>
+      <label class="small">Level<input type="range" min="-60" max="-20" value="-45"></label>
+      <label>Ear <select><option>Both</option><option>Left</option><option>Right</option></select></label>
+    </div>
+    <div class="row"><button>Download audio</button></div>
+  </details>
+
+  <p class="small" style="margin-top:16px">This is an illustration, not a medical or calibrated measurement. Volume changes the result, and real hearing loss can also make sound unclear.</p>
+</main>
+
+<div class="bar"><div>
+  <div class="seg" data-group="mode">
+    <button aria-pressed="false">Original</button><button aria-pressed="true">With hearing loss</button><button aria-pressed="false" id="aided" hidden>With hearing aid</button>
+  </div>
+  <div class="player">
+    <button class="primary" id="play">▶ Play</button>
+    <button id="stop">■ Stop</button>
+    <label class="small" style="flex:1">Volume<input type="range" min="0" max="1" step="0.01" value="0.25"></label>
+  </div>
+  <div class="meter"><i id="level"></i></div>
+  <p class="small" id="quiet" hidden>This is playing. With this loss you may hear little or nothing.</p>
+</div></div>
+
+<dialog id="setup">
+  <h2>Sound setup</h2>
+  <p>1. Turn your device volume down first.</p>
+  <p>2. Put on headphones.</p>
+  <div class="row"><button>Test left ear</button><button>Test right ear</button></div>
+  <p style="margin-top:12px">3. Adjust until this sounds like someone talking next to you.</p>
+  <div class="row"><button>Play reference voice</button></div>
+  <label class="small">Volume<input type="range" min="0" max="1" step="0.01" value="0.25"></label>
+  <p class="small">Hearing nothing? Check your device volume, silent mode and headphones.</p>
+  <div class="row" style="justify-content:flex-end"><button class="close">Skip</button><button class="primary close">Ready</button></div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const F=[125,250,500,750,1000,1500,2000,3000,4000,6000,8000];
+const P={normal:["Normal hearing","Typical hearing, for comparison.",[0,0,0,0,0,0,0,0,0,0,0]],
+mild:["Mild loss","Quiet voices and whispers are easy to miss.",[25,25,25,30,30,35,35,40,40,45,45]],
+moderate:["Moderate loss","Everyday conversation takes effort.",[40,40,40,45,45,50,50,55,60,60,65]],
+severe:["Severe loss","Much of speech may be inaudible without help.",[60,65,70,70,75,75,80,80,85,90,90]],
+age:["Age-related loss","High sounds fade, so words blur together.",[10,10,10,10,15,20,30,45,55,65,70]],
+noise:["Noise damage","A dip at high pitches after loud noise.",[5,5,5,10,10,10,15,40,60,40,20]],
+custom:["Custom","Your own audiogram.",null]};
+let ears={l:[...P.age[2]],r:[...P.age[2]]}, ear="l", custom=null;
+
+$("#profiles").innerHTML=Object.entries(P).map(([k,[n,d]])=>`<button data-p="${k}" aria-pressed="${k==="age"}"><b>${n}</b><span class="small">${d}</span></button>`).join("");
+const press=b=>b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+$$("[data-group]").forEach(g=>g.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return; press(b);
+  if(g.dataset.group==="source")$("#info").textContent=`Loaded: ${b.textContent}, 0:06`;
+  if(b.dataset.p){const v=b.dataset.p==="custom"?custom:{l:P[b.dataset.p][2],r:P[b.dataset.p][2]};
+    if(v)ears={l:[...v.l],r:[...v.r]}; draw(); $("#quiet").hidden=b.dataset.p!=="severe";}
+  if(b.dataset.ear){ear=b.dataset.ear; draw();}
+}));
+
+const X=i=>46+i*30, Y=v=>30+(v+10)*2;
+function draw(){
+  let s="";
+  for(let v=-10;v<=120;v+=10)s+=`<line x1="40" x2="352" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`+(v%20?"":`<text x="34" y="${Y(v)+4}" text-anchor="end">${v}</text>`);
+  F.forEach((f,i)=>s+=`<line y1="30" y2="290" x1="${X(i)}" x2="${X(i)}" stroke="var(--line)"/>`+(i%2?"":`<text x="${X(i)}" y="18" text-anchor="middle">${f<1000?f:f/1000+"k"}</text>`));
+  for(const [k,c] of [["l","var(--left)"],["r","var(--right)"]]){
+    const a=k===ear?1:.4;
+    s+=`<g opacity="${a}" fill="none" stroke="${c}" stroke-width="2"><polyline points="${ears[k].map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`+
+      ears[k].map((v,i)=>k==="l"?`<path d="M${X(i)-5} ${Y(v)-5}l10 10m0-10l-10 10"/>`:`<circle cx="${X(i)}" cy="${Y(v)}" r="6"/>`).join("")+"</g>";
+  }
+  $("#chart").innerHTML=s;
+  $("#bands").innerHTML=F.map((f,i)=>`<label>${f} Hz<input type="number" step="5" min="-10" max="120" value="${ears[ear][i]}" data-i="${i}"></label>`).join("");
+  const h=ears[ear], x=.05*(h[2]+h[4]+h[6]), k=[-17,-17,-8,-3,1,1,-1,-2,-2,-2,-2], none=h.every(v=>v<=20);
+  $("#gains").innerHTML=F.map((f,i)=>`<label>${f} Hz<input type="number" min="0" max="50" value="${none||h[i]<=0?0:Math.round(Math.min(50,Math.max(0,x+.31*h[i]+k[i])))}"></label>`).join("");
+  $("#cap").hidden=![...ears.l,...ears.r].some(v=>v>90);
+}
+function edit(i,v){
+  ears[ear][i]=Math.max(-10,Math.min(120,Math.round(v/5)*5));
+  custom={l:[...ears.l],r:[...ears.r]}; press($('[data-p="custom"]')); draw();
+}
+$("#bands").addEventListener("change",e=>edit(+e.target.dataset.i,+e.target.value||0));
+let drag=false;
+const point=e=>{const r=$("#chart").getBoundingClientRect(), x=(e.clientX-r.left)*360/r.width, y=(e.clientY-r.top)*300/r.height;
+  edit(Math.max(0,Math.min(10,Math.round((x-46)/30))),(y-30)/2-10);};
+$("#chart").addEventListener("pointerdown",e=>{drag=true;e.currentTarget.setPointerCapture(e.pointerId);point(e);});
+$("#chart").addEventListener("pointermove",e=>drag&&point(e));
+$("#chart").addEventListener("pointerup",()=>drag=false);
+for(const [id,a,b] of [["#lr","l","r"],["#rl","r","l"]])$(id).onclick=()=>{ears[b]=[...ears[a]];custom={l:[...ears.l],r:[...ears.r]};press($('[data-p="custom"]'));draw();};
+
+$("#aid").onchange=e=>{$("#aided").hidden=!e.target.checked;press($$('[data-group=mode] button')[e.target.checked?2:1]);};
+$("#tin").onchange=e=>$("#tinbox").hidden=!e.target.checked;
+let t;
+$("#rec").onclick=e=>{const on=$("#recbox").hidden;$("#recbox").hidden=!on;e.target.textContent=on?"■ Stop recording":"● Record";clearInterval(t);
+  if(on){let s=0;$("#secs").textContent=0;t=setInterval(()=>$("#secs").textContent=++s,1000);}else $("#info").textContent="Loaded: Your recording";};
+$("#file").onchange=e=>{if(e.target.files[0])$("#info").textContent=`Loaded: ${e.target.files[0].name}`;};
+
+let ready=false;
+const playing=on=>{$("#play").textContent=on?"❚❚ Pause":"▶ Play";$("#level").style.width=on?"55%":"0";};
+$("#play").onclick=()=>{if(!ready){$("#setup").showModal();return;}playing($("#play").textContent.includes("Play"));};
+$("#stop").onclick=()=>playing(false);
+$("#reopen").onclick=()=>{playing(false);$("#setup").showModal();};
+$$(".close").forEach(b=>b.onclick=()=>{ready=true;$("#setup").close();});
+draw();
+</script>
+</body>
+</html>

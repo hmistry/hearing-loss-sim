@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## Project
-Hearing Sim: offline single-file page that simulates hearing loss and hearing aids. Built with the sw-flow idea-to-build flow: run `/sw-run` to start or resume.
+Hearing Loss Simulator: offline single-file page that simulates hearing loss and hearing aids. Built with the sw-flow idea-to-build flow: run `/sw-run` to start or resume.
 
 ## Stack
 Vanilla JS ES modules in `src/` (`dsp/`, `core/` pure), built by `npm run build` to `dist/hearing-sim.html`.

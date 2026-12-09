@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B · Soundscape</title><link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#14161b;--card:#1e2128;--ink:#f1f2f4;--mute:#9aa0ab;--line:#31353f;--accent:#9db0f0;--soft:#2a2e38}
+.seg button[aria-pressed=true]{background:#444a59}dialog{background:var(--card);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:16px 16px 160px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr) 300px}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card{background:var(--card);border-radius:20px;padding:16px;min-width:0}
+.step{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}.pills button{background:var(--soft);border:0;border-radius:999px;padding:6px 14px}
+.pills button[aria-pressed=true]{background:var(--accent);color:#14161b;font-weight:600}
+aside{display:grid;gap:14px;align-content:start}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.sw input{appearance:none;flex:none;width:56px;height:32px;border-radius:99px;background:var(--line);position:relative;cursor:pointer}
+.sw input::after{content:"";position:absolute;width:26px;height:26px;top:3px;left:3px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:var(--accent)}.sw input:checked::after{left:27px}
+.dock{position:fixed;bottom:0;left:0;right:0;background:#1e2128f2;border-top:1px solid var(--line);padding:12px 16px}
+.dock>div{max-width:1068px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#play{width:64px;height:64px;border-radius:50%;border:0;background:var(--accent);color:#14161b;font-size:24px}
+.dock .seg{flex:1;min-width:240px;min-height:56px}.dock .wave{width:150px;color:var(--accent)}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--card);overflow:auto;padding:16px;z-index:2;box-shadow:-20px 0 50px #0008}
+.count{font-size:28px;font-weight:700}
+@media (max-width:760px){main{grid-template-columns:minmax(0,1fr)}.dock .wave{display:none}.ag text.thing{font-size:13px}}
+</style></head><body><main>
+<header><h1>Hearing Sim</h1><button class="plain" id="open">⚙ Advanced</button></header>
+<div class="card"><p class="step">1 · Choose hearing</p><div class="pills" id="profiles"></div>
+ <h2 style="margin-top:16px" id="name"></h2><p class="hint" id="desc"></p>
+ <svg id="ag"></svg><p class="hint">Faded, struck-out sounds are below this person's hearing. Higher pitches are to the right, louder sounds lower down.</p></div>
+<aside>
+ <div class="card"><p class="count" id="count"></p><p class="hint">everyday sounds still audible</p></div>
+ <div class="card"><p class="step">2 · Choose a sound</p><div class="pills" id="sounds"></div></div>
+ <div class="card"><p class="step">3 · Hearing aid</p><label class="sw"><span>Fit a hearing aid<br><span class="hint">Helps, but cannot restore hearing.</span></span><input type="checkbox" id="aid" role="switch"></label></div>
+</aside></main>
+<div class="dock"><div><button id="play" aria-label="Play">▶</button><div class="wave" id="wave"></div>
+ <div class="seg" id="modes"><button aria-pressed="false">Original</button><button aria-pressed="true">With loss</button><button aria-pressed="false" id="third" hidden>With aid</button></div></div></div>
+<div id="drawer" hidden><button class="plain" id="close">✕ Close</button><div id="adv"></div></div>
+<script src="shared.js"></script><script>
+const press=(box,b)=>$$("button",box).forEach(x=>x.setAttribute("aria-pressed",x===b));
+$("#profiles").innerHTML=P.map(p=>`<button data-id="${p.id}">${p.short}</button>`).join("");
+$("#sounds").innerHTML=SOUNDS.map(([id,n,i])=>`<button aria-pressed="${id==="voice"}">${i} ${n}</button>`).join("");
+$("#profiles").onclick=e=>e.target.dataset.id&&setProfile(e.target.dataset.id);
+for(const s of ["#sounds","#modes"])$(s).onclick=e=>{const b=e.target.closest("button");b&&press($(s),b);};
+$("#aid").onchange=e=>{S.aid=e.target.checked;$("#third").hidden=!S.aid;press($("#modes"),$$("#modes button")[S.aid?2:1]);};
+$("#open").onclick=()=>$("#drawer").hidden=false;$("#close").onclick=()=>$("#drawer").hidden=true;
+$("#wave").innerHTML="<i></i>".repeat(20);
+listeners.push(()=>{press($("#profiles"),$(`[data-id="${S.profile}"]`));$("#name").textContent=profile().name;$("#desc").textContent=profile().desc;
+ $("#count").textContent=`${THINGS.filter(heard).length} of ${THINGS.length}`;});
+audiogram($("#ag"),{things:true,h:420});advanced($("#adv"));player($("#play"),on=>$("#play").textContent=on?"❚❚":"▶");changed();
+</script></body></html>

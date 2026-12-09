@@ -4,11 +4,11 @@ type: tech_spec
 feature: hearing-sim
 tier: critical
 status: draft
-version: 1
+version: 2
 updated: 2026-12-08
 tags: [ui, audio]
 ---
-# Tech spec: Hearing Sim
+# Tech spec: Hearing Loss Simulator
 
 ## 1. Stack
 | Choice | Why | Alternatives considered |
@@ -17,7 +17,7 @@ tags: [ui, audio]
 | esbuild + `scripts/build.mjs` → `dist/hearing-sim.html` | Inlines JS, worker, CSS, copy | Hand-written one file: untestable DSP |
 | Offline DSP in a Blob-URL Worker | Deterministic, testable in Node | Web Audio nodes: browser-dependent |
 | `node --test`; Playwright for browser tests; ESLint | Little tooling | Vitest/Jest |
-| devDependencies: esbuild, eslint, @playwright/test, yaml | Lockfile `package-lock.json` | N/A |
+| devDependencies: esbuild, eslint, @playwright/test, yaml, lucide-static, @fontsource-variable/{figtree,newsreader} | Lockfile `package-lock.json` | N/A |
 
 Commands: lint `npx eslint .`, test `node --test "tests/unit/**/*.test.js"`, build `npm run build`,
 browser `npx playwright test`. Node 24.
@@ -90,17 +90,27 @@ src/core/wav.js
 
 src/core/state.js
 - `initialSettings() → Settings` (§4)
-- `selectProfile(settings, id) → Settings`: preset fills both ears; 'custom' restores `custom`.
+- `selectProfile(settings, id /*preset id or 'custom'*/) → Settings`: preset fills both ears; 'custom'
+  restores `custom` (or keeps current ears if none).
 - `setThreshold(settings, ear, bandIndex, value) → Settings`: parses, rounds to 5, throws `RangeError`
-  outside -10..120 or non-numeric; profile becomes 'custom' and `custom` is updated; aid gains refit.
-- `copyEar(settings, from, to) → Settings`; `setAidGain`, `setAidRatio`, `resetAid` likewise.
+  outside -10..120 or non-numeric; with `linkEars` sets both ears; profile becomes 'custom', `custom` is
+  updated, aid gains refit.
+- `setLinkEars(settings, bool)`, `setAidEnabled`, `setAidGain`, `setAidRatio`, `resetAid` likewise.
 - `checkClip(durationSeconds)`: throws `RangeError('file_long')` above 300.
+
+src/core/picture.js
+- `SPEECH` (23) and `EVERYDAY` (13): `{id, hz, level /*dB HL*/, ling?}`, positions as in `mockups/v5/v5.js`.
+- `heard(sound, settings) → boolean`: true if for either ear level + g > T, with T interpolated on log f
+  (held at ends) and g = that ear's aid gain at hz (same interpolation) when the aid is enabled, else 0.
+  Compression is ignored.
 
 UI contract (browser tests). `data-testid`s: sample-voice, sample-noise, sample-sweep, file-input,
 record, record-elapsed, source-info, error, setup, setup-skip, setup-done, setup-reopen, check-left,
-check-right, reference, profile-{id}, scene-{soft|normal|loud}, mode-{original|loss|aided}, play, stop,
-volume, meter, busy, cancel, quiet-note, audiogram (details), ear-{left|right}, band-{hz}, copy-lr,
-copy-rl, cap-note, disclaimer, aid (details), aid-note, record-level, no-sound-help, profile-desc-{id}, aid-enable, aid-gain-{ear}-{hz}, aid-ratio-{ear}, aid-reset, tinnitus,
+check-right, reference, kind-{age|noise|overall|custom}, severity, profile-name, profile-desc,
+view-{speech|every}, picture, sound-{id} (data-heard="true|false"), heard-count, scene-{soft|normal|loud},
+mode-{original|processed}, play, stop, volume, meter, busy, cancel, quiet-note, advanced (details),
+link-ears, ear-{left|right}, audiogram, band-{hz}, cap-note, disclaimer, made-note, aid-{off|on},
+aid-note, record-level, no-sound-help, aid-gain-{hz} (selected ear), aid-ratio, aid-reset, tinnitus,
 tinnitus-pitch, tinnitus-level, tinnitus-ear, export.
 `window.__hearingSim = {getSettings(), getSource(), getRendered(mode), getPlayback() → {playing, mode,
 position, volume}}`, read-only.
@@ -113,14 +123,14 @@ Player rules
   switches fade 50 ms; the old source ends before the new one starts. `play` toggles to pause.
 - Setting changes apply on release, Enter or blur. The newest render supersedes older ones; old audio plays
   until the new one is ready. Cancel stops playback; stale audio is never played as the new setting.
-- `aid-enable` shows the With hearing aid mode; turning it off while selected falls back to loss.
+- `mode-processed` plays `aided` when the aid is enabled, else `loss`; toggling the aid re-renders in place.
 - A take with peak below -60 dBFS is `mic_silent`. `quiet-note` shows when the loss render's RMS is more
   than 30 dB below the original's.
 </api_design>
 
 ## 4. Data model
 <data_model>
-Settings = {profile, ears:{left,right: Thresholds}, custom:{left,right}|null, scene: 50|65|80,
+Settings = {profile, linkEars:true, ears:{left,right: Thresholds}, custom:{left,right}|null, scene: 50|65|80,
 aid:{enabled, left:{gains, ratio 1..3}, right}, tinnitus:{enabled:false, freq:4000, levelDb:-45, ear:'both'}}.
 Default profile 'age', scene 65. Aid gains follow `nalrGains` until edited; any threshold or profile change refits, dropping edits.
 Volume slider 0..1 after the limiter, default 0.25. Nothing is persisted.
@@ -149,10 +159,11 @@ Volume slider 0..1 after the limiter, default 0.25. Nothing is persisted.
 | FR-9 | nalrGains, applyAid | aid | critical |
 | FR-10 | encodeWav of render output, Blob download | wav | med |
 | FR-11 | addTinnitus | safety | critical |
-| FR-12 | `<details>` sections | ui | med |
+| FR-12 | One column; Advanced in `<details>` | ui | med |
+| FR-13 | picture.js; inline SVG chart shared with FR-8 | picture, ui | high |
 
 NFR-1: CSP `default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src
-'unsafe-inline'; media-src blob:`. Build fails above 2 MB. NFR-4: progress per 100 frames; cancel
+'unsafe-inline'; media-src blob:; font-src data:`. Build fails above 2 MB. NFR-4: progress per 100 frames; cancel
 terminates the worker. NFR-5: native controls, visible focus, SVG points keyboard operable.
 Every played or exported buffer is `limit` output. A 30 s render benchmark (≤ 5 s) is an acceptance test.
 Browser tests run Chromium, Firefox, WebKit and a 360 px viewport; phones are checked by hand.
@@ -168,7 +179,9 @@ Browser tests run Chromium, Firefox, WebKit and a 360 px viewport; phones are ch
 | NAL-R k at 750/1500 Hz unconfirmed; RETSPL, X and other k match secondary sources only | med | State in README |
 
 ## 7. Style budget (UI only)
-font sizes <= 4, input styles <= 2, colors <= 12; UI code in `src`.
+font sizes <= 4, input styles <= 2, colors <= 18 (adds ear red/blue and flag accents); UI code in `src`.
+Build inlines the Latin woff2 fonts as data URIs (about 100 KB), only the used icons, and the OFL and ISC
+licence texts.
 
 ## 8. Open questions
 N/A

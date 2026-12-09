@@ -1,0 +1,24 @@
+id: T-017
+title: Draw the sound picture
+feature: profiles
+tier: high
+size: M
+depends_on:
+- T-016
+status: todo
+note: ''
+fr:
+- FR-13
+spec_ref: "tech_spec.md \xA73 picture.js and UI contract"
+description: 'SVG chart in card 1: frame with gridlines and axis titles, ear markers, banana, tabs, count,
+  legend, screen-reader list.'
+acceptance:
+- id: AC-1
+  text: Given any profile, when shown, then ears, tabs, faded sounds and count match heard()
+- id: AC-2
+  text: Given a screen reader or 360 px width, when viewed, then heard and missed sounds are listed and
+    labels stay legible
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: Make the chart frame reusable for T-011.
+out_of_scope: N/A

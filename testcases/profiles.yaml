@@ -5,39 +5,104 @@ cases:
   traces_to:
   - FR-4
   status: todo
-  title: Six presets are offered with descriptions; age is preselected
+  title: Age, Noise, Overall slider and Custom work with descriptions; Age preselected
 - id: TC-009
   tier: high
   type: acceptance
   traces_to:
   - FR-4
   status: todo
-  title: Choosing a preset fills both ears; custom values return; playback resumes in place
+  title: Choosing a preset fills both ears; custom returns, opens Advanced; playback resumes in place
 - id: TC-067
   tier: high
   type: unit
   traces_to:
   - T-006#AC-1
   status: todo
-  title: Given any preset, when chosen, then both ears take its audiogram and playback resumes in place with it
+  title: Given Age, Noise or a severity step, when chosen, then both ears take that audiogram and playback resumes in place
+    with it
 - id: TC-068
   tier: high
   type: acceptance
   traces_to:
   - T-006#AC-1
   status: todo
-  title: Given any preset, when chosen, then both ears take its audiogram and playback resumes in place with it
+  title: Given Age, Noise or a severity step, when chosen, then both ears take that audiogram and playback resumes in place
+    with it
 - id: TC-069
   tier: high
   type: unit
   traces_to:
   - T-006#AC-2
   status: todo
-  title: Given stored custom values, when Custom is reselected, then they return
+  title: Given stored custom values, when Custom is chosen, then they return and Advanced opens
 - id: TC-070
   tier: high
   type: acceptance
   traces_to:
   - T-006#AC-2
   status: todo
-  title: Given stored custom values, when Custom is reselected, then they return
+  title: Given stored custom values, when Custom is chosen, then they return and Advanced opens
+- id: TC-113
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-13
+  status: todo
+  title: Speech and Everyday tabs show 23 and 13 sounds; Ling Six circled
+- id: TC-114
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-13
+  status: todo
+  title: Either-ear rule fades unheard sounds and the count matches
+- id: TC-115
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-13
+  status: todo
+  title: Aid gain brings sounds back; screen-reader list matches
+- id: TC-127
+  tier: high
+  type: unit
+  traces_to:
+  - T-016#AC-1
+  status: todo
+  title: Given settings, when heard runs, then it follows the either-ear rule, including aid gain when enabled
+- id: TC-128
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-016#AC-1
+  status: todo
+  title: Given settings, when heard runs, then it follows the either-ear rule, including aid gain when enabled
+- id: TC-129
+  tier: high
+  type: unit
+  traces_to:
+  - T-017#AC-1
+  status: todo
+  title: Given any profile, when shown, then ears, tabs, faded sounds and count match heard()
+- id: TC-130
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-017#AC-1
+  status: todo
+  title: Given any profile, when shown, then ears, tabs, faded sounds and count match heard()
+- id: TC-131
+  tier: high
+  type: unit
+  traces_to:
+  - T-017#AC-2
+  status: todo
+  title: Given a screen reader or 360 px width, when viewed, then heard and missed sounds are listed and labels stay legible
+- id: TC-132
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-017#AC-2
+  status: todo
+  title: Given a screen reader or 360 px width, when viewed, then heard and missed sounds are listed and labels stay legible

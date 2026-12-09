@@ -5,14 +5,14 @@
    "audiogram": 2,
    "extras": 2,
    "hearing-aid": 2,
-   "profiles": 1,
-   "simulation": 5
+   "profiles": 3,
+   "simulation": 6
   },
   "status": {
-   "todo": 15
+   "todo": 18
   }
  },
- "generated": "2026-12-08T20:03:37Z",
+ "generated": "2026-12-09T02:00:21Z",
  "tickets": [
   {
    "depends_on": [],
@@ -50,7 +50,7 @@
   },
   {
    "depends_on": [
-    "T-003"
+    "T-018"
    ],
    "feature": "simulation",
    "id": "T-004",
@@ -122,7 +122,7 @@
   },
   {
    "depends_on": [
-    "T-006"
+    "T-017"
    ],
    "feature": "audiogram",
    "id": "T-010",
@@ -130,7 +130,7 @@
    "size": "M",
    "status": "todo",
    "tier": "high",
-   "title": "Add audiogram number entry in an expandable section"
+   "title": "Add audiogram number entry in Advanced"
   },
   {
    "depends_on": [
@@ -192,6 +192,42 @@
    "status": "todo",
    "tier": "critical",
    "title": "Add tinnitus simulation"
+  },
+  {
+   "depends_on": [
+    "T-006"
+   ],
+   "feature": "profiles",
+   "id": "T-016",
+   "path": "tickets/profiles/T-016.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "high",
+   "title": "Implement the sound picture data and heard rule"
+  },
+  {
+   "depends_on": [
+    "T-016"
+   ],
+   "feature": "profiles",
+   "id": "T-017",
+   "path": "tickets/profiles/T-017.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "high",
+   "title": "Draw the sound picture"
+  },
+  {
+   "depends_on": [
+    "T-003"
+   ],
+   "feature": "simulation",
+   "id": "T-018",
+   "path": "tickets/simulation/T-018.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "med",
+   "title": "Apply the visual design and page layout"
   }
  ]
 }

@@ -40,7 +40,7 @@ cases:
   traces_to:
   - FR-6
   status: todo
-  title: Switching mode or scene during playback keeps position
+  title: Toggling Original/processed or scene during playback keeps position
 - id: TC-016
   tier: high
   type: acceptance
@@ -340,3 +340,24 @@ cases:
   status: todo
   title: 'Edge/invalid input: Given setup, when check tones or reference play, then they use fixed levels through limit, regardless
     of settings'
+- id: TC-024
+  tier: med
+  type: acceptance
+  traces_to:
+  - FR-12
+  status: todo
+  title: Layout order, header, disclaimer, footer match; Advanced starts collapsed
+- id: TC-133
+  tier: med
+  type: unit
+  traces_to:
+  - T-018#AC-1
+  status: todo
+  title: Given the built page, when opened, then header, disclaimer, cards in FR-12 order and footer show, Advanced collapsed
+- id: TC-134
+  tier: med
+  type: unit
+  traces_to:
+  - T-018#AC-2
+  status: todo
+  title: Given the network off, when opened, then embedded fonts and icons render, at 360 px without horizontal scroll

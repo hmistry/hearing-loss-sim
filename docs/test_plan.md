@@ -20,6 +20,7 @@ tags: [ui, audio]
 
 ## 2. Environment and tools
 - Node 24; Playwright Chromium, Firefox, WebKit (`npx playwright install`, done at build start).
+- Sound picture: heard/faded checked against hand-computed cases per profile.
 - Signals are generated in tests (tones, noise, full-scale square); no audio fixtures except small
   WAVs written by a test helper.
 - Tone levels are measured as RMS of the middle of a 2 s tone.

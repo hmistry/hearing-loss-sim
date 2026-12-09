@@ -1,0 +1,21 @@
+id: T-016
+title: Implement the sound picture data and heard rule
+feature: profiles
+tier: high
+size: S
+depends_on:
+- T-006
+status: todo
+note: ''
+fr:
+- FR-13
+spec_ref: "tech_spec.md \xA73 picture.js"
+description: core/picture.js with SPEECH, EVERYDAY and heard().
+acceptance:
+- id: AC-1
+  text: Given settings, when heard runs, then it follows the either-ear rule, including aid gain when
+    enabled
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: Positions from mockups/v5/v5.js.
+out_of_scope: N/A
