@@ -5,8 +5,8 @@ tier: med
 size: S
 depends_on:
 - T-018
-status: todo
-note: ''
+status: done
+note: "Footer + copy done; review clean; unit 248, node acc 45, chromium layout+profiles pass"
 fr:
 - FR-12
 spec_ref: "tech_spec.md §7 and prod_spec.md FR-12 AC-3"

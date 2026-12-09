@@ -4,8 +4,14 @@ import { bandName } from './bands.js';
 // The static page body (FR-12), filled in at build time. main.js finds its controls by data-testid.
 export const escapeHtml = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
-export function layout(copy, icon) {
+export function layout(copy, icon, meta = { version: '1.0', built: '' }) {
   const t = escapeHtml;
+  const footer = [
+    `<p class="made" data-testid="footer-copyright">${t(copy.app.copyright)}</p>`,
+    `<p class="made" data-testid="footer-version">${t(copy.app.version).replace('{version}', () => t(meta.version))}</p>`,
+    meta.built && `<p class="made" data-testid="footer-built">${t(copy.app.built).replace('{date}', () => t(meta.built))}</p>`,
+    `<p class="made" data-testid="made-note">${t(copy.app.made)}</p>`,
+  ].filter(Boolean).join('\n');
   // The instructions name three controls; show those names in bold.
   const how = [copy.play.play, copy.play.original, copy.play.loss]
     .reduce((text, name) => text.replace(t(name), `<b>${t(name)}</b>`), t(copy.app.how));
@@ -95,7 +101,9 @@ ${button('aid-reset', copy.aid.reset, ' class="pill reset"')}
 <label class="ratio"><span>${t(copy.extras.ear)}</span><select data-testid="tinnitus-ear">${['left', 'right', 'both'].map((ear) => `<option value="${ear}">${t(copy.extras[`ear_${ear}`])}</option>`).join('')}</select></label>
 </div>
 </details>
-<p class="made" data-testid="made-note">${t(copy.app.made)}</p>
+<footer>
+${footer}
+</footer>
 <dialog class="card setup" data-testid="setup" aria-labelledby="setup-title">
 <h2 class="title" id="setup-title">${t(copy.setup.title)}</h2>
 <p>${t(copy.setup.device)} ${t(copy.setup.headphones)}</p>

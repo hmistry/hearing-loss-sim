@@ -9,11 +9,11 @@
    "simulation": 10
   },
   "status": {
-   "done": 24,
-   "todo": 3
+   "done": 25,
+   "todo": 2
   }
  },
- "generated": "2026-12-09T20:57:54Z",
+ "generated": "2026-12-09T21:43:43Z",
  "tickets": [
   {
    "depends_on": [],
@@ -298,7 +298,7 @@
    "id": "T-024",
    "path": "tickets/simulation/T-024.yaml",
    "size": "S",
-   "status": "todo",
+   "status": "done",
    "tier": "med",
    "title": "Add copyright, version and build date to the footer"
   },

@@ -6,6 +6,8 @@ import { parse } from 'yaml';
 import { escapeHtml, layout } from '../src/ui/layout.js';
 import { EVERY_ICONS } from '../src/ui/picture.js';
 
+export const VERSION = '1.0';
+
 const path = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 
 export const MAX_BYTES = 2 * 1024 * 1024;
@@ -84,7 +86,8 @@ export async function buildHtml() {
     __COPY__: JSON.stringify(copy), __WORKER__: JSON.stringify(worker), __ICONS__: JSON.stringify(chartIcons()),
   });
   const css = licences() + fontFaces() + readFileSync(path('src/ui/style.css'), 'utf8');
-  return page({ title: copy.app.title, css, js, body: layout(copy, icon) });
+  const built = new Date().toISOString().slice(0, 10);
+  return page({ title: copy.app.title, css, js, body: layout(copy, icon, { version: VERSION, built }) });
 }
 
 export function checkSize(html) {
