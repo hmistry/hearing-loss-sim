@@ -10,11 +10,12 @@
   },
   "status": {
    "blocked": 2,
+   "doing": 1,
    "done": 15,
-   "todo": 4
+   "todo": 3
   }
  },
- "generated": "2026-12-09T06:34:26Z",
+ "generated": "2026-12-09T06:38:46Z",
  "tickets": [
   {
    "depends_on": [],
@@ -154,7 +155,7 @@
    "id": "T-012",
    "path": "tickets/hearing-aid/T-012.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "critical",
    "title": "Implement NAL-R fit, compression and aided render"
   },

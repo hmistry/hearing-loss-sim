@@ -102,11 +102,12 @@ test('TC-043 T-002#AC-3 loss reports real fractions about every 100 STFT frames'
 
 test('TC-043 T-002#AC-3 invalid mode, scene or thresholds throw RangeError', () => {
   const input = audio(sine(0.1, 100));
-  for (const mode of ['bogus', 'aided', undefined]) {
+  for (const mode of ['bogus', undefined]) {
     assert.throws(() => render(input, settings(), mode), RangeError, `${mode}`);
   }
   for (const mode of ['original', 'loss']) {
     assert.throws(() => render(input, settings(100), mode), RangeError);
   }
   assert.throws(() => render(input, settings(65, [0, 0]), 'loss'), RangeError);
+  assert.throws(() => render(input, settings(), 'aided'), RangeError, 'aided without aid settings');
 });

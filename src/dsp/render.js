@@ -1,9 +1,10 @@
+import { applyAid } from './aid.js';
 import { scaleToScene } from './level.js';
 import { simulateLoss } from './loss.js';
 import { limit } from './safety.js';
 import { checkTone, makeSample } from './samples.js';
 
-const MODES = ['original', 'loss'];
+const MODES = ['original', 'loss', 'aided'];
 export const LOSS_SHARE = 0.9; // the rest of the progress bar is the limiter, which reports nothing
 
 // Every returned buffer is limit() output.
@@ -12,6 +13,11 @@ export function render(source, settings, mode, onProgress = () => {}) {
   onProgress(0);
   let audio = scaleToScene(source, settings.scene);
   if (mode === 'loss') audio = simulateLoss(audio, settings.ears, (f) => onProgress(f * LOSS_SHARE));
+  if (mode === 'aided') {
+    // The aid and the loss share the progress bar, half each.
+    audio = applyAid(audio, settings.aid, (f) => onProgress((f * LOSS_SHARE) / 2));
+    audio = simulateLoss(audio, settings.ears, (f) => onProgress(((1 + f) * LOSS_SHARE) / 2));
+  }
   const out = limit(audio);
   onProgress(1);
   return out;

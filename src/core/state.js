@@ -1,7 +1,16 @@
 import { BANDS, PRESETS } from '../dsp/constants.js';
+import { nalrGains } from '../dsp/aid.js';
 
-// The aid is off and unfitted here: nalrGains arrives with the aid (T-012).
-const unfitted = () => ({ gains: BANDS.map(() => 0), ratio: 1 });
+// Aid gains follow nalrGains of the ears until edited; ratio is the user's and is kept when the gains refit.
+const fitted = (thresholds, ratio = 1) => ({ gains: nalrGains(thresholds), ratio });
+const refit = (settings) => ({
+  ...settings,
+  aid: {
+    ...settings.aid,
+    left: fitted(settings.ears.left, settings.aid.left.ratio),
+    right: fitted(settings.ears.right, settings.aid.right.ratio),
+  },
+});
 
 export function initialSettings() {
   return {
@@ -10,7 +19,7 @@ export function initialSettings() {
     ears: { left: [...PRESETS.age], right: [...PRESETS.age] },
     custom: null,
     scene: 65,
-    aid: { enabled: false, left: unfitted(), right: unfitted() },
+    aid: { enabled: false, left: fitted(PRESETS.age), right: fitted(PRESETS.age) },
     tinnitus: { enabled: false, freq: 4000, levelDb: -45, ear: 'both' },
   };
 }
@@ -20,9 +29,9 @@ export function initialSettings() {
 export function selectProfile(settings, id) {
   const pair = ({ left, right }) => ({ left: [...left], right: [...right] });
   const custom = settings.custom && pair(settings.custom);
-  if (id === 'custom') return { ...settings, profile: id, ears: pair(custom ?? settings.ears), custom };
+  if (id === 'custom') return refit({ ...settings, profile: id, ears: pair(custom ?? settings.ears), custom });
   if (!Object.hasOwn(PRESETS, id)) throw new RangeError(`profile ${id}`);
-  return { ...settings, profile: id, ears: pair({ left: PRESETS[id], right: PRESETS[id] }), custom };
+  return refit({ ...settings, profile: id, ears: pair({ left: PRESETS[id], right: PRESETS[id] }), custom });
 }
 
 export const MIN_THRESHOLD = -10;
@@ -30,27 +39,66 @@ export const MAX_THRESHOLD = 120;
 export const CAP = 90; // the simulation treats anything above this as this
 
 // Digits only, with an optional sign and decimals: no hex, exponent, blank or boolean.
-function parseThreshold(value) {
+function parseNumber(value, min, max) {
   const text = typeof value === 'string' ? value.trim() : value;
   const number = typeof text === 'string' && /^[+-]?\d+(\.\d+)?$/.test(text) ? Number(text) : text;
-  if (typeof number !== 'number' || !(number >= MIN_THRESHOLD && number <= MAX_THRESHOLD)) throw new RangeError('value_range');
-  return Math.round(number / 5) * 5 + 0; // + 0: never -0
+  if (typeof number !== 'number' || !(number >= min && number <= max)) throw new RangeError('value_range');
+  return number;
+}
+const parseThreshold = (value) => Math.round(parseNumber(value, MIN_THRESHOLD, MAX_THRESHOLD) / 5) * 5 + 0; // + 0: never -0
+
+function checkEar(ear) {
+  if (ear !== 'left' && ear !== 'right') throw new RangeError(`ear ${ear}`);
+}
+function checkBand(bandIndex) {
+  if (!Number.isInteger(bandIndex) || bandIndex < 0 || bandIndex >= BANDS.length) throw new RangeError(`band ${bandIndex}`);
 }
 
 // The range applies to what was entered, then it is rounded to 5. The edit becomes the stored Custom audiogram.
 export function setThreshold(settings, ear, bandIndex, value) {
-  if (ear !== 'left' && ear !== 'right') throw new RangeError(`ear ${ear}`);
-  if (!Number.isInteger(bandIndex) || bandIndex < 0 || bandIndex >= BANDS.length) throw new RangeError(`band ${bandIndex}`);
+  checkEar(ear);
+  checkBand(bandIndex);
   const rounded = parseThreshold(value);
   const ears = { left: [...settings.ears.left], right: [...settings.ears.right] };
   for (const side of settings.linkEars ? ['left', 'right'] : [ear]) ears[side][bandIndex] = rounded;
-  return { ...settings, profile: 'custom', ears, custom: { left: [...ears.left], right: [...ears.right] } };
+  return refit({ ...settings, profile: 'custom', ears, custom: { left: [...ears.left], right: [...ears.right] } });
 }
 
 export function setLinkEars(settings, linked) {
   if (typeof linked !== 'boolean') throw new RangeError(`link ${linked}`);
   return { ...settings, linkEars: linked };
 }
+
+export function setAidEnabled(settings, enabled) {
+  if (typeof enabled !== 'boolean') throw new RangeError(`aid ${enabled}`);
+  return { ...settings, aid: { ...settings.aid, enabled } };
+}
+
+export const MAX_AID_GAIN = 50;
+export const MIN_RATIO = 1;
+export const MAX_RATIO = 3;
+
+// Aid edits apply to the chosen ear only, whatever linkEars says; out-of-range values are rejected, not clamped.
+export function setAidGain(settings, ear, bandIndex, value) {
+  checkEar(ear);
+  checkBand(bandIndex);
+  const gain = parseNumber(value, 0, MAX_AID_GAIN);
+  const gains = [...settings.aid[ear].gains];
+  gains[bandIndex] = gain;
+  return { ...settings, aid: { ...settings.aid, [ear]: { ...settings.aid[ear], gains } } };
+}
+
+export function setAidRatio(settings, ear, value) {
+  checkEar(ear);
+  const ratio = parseNumber(value, MIN_RATIO, MAX_RATIO);
+  return { ...settings, aid: { ...settings.aid, [ear]: { ...settings.aid[ear], ratio } } };
+}
+
+// Back to the automatic fit and ratio 1, in both ears.
+export const resetAid = (settings) => ({
+  ...settings,
+  aid: { ...settings.aid, left: fitted(settings.ears.left), right: fitted(settings.ears.right) },
+});
 
 export const exceedsCap = (settings) => [...settings.ears.left, ...settings.ears.right].some((value) => value > CAP);
 
