@@ -92,3 +92,10 @@ cases:
   - T-015#AC-3
   status: todo
   title: 'Edge/invalid input: Given Advanced, when Add ringing is ticked, then the note, pitch, level and ear controls show'
+- id: TC-141
+  tier: med
+  type: unit
+  traces_to:
+  - T-023#AC-1
+  status: todo
+  title: Given the approved copy table, when strings change, then errors say what happened and what to do and copy matches

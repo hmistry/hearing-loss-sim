@@ -16,3 +16,4 @@
 {"id":"D-016","ts":"2026-12-09T06:53","feature":"N/A","step":"copy_review","tier":"low","tags":[],"decision":"hearing-aid copy fixes deferred to T-022","why":"user: review copy after all tickets"}
 {"id":"D-017","ts":"2026-12-09T07:11","feature":"N/A","step":"build","tier":"med","tags":[],"decision":"extras.spec fix: ready(), render wait, Math.max spread","why":"user approved; spec defects block all browser tests"}
 {"id":"D-018","ts":"2026-12-09T07:49","feature":"N/A","step":"build","tier":"med","tags":[],"decision":"extras.spec TC-029: replace per-sample expects with one comparison","why":"user approved; loop takes ~39s, past 30s timeout"}
+{"id":"D-019","ts":"2026-12-09T08:02","feature":"N/A","step":"copy_review","tier":"low","tags":[],"decision":"extras copy fixes deferred to T-023","why":"user: review copy after all tickets"}

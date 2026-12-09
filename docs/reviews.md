@@ -21,3 +21,4 @@
 | T-012 | critical | 2 | 1 | approved | N/A |
 | T-013 | critical | 2 | 2 | approved after fix | 2 fixed (aid range messages and limits shown, duplicated helpers) |
 | T-015 | critical | 2 | 2 | approved after fix | 1 fixed (shared commit helper, tinnitus error message), perf loop |
+| T-014 | med | 1 | 2 | approved after fix | 1 fixed (export vs play render clash) |

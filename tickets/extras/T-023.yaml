@@ -1,0 +1,23 @@
+id: T-023
+title: Apply extras copy review fixes
+feature: extras
+tier: med
+size: S
+depends_on:
+- T-015
+status: blocked
+note: "On hold: user reviews after all tickets are done. Proposal only."
+fr:
+- FR-10
+- FR-11
+spec_ref: docs/copy.yaml extras keys
+description: Proposal only, from the extras copy review. Not applied; the user reviews it after all
+  other tickets are done. Needs user approval before Dev starts.
+acceptance:
+- id: AC-1
+  text: Given the table in docs/copy_proposal_extras.md is approved, when the strings change, then
+    errors say what happened and what to do and the copy matches the table
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: Before/after table in docs/copy_proposal_extras.md (items 1-6).
+out_of_scope: Profiles, audiogram and hearing-aid strings.

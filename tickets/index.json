@@ -3,18 +3,17 @@
   "feature": {
    "audio-input": 3,
    "audiogram": 3,
-   "extras": 2,
+   "extras": 3,
    "hearing-aid": 3,
    "profiles": 4,
    "simulation": 7
   },
   "status": {
-   "blocked": 3,
-   "doing": 1,
-   "done": 18
+   "blocked": 4,
+   "done": 19
   }
  },
- "generated": "2026-12-09T07:19:06Z",
+ "generated": "2026-12-09T08:02:50Z",
  "tickets": [
   {
    "depends_on": [],
@@ -179,7 +178,7 @@
    "id": "T-014",
    "path": "tickets/extras/T-014.yaml",
    "size": "S",
-   "status": "doing",
+   "status": "done",
    "tier": "med",
    "title": "Export WAV"
   },
@@ -278,6 +277,18 @@
    "status": "blocked",
    "tier": "med",
    "title": "Apply hearing-aid copy review fixes"
+  },
+  {
+   "depends_on": [
+    "T-015"
+   ],
+   "feature": "extras",
+   "id": "T-023",
+   "path": "tickets/extras/T-023.yaml",
+   "size": "S",
+   "status": "blocked",
+   "tier": "med",
+   "title": "Apply extras copy review fixes"
   }
  ]
 }
