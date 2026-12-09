@@ -14,6 +14,7 @@ import { buildPicture, splitCount } from './picture.js';
 import { bandName } from './bands.js';
 import { buildAudiogram } from './audiogram.js';
 import { nearestBand, dbAt, keyEdit } from '../core/audiogram.js';
+import { showGain, previewGain, nearestRatio } from './aid-fit.js';
 
 const copy = __COPY__;
 const icons = __ICONS__;
@@ -42,6 +43,8 @@ const linkEars = find('link-ears');
 const capNote = find('cap-note');
 const aidButtons = { false: find('aid-off'), true: find('aid-on') };
 const aidGains = BANDS.map((hz) => find(`aid-gain-${hz}`));
+const aidReadouts = BANDS.map((hz) => find(`aid-gain-value-${hz}`));
+const sliding = new Set(); // aid sliders being dragged or stepped: a redraw leaves them alone
 const aidRatio = find('aid-ratio');
 const tinnitus = find('tinnitus');
 const tinnitusBox = document.querySelector('[data-tinnitus]');
@@ -94,8 +97,6 @@ function watchLevel(stream, meter) {
   }
 }
 
-// Fitted gains show one decimal at most.
-const gainText = (gain) => String(Math.round(gain * 10) / 10);
 const codeOf = (e, fallback = 'generic') => (e instanceof RangeError && e.message in copy.errors ? e.message : fallback);
 const exportCode = (e) => (/allocation|out of memory/i.test(e?.message) ? 'export_memory' : 'export_failed');
 
@@ -158,9 +159,9 @@ function start() {
     capNote.hidden = !exceedsCap(settings);
     const aid = settings.aid[selectedEar];
     aidGains.forEach((input, i) => {
-      if (input !== document.activeElement) input.value = gainText(aid.gains[i]);
+      if (!sliding.has(i)) showGain(input, aidReadouts[i], aid.gains[i]);
     });
-    if (aidRatio !== document.activeElement) aidRatio.value = String(aid.ratio);
+    aidRatio.value = String(nearestRatio(aid.ratio));
     tinnitus.checked = settings.tinnitus.enabled;
     tinnitusBox.hidden = !settings.tinnitus.enabled;
     if (tinnitusPitch !== document.activeElement) tinnitusPitch.value = String(settings.tinnitus.freq);
@@ -536,19 +537,20 @@ function start() {
   for (const [name, button] of Object.entries(ears)) {
     button.addEventListener('click', () => {
       selectedEar = name;
+      sliding.clear();
       drawAudiogram(controller.settings());
     });
   }
   linkEars.addEventListener('change', guarded(() => controller.setLinkEars(linkEars.checked)));
   // A rejected entry says why; either way the stored value is put back (a clamped number shows its clamped value).
-  const commitNumber = (input, apply, stored) => () => {
+  const commitNumber = (input, apply, stored, show = (value) => { input.value = value; }) => () => {
     error.hidden = true;
     try {
       apply(input.value);
     } catch (e) {
       fail(codeOf(e));
     }
-    input.value = stored();
+    show(stored());
   };
   const settings = () => controller.settings();
   bandInputs.forEach((input, i) => {
@@ -558,9 +560,22 @@ function start() {
     button.addEventListener('click', guarded(() => controller.setAidEnabled(on === 'true')));
   }
   aidGains.forEach((input, i) => {
-    input.addEventListener('change', commitNumber(input, (v) => controller.setAidGain(selectedEar, i, v), () => gainText(settings().aid[selectedEar].gains[i])));
+    // The readout follows the thumb live; the setting (and the audio) changes on release or a keyboard step.
+    input.addEventListener('input', () => {
+      sliding.add(i);
+      previewGain(input, aidReadouts[i]);
+    });
+    const commit = commitNumber(input, (v) => controller.setAidGain(selectedEar, i, v), () => settings().aid[selectedEar].gains[i], (gain) => showGain(input, aidReadouts[i], gain));
+    input.addEventListener('change', () => {
+      sliding.delete(i);
+      commit();
+    });
+    input.addEventListener('blur', () => sliding.delete(i));
+    // A drag that ends where it began fires no 'change' (and a touch may never focus the slider): free it after the
+    // 'change' of a normal release has had its turn.
+    for (const end of ['pointerup', 'pointercancel']) input.addEventListener(end, () => setTimeout(() => sliding.delete(i), 0));
   });
-  aidRatio.addEventListener('change', commitNumber(aidRatio, (v) => controller.setAidRatio(selectedEar, v), () => String(settings().aid[selectedEar].ratio)));
+  aidRatio.addEventListener('change', commitNumber(aidRatio, (v) => controller.setAidRatio(selectedEar, Number(v)), () => String(nearestRatio(settings().aid[selectedEar].ratio))));
   tinnitus.addEventListener('change', guarded(() => controller.setTinnitusEnabled(tinnitus.checked)));
   tinnitusEar.addEventListener('change', guarded(() => controller.setTinnitusEar(tinnitusEar.value)));
   tinnitusPitch.addEventListener('change', commitNumber(tinnitusPitch, (v) => controller.setTinnitusFreq(v), () => String(settings().tinnitus.freq)));

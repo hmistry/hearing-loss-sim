@@ -5,8 +5,8 @@ tier: high
 size: M
 depends_on:
 - T-025
-status: todo
-note: ''
+status: done
+note: "Aid fit: vertical sliders+select; review fixes (stuck drag, aria-valuetext); node 338, chromium+webkit hearing-aid 7 pass"
 fr:
 - FR-9
 spec_ref: "prod_spec.md FR-9 AC-3; tech_spec §3 state.js; mockups/v5"

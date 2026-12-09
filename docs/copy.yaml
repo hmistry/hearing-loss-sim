@@ -143,6 +143,7 @@ aid:
   fit_hint: "Set automatically from the audiogram (NAL-R formula)."
   range_hint: "Gain 0 to 50 dB. Ratio 1:1 to 3:1."
   compression: "Compression"
+  ratio_option: "{n} : 1"
   compression_help: "Compression boosts quiet sounds more than loud ones. 1:1 is off; higher is stronger."
   reset: "Reset to automatic fit"
   limits: "A hearing aid helps, but it cannot return hearing to normal."

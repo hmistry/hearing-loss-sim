@@ -9,11 +9,10 @@
    "simulation": 11
   },
   "status": {
-   "done": 30,
-   "todo": 1
+   "done": 31
   }
  },
- "generated": "2026-12-09T22:38:11Z",
+ "generated": "2026-12-09T22:44:52Z",
  "tickets": [
   {
    "depends_on": [],
@@ -370,7 +369,7 @@
    "id": "T-030",
    "path": "tickets/hearing-aid/T-030.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "done",
    "tier": "high",
    "title": "Aid fit sliders and compression drop-down like mockup v5"
   },

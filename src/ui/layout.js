@@ -43,7 +43,8 @@ export function layout(copy, icon, meta = { version: '1.0', built: '' }) {
 </div>`;
   const bandInputs = (prefix, label) => BANDS.map((hz) => `<label>${bandName(copy, hz)}<input type="text" aria-label="${t(label.replace('{hz}', bandName(copy, hz)))}" data-testid="${prefix}-${hz}" data-hz="${hz}" autocomplete="off" spellcheck="false"></label>`).join('');
   const bands = bandInputs('band', copy.audiogram.band_label);
-  const aidGains = bandInputs('aid-gain', copy.aid.gain_label);
+  const aidGains = BANDS.map((hz) => `<label class="eq-col"><span class="eq-val" data-testid="aid-gain-value-${hz}"></span><input type="range" min="0" max="50" step="1" value="0" aria-label="${t(copy.aid.gain_label.replace('{hz}', bandName(copy, hz)))}" data-testid="aid-gain-${hz}" data-hz="${hz}" autocomplete="off"><span>${bandName(copy, hz)}</span></label>`).join('');
+  const ratios = [1, 2, 3].map((n) => `<option value="${n}">${t(copy.aid.ratio_option.replace('{n}', n))}</option>`).join('');
   const scenes = ['soft', 'normal', 'loud'].map((name) => button(`scene-${name}`, copy.scene[name])).join('');
 
   return `<h1>${t(copy.app.title)}</h1>
@@ -89,8 +90,8 @@ ${slider(' data-testid="volume"')}
 <h3 id="aid-title">${t(copy.aid.fit)}</h3>
 <p class="hint">${t(copy.aid.fit_hint)}</p>
 <p class="hint">${t(copy.aid.range_hint)}</p>
-<div class="bands" role="group" aria-labelledby="aid-title">${aidGains}</div>
-<label class="ratio">${t(copy.aid.compression)}<input type="text" data-testid="aid-ratio" autocomplete="off" spellcheck="false"></label>
+<div class="eq" role="group" aria-labelledby="aid-title">${aidGains}</div>
+<label class="ratio">${t(copy.aid.compression)}<select data-testid="aid-ratio">${ratios}</select></label>
 ${button('aid-reset', copy.aid.reset, ' class="pill reset"')}
 <h3 id="extras-title">${t(copy.extras.title)}</h3>
 <label class="link chk"><input type="checkbox" data-testid="tinnitus">${t(copy.extras.tinnitus)}</label>

@@ -1,4 +1,4 @@
-// TC-027 TC-101 TC-102 TC-104 TC-105
+// TC-027 TC-101 TC-102 TC-104 TC-105 TC-156 TC-157
 import { test, expect } from '@playwright/test';
 import {
   copy, id, open, playback, waitPlaying, startPlaying, openAdvanced,
@@ -7,15 +7,13 @@ import { settings, BANDS, soundStates, expectPictureMatchesHeard, setBand } from
 
 const nalr = async (ears) => (await import('../../../src/dsp/aid.js')).nalrGains(ears);
 const gainBox = (page, hz) => id(page, `aid-gain-${hz}`);
+// Gain sliders (TC-156) commit on change; Playwright fill sets the value and fires input + change.
 async function setGain(page, hz, v) {
-  const box = gainBox(page, hz);
-  await box.fill(String(v));
-  await box.press('Enter');
+  await gainBox(page, hz).fill(String(v));
 }
+// Compression is a select with option values 1, 2, 3 (TC-157).
 async function setRatio(page, v) {
-  const box = id(page, 'aid-ratio');
-  await box.fill(String(v));
-  await box.press('Enter');
+  await id(page, 'aid-ratio').selectOption(String(v));
 }
 async function aidOn(page) {
   await open(page);
@@ -32,7 +30,10 @@ async function editsAndReset(page) {
   let s = await settings(page);
   expect(s.aid.enabled).toBe(true);
   const fit = await nalr(s.ears.left);
-  for (let i = 0; i < 11; i++) await expect(gainBox(page, BANDS[i])).toHaveValue(String(Math.round(fit[i])), { timeout: 2000 }).catch(() => {});
+  for (let i = 0; i < 11; i++) {
+    await expect.poll(async () => parseFloat(await id(page, `aid-gain-value-${BANDS[i]}`).innerText()), { timeout: 2000 })
+      .toBeCloseTo(fit[i], 0);
+  }
   const hz = 2000;
   const b = BANDS.indexOf(hz);
   await setGain(page, hz, 33);
@@ -64,30 +65,87 @@ test('TC-101 gain and ratio edits commit within limits and reset restores the au
   expect(s.aid.left.gains[BANDS.indexOf(1000)]).toBeCloseTo(fit[BANDS.indexOf(1000)], 5);
 });
 
-test('TC-102 out-of-range aid entry never stores gain outside 0..50 or ratio outside 1..3 (T-013#AC-1)', async ({ page }) => {
+test('TC-102 aid gain sliders and ratio select cannot store gain outside 0..50 or ratio outside 1..3 (T-013#AC-1, T-030#AC-1)', async ({ page }) => {
   await aidOn(page);
   const b = BANDS.indexOf(1000);
-  for (const v of ['-5', '51', '99', 'abc', '']) {
+  const slider = gainBox(page, 1000);
+  await expect(slider).toHaveAttribute('min', '0');
+  await expect(slider).toHaveAttribute('max', '50');
+  // Beyond-range fills clamp to the slider range (browser value sanitising).
+  for (const v of ['-5', '51', '99']) {
     await setGain(page, 1000, v);
     const g = (await settings(page)).aid.left.gains[b];
     expect(g, `gain ${v}`).toBeGreaterThanOrEqual(0);
     expect(g, `gain ${v}`).toBeLessThanOrEqual(50);
     expect(Number.isFinite(g)).toBe(true);
   }
-  for (const v of ['0', '4', '10', '1']) {
-    await setRatio(page, v).catch(() => {});
-    const r = (await settings(page)).aid.left.ratio;
-    expect(r, `ratio ${v}`).toBeGreaterThanOrEqual(1);
-    expect(r, `ratio ${v}`).toBeLessThanOrEqual(3);
-  }
+  await setGain(page, 1000, 99);
+  expect((await settings(page)).aid.left.gains[b]).toBe(50);
+  await setGain(page, 1000, -5);
+  expect((await settings(page)).aid.left.gains[b]).toBe(0);
   await setGain(page, 1000, 50);
   expect((await settings(page)).aid.left.gains[b]).toBe(50);
   await setGain(page, 1000, 0);
   expect((await settings(page)).aid.left.gains[b]).toBe(0);
+  // Ratio: only 1, 2, 3 can be chosen; selecting any other value fails.
+  await expect(id(page, 'aid-ratio').locator('option')).toHaveCount(3);
+  for (const v of ['0', '4', '5']) {
+    await id(page, 'aid-ratio').selectOption(v, { timeout: 500 }).catch(() => {});
+    const r = (await settings(page)).aid.left.ratio;
+    expect(r, `ratio ${v}`).toBeGreaterThanOrEqual(1);
+    expect(r, `ratio ${v}`).toBeLessThanOrEqual(3);
+  }
   // Page still works: reset restores the fit.
   await id(page, 'aid-reset').click();
   const s = await settings(page);
   expect(s.aid.left.gains[b]).toBeCloseTo((await nalr(s.ears.left))[b], 5);
+});
+
+test('TC-156 aid fit shows 11 vertical range sliders 0..50 step 1 with a value readout above each (T-030#AC-1)', async ({ page }) => {
+  await aidOn(page);
+  const s = await settings(page);
+  const fit = await nalr(s.ears.left);
+  for (let i = 0; i < 11; i++) {
+    const hz = BANDS[i];
+    const slider = gainBox(page, hz);
+    await expect(slider).toBeVisible();
+    await expect(slider).toHaveAttribute('type', 'range');
+    await expect(slider).toHaveAttribute('min', '0');
+    await expect(slider).toHaveAttribute('max', '50');
+    await expect(slider).toHaveAttribute('step', '1');
+    const readout = id(page, `aid-gain-value-${hz}`);
+    await expect(readout).toBeVisible();
+    await expect.poll(async () => (await readout.innerText()).trim()).toMatch(/^\d+(\.\d)?(\s*dB)?$/);
+    expect(parseFloat(await readout.innerText())).toBeCloseTo(fit[i], 0);
+    const rb = await readout.boundingBox();
+    const sb = await slider.boundingBox();
+    expect(rb.y + rb.height, `readout ${hz} above slider`).toBeLessThanOrEqual(sb.y + 1);
+    expect(sb.height, `slider ${hz} vertical`).toBeGreaterThan(sb.width);
+  }
+  // Readout follows a committed change.
+  await setGain(page, 2000, 33);
+  await expect(id(page, 'aid-gain-value-2000')).toContainText('33');
+  expect((await settings(page)).aid.left.gains[BANDS.indexOf(2000)]).toBe(33);
+});
+
+test('TC-157 compression select offers 1, 2, 3 for the selected ear and Reset restores the fit and ratio 1 (T-030#AC-2)', async ({ page }) => {
+  await aidOn(page);
+  const sel = id(page, 'aid-ratio');
+  expect(await sel.evaluate((el) => el.tagName)).toBe('SELECT');
+  expect(await sel.locator('option').evaluateAll((os) => os.map((o) => o.value))).toEqual(['1', '2', '3']);
+  for (const v of [2, 3, 1]) {
+    await setRatio(page, v);
+    const s = await settings(page);
+    expect(s.aid.left.ratio).toBe(v);
+    expect(s.aid.right.ratio, 'other ear untouched').toBe(1);
+  }
+  await setRatio(page, 3);
+  await setGain(page, 2000, 33);
+  await id(page, 'aid-reset').click();
+  const s = await settings(page);
+  expect(s.aid.left.ratio).toBe(1);
+  await expect(sel).toHaveValue('1');
+  expect((await nalr(s.ears.left)).map(Math.round)).toEqual(s.aid.left.gains.map(Math.round));
 });
 
 async function toggleFollows(page) {

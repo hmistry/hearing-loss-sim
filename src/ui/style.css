@@ -147,6 +147,11 @@ details .seg { margin-bottom: 12px; }
 .bands { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; margin-top: 8px; font-size: var(--t4); }
 .bands label { display: flex; flex-direction: column; gap: 2px; color: var(--mute); }
 .bands input { width: 100%; min-width: 44px; min-height: 44px; padding: 4px 8px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.eq { display: grid; grid-template-columns: repeat(11, minmax(44px, 1fr)); gap: 8px 0; margin-top: 8px; font-size: var(--t4); }
+.eq-col { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; color: var(--mute); }
+.eq-val { color: var(--ink); font-variant-numeric: tabular-nums; font-size: var(--t4); }
+.eq input { writing-mode: vertical-lr; direction: rtl; width: 44px; height: 110px; margin: 0; accent-color: var(--turq); }
+@media (max-width: 600px) { .eq { grid-template-columns: repeat(6, minmax(44px, 1fr)); } }
 .ratio { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: var(--t4); color: var(--mute); }
 .ratio select { min-height: 44px; padding: 4px 8px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
 .ratio input { width: 80px; min-height: 44px; padding: 4px 8px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; }

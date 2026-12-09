@@ -192,9 +192,9 @@ test('TC-100 TC-103 T-013#AC-1 T-013#AC-2 the page has the aid toggle, note, and
   for (const hz of BANDS) {
     const input = advanced.match(new RegExp(`<input[^>]*data-testid="aid-gain-${hz}"[^>]*>`))?.[0];
     assert.ok(input, `aid-gain-${hz}`);
-    assert.doesNotMatch(input, /type="number"/, 'text entry, so non-numeric input reaches the coded error');
+    assert.match(input, /type="range"/, 'sliders since T-030');
   }
-  assert.match(advanced, /<input[^>]*data-testid="aid-ratio"[^>]*>/);
+  assert.match(advanced, /<select[^>]*data-testid="aid-ratio"[^>]*>/);
   assert.match(advanced, /<button[^>]*data-testid="aid-reset"/);
   for (const text of [copy.aid.fit, copy.aid.fit_hint, copy.aid.compression, copy.aid.reset]) {
     assert.ok(advanced.includes(text), text);

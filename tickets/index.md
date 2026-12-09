@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T22:38:11Z
+Generated: 2026-12-09T22:44:52Z
 
 ## audio-input
 
@@ -36,7 +36,7 @@ Generated: 2026-12-09T22:38:11Z
 | T-012 | Implement NAL-R fit, compression and aided render | critical | M | done | T-010 |
 | T-013 | Add hearing aid controls | critical | M | done | T-012, T-011 |
 | T-022 | Apply hearing-aid copy review fixes | med | S | done | T-013 |
-| T-030 | Aid fit sliders and compression drop-down like mockup v5 | high | M | todo | T-025 |
+| T-030 | Aid fit sliders and compression drop-down like mockup v5 | high | M | done | T-025 |
 
 ## profiles
 
