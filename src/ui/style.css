@@ -57,5 +57,13 @@ summary.title { min-height: 44px; margin: -6px 0; cursor: pointer; list-style: n
 summary::-webkit-details-marker { display: none; }
 summary.title::after { content: "▾"; margin-left: auto; }
 details[open] > summary.title::after { content: "▴"; }
+.stage > .pill { margin-top: 8px; font-size: var(--t4); }
+.setup { width: min(420px, calc(100% - 24px)); margin: auto; color: var(--ink); }
+.setup::backdrop { background: var(--stage); opacity: .6; }
+.setup .vol input { accent-color: var(--turq); }
+.row { display: flex; gap: 8px; }
+.row button { flex: 1; padding: 6px 12px; background: var(--soft); border: 0; border-radius: 99px; }
+.row .go { background: var(--stage); color: var(--card); font-weight: 600; }
+.help { color: var(--mute); font-size: var(--t4); }
 .made { margin: 0; color: var(--mute); font-size: var(--t4); text-align: center; }
 @media (max-width: 420px) { .card { padding: 16px; } }

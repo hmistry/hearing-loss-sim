@@ -114,6 +114,8 @@ function direct({ seconds = 6, audio } = {}) {
     onError: (e) => errors.push(e),
   });
   controller.load(tone(seconds));
+  controller.openSetup();
+  controller.closeSetup(true);
   const play = async () => {
     controller.togglePlay();
     await tick();
@@ -160,6 +162,8 @@ function wired() {
     onError: (e) => errors.push(e),
   });
   controller.load(makeSample('voice'));
+  controller.openSetup();
+  controller.closeSetup(true);
   // Every worker is flushed, terminated ones too: a late answer must be harmless.
   const flush = async () => {
     for (const worker of workers) await worker.flush();
@@ -289,6 +293,8 @@ test('TC-052 T-004#AC-1 edge: the end of the clip resets the position and drops 
     settings: initialSettings(),
   });
   controller.load(tone(1));
+  controller.openSetup();
+  controller.closeSetup(true);
   controller.togglePlay();
   await tick();
   controller.setMode('original');

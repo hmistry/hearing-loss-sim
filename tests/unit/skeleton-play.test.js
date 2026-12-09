@@ -83,6 +83,8 @@ function setup({ worker = fakeWorker() } = {}) {
     render: renderer.render, player, settings: initialSettings(), onError: (e) => errors.push(e),
   });
   controller.load(makeSample('voice'));
+  controller.openSetup();
+  controller.closeSetup(true);
   const live = () => context.sources.filter((s) => s.started && !s.stopped);
   return { worker, context, controller, errors, live };
 }
@@ -229,6 +231,8 @@ test('TC-049 T-003#AC-2 edge: a failed switch stops the old audio', async () => 
     onError: (e) => errors.push(e),
   });
   controller.load(makeSample('voice'));
+  controller.openSetup();
+  controller.closeSetup(true);
   controller.togglePlay();
   await new Promise((resolve) => setImmediate(resolve));
   controller.setMode('original');

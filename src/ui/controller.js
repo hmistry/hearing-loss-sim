@@ -1,4 +1,6 @@
-// Decides what is played. The player only ever receives what render returned.
+// Decides what is played. The player only ever receives what render or setupSound returned.
+import { setupSound } from '../dsp/render.js';
+
 const MODES = ['original', 'loss'];
 const SCENES = [50, 65, 80];
 // A 5-minute render is over 100 MB, so only this many are kept.
@@ -19,6 +21,8 @@ export function createController({
   let latest = 0; // only the newest request may start audio
   let job = null; // the render being waited for: {key, result}
   let quietRender = false; // the render last given to the player is nearly silent
+  let ready = false; // sound setup was completed or skipped
+  let setup = null; // while sound setup is open: {thenPlay}
 
   // A render is only reused for the settings it was made with. The original depends on the scene alone.
   const keyOf = (wanted) => JSON.stringify([wanted, wanted === 'original' ? current.scene : current]);
@@ -73,7 +77,8 @@ export function createController({
     onChange();
   }
 
-  const active = () => job !== null || player.state().playing;
+  // A setup sound is not playback: it must not be paused, resumed or restarted as the program.
+  const active = () => job !== null || (!setup && player.state().playing);
 
   // Also what Cancel does: whatever is playing or being prepared ends.
   function stop() {
@@ -90,7 +95,40 @@ export function createController({
 
   function playback() {
     const state = player.state();
+    if (setup) return { playing: false, mode, position: 0, volume: state.volume };
     return { ...state, mode: state.playing ? state.mode : mode };
+  }
+
+  // Ends whatever is playing. thenPlay: Play opened it, so passing it starts the sound.
+  function openSetup(thenPlay = false) {
+    setup = { thenPlay };
+    stop();
+  }
+
+  function togglePlay() {
+    if (setup) return;
+    if (active()) {
+      pause();
+      return;
+    }
+    if (!source) return;
+    if (!ready) {
+      openSetup(true);
+      return;
+    }
+    player.unlock();
+    start();
+  }
+
+  // passed: completed or skipped, rather than dismissed.
+  function closeSetup(passed) {
+    if (!setup) return;
+    const { thenPlay } = setup;
+    setup = null;
+    player.stop();
+    if (passed === true) ready = true;
+    if (passed === true && thenPlay) togglePlay();
+    else onChange();
   }
 
   const getRendered = (name) => copyAudio(cache.get(keyOf(name))) ?? null;
@@ -103,20 +141,22 @@ export function createController({
     mode: () => mode,
     scene: () => current.scene,
     busy: () => job !== null,
-    quiet: () => quietRender && player.state().playing && player.state().mode !== 'original',
+    quiet: () => quietRender && playback().playing && playback().mode !== 'original',
+    togglePlay,
+    openSetup: () => openSetup(),
+    closeSetup,
+    setupOpen: () => setup !== null,
+    playSetupSound(name) {
+      const audio = setupSound(name);
+      if (!setup) return;
+      player.stop(); // from the start, not from where the last one was
+      player.play(audio, 'setup');
+      onChange();
+    },
     load(audio) {
       source = audio;
       cache.clear();
       stop();
-    },
-    togglePlay() {
-      if (active()) {
-        pause();
-        return;
-      }
-      if (!source) return;
-      player.unlock();
-      start();
     },
     setMode(next) {
       if (!MODES.includes(next)) throw new RangeError(`mode ${next}`);

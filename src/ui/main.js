@@ -13,7 +13,8 @@ const voice = find('sample-voice');
 const buttons = { original: find('mode-original'), loss: find('mode-processed') };
 const scenes = { 50: find('scene-soft'), 65: find('scene-normal'), 80: find('scene-loud') };
 const play = find('play');
-const volume = find('volume');
+const setup = find('setup');
+const volumes = [find('volume'), setup.querySelector('input')];
 const meter = find('meter');
 const busy = find('busy');
 const progress = busy.querySelector('progress');
@@ -56,6 +57,10 @@ function start() {
     busy.hidden = !controller.busy();
     if (busy.hidden) progress.removeAttribute('value');
     quietNote.hidden = !controller.quiet();
+    if (controller.setupOpen() !== setup.open) {
+      if (setup.open) setup.close();
+      else setup.showModal();
+    }
     if (!metering) animate();
   };
   controller = createController({
@@ -94,8 +99,33 @@ function start() {
   for (const [spl, button] of Object.entries(scenes)) {
     button.addEventListener('click', guarded(() => controller.setScene(Number(spl))));
   }
-  volume.value = String(controller.playback().volume);
-  volume.addEventListener('input', () => controller.setVolume(Number(volume.value)));
+  // The error line is behind the dialog: leave setup so that it can be read.
+  const inSetup = (action) => guarded(() => {
+    try {
+      action();
+    } catch (e) {
+      controller.closeSetup(false);
+      throw e;
+    }
+  });
+  find('setup-reopen').addEventListener('click', guarded(() => controller.openSetup()));
+  for (const [testid, sound] of [['check-left', 'left'], ['check-right', 'right'], ['reference', 'reference']]) {
+    find(testid).addEventListener('click', inSetup(() => controller.playSetupSound(sound)));
+  }
+  for (const testid of ['setup-skip', 'setup-done']) {
+    find(testid).addEventListener('click', guarded(() => controller.closeSetup(true)));
+  }
+  // Escape: dismissed, so nothing was passed. The event is queued, so setup may be open again by now.
+  setup.addEventListener('close', () => {
+    if (!setup.open) controller.closeSetup(false);
+  });
+  for (const volume of volumes) {
+    volume.value = String(controller.playback().volume);
+    volume.addEventListener('input', () => {
+      controller.setVolume(Number(volume.value));
+      for (const other of volumes) if (other !== volume) other.value = volume.value;
+    });
+  }
   loadVoice();
   Object.defineProperty(window, '__hearingSim', { value: controller.inspector() });
 }

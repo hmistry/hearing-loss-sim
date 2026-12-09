@@ -35,8 +35,9 @@ test('TC-133 T-018#AC-1 Advanced is a collapsed details; existing controls are i
   assert.doesNotMatch(details, /\sopen\b/);
   const ids = [...body.matchAll(/data-testid="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(ids, ['disclaimer', 'sample-voice', 'meter', 'play', 'mode-original',
-    'mode-processed', 'stop', 'volume', 'busy', 'cancel', 'quiet-note', 'error', 'advanced',
-    'scene-soft', 'scene-normal', 'scene-loud', 'made-note']);
+    'mode-processed', 'stop', 'volume', 'busy', 'cancel', 'quiet-note', 'error', 'setup-reopen',
+    'advanced', 'scene-soft', 'scene-normal', 'scene-loud', 'made-note', 'setup', 'check-left', 'check-right',
+    'reference', 'no-sound-help', 'setup-skip', 'setup-done']);
 });
 
 test('TC-134 T-018#AC-2 Latin woff2 fonts and licence texts are embedded; nothing external', () => {

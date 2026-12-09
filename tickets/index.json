@@ -10,11 +10,11 @@
   },
   "status": {
    "doing": 1,
-   "done": 4,
-   "todo": 13
+   "done": 5,
+   "todo": 12
   }
  },
- "generated": "2026-12-09T03:52:24Z",
+ "generated": "2026-12-09T04:04:14Z",
  "tickets": [
   {
    "depends_on": [],
@@ -58,7 +58,7 @@
    "id": "T-004",
    "path": "tickets/simulation/T-004.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "critical",
    "title": "Complete the player"
   },
@@ -70,7 +70,7 @@
    "id": "T-005",
    "path": "tickets/simulation/T-005.yaml",
    "size": "S",
-   "status": "todo",
+   "status": "doing",
    "tier": "critical",
    "title": "Add sound setup and safety notices"
   },

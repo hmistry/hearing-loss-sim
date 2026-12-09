@@ -11,6 +11,7 @@ export function layout(copy, icon) {
 <h2 class="title">${title(n, heading)}</h2>${content}
 </section>`;
   const button = (testid, text, attrs = '') => `<button type="button" data-testid="${testid}"${attrs}>${t(text)}</button>`;
+  const slider = (attrs = '') => `<label class="vol">${t(copy.play.volume)}<input type="range"${attrs} min="0" max="1" step="0.01" value="0.25" autocomplete="off"></label>`;
   const scenes = ['soft', 'normal', 'loud'].map((name) => button(`scene-${name}`, copy.scene[name])).join('');
 
   return `<h1>${t(copy.app.title)}</h1>
@@ -28,17 +29,28 @@ ${step(3, copy.steps.aid)}
 <button type="button" class="play" data-testid="play" aria-label="${t(copy.play.play)}">${icon('play', 32)}${icon('pause', 32)}</button>
 <div class="seg">${button('mode-original', copy.play.original)}${button('mode-processed', copy.play.loss)}</div>
 <div class="controls">${button('stop', copy.play.stop, ' class="pill"')}
-<label class="vol">${t(copy.play.volume)}<input type="range" data-testid="volume" min="0" max="1" step="0.01" value="0.25" autocomplete="off"></label></div>
+${slider(' data-testid="volume"')}</div>
 <div class="status">
 <div class="busy" data-testid="busy" hidden><span role="status">${t(copy.play.processing)}</span><progress max="1" aria-label="${t(copy.play.processing)}"></progress>${button('cancel', copy.play.cancel, ' class="pill"')}</div>
 <p data-testid="quiet-note" role="status" hidden>${t(copy.play.quiet)}</p>
 </div>
 <p class="error" data-testid="error" role="alert" hidden></p>
+${button('setup-reopen', copy.setup.reopen, ' class="pill"')}
 </section>
 <details class="card" data-testid="advanced">
 <summary class="title">${title(icon('sliders-horizontal', 16), copy.steps.advanced)}</summary>
 <h3 id="scene-label">${t(copy.scene.label)}</h3>
 <div class="seg" role="group" aria-labelledby="scene-label">${scenes}</div>
 </details>
-<p class="made" data-testid="made-note">${t(copy.app.made)}</p>`;
+<p class="made" data-testid="made-note">${t(copy.app.made)}</p>
+<dialog class="card setup" data-testid="setup" aria-labelledby="setup-title">
+<h2 class="title" id="setup-title">${t(copy.setup.title)}</h2>
+<p>${t(copy.setup.device)} ${t(copy.setup.headphones)}</p>
+<div class="row">${button('check-left', copy.setup.check_left)}${button('check-right', copy.setup.check_right)}</div>
+<p>${t(copy.setup.volume)}</p>
+<div class="row">${button('reference', copy.setup.reference)}</div>
+${slider()}
+<p class="help" data-testid="no-sound-help">${t(copy.setup.no_sound)}</p>
+<div class="row">${button('setup-skip', copy.setup.skip)}${button('setup-done', copy.setup.done, ' class="go"')}</div>
+</dialog>`;
 }

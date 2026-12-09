@@ -4,6 +4,8 @@ const SECONDS = 6;
 const SYLLABLE = 0.25;
 const PITCH = 120;
 const PEAK = 0.5;
+const TONE_HZ = 1000;
+const TONE_PEAK = Math.SQRT2 * 10 ** (-35 / 20); // -35 dBFS RMS, the level of the reference voice
 // F1, F2, F3 in Hz of ah, ee, oo, eh, oh.
 const VOWELS = [[730, 1090, 2440], [270, 2290, 3010], [300, 870, 2240], [530, 1840, 2480], [570, 840, 2410]];
 const FORMANT_WIDTHS = [90, 110, 170];
@@ -79,4 +81,12 @@ export function makeSample(name) {
   if (name !== 'voice') throw new RangeError(`sample ${name}`);
   const left = voice();
   return { left, right: left.slice(), sampleRate: FS };
+}
+
+// The left or right check of sound setup: 1 s of tone in that ear, nothing in the other.
+export function checkTone(ear) {
+  if (ear !== 'left' && ear !== 'right') throw new RangeError(`ear ${ear}`);
+  const audio = { left: new Float32Array(FS), right: new Float32Array(FS), sampleRate: FS };
+  for (let i = 0; i < FS; i++) audio[ear][i] = TONE_PEAK * Math.sin((2 * Math.PI * TONE_HZ * i) / FS);
+  return audio;
 }
