@@ -106,3 +106,9 @@ details[open] > summary.title::after { content: "▴"; }
 .legend .r { color: var(--right); }
 .legend .l { color: var(--left); }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+details .seg { margin-bottom: 12px; }
+.link { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.link input { flex: none; width: 44px; height: 44px; margin: 0; accent-color: var(--turq); }
+.bands { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; margin-top: 8px; font-size: var(--t4); }
+.bands label { display: flex; flex-direction: column; gap: 2px; color: var(--mute); }
+.bands input { width: 100%; min-width: 44px; min-height: 44px; padding: 4px 8px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; }

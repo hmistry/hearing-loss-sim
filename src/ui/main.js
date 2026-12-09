@@ -1,12 +1,13 @@
 // Page entry. __COPY__ (docs/copy.yaml) and __WORKER__ (worker script) are filled in by scripts/build.mjs.
 import { makeSample } from '../dsp/samples.js';
-import { initialSettings } from '../core/state.js';
+import { initialSettings, exceedsCap } from '../core/state.js';
 import { describeSource, loadAudioFile } from '../core/source.js';
 import { startRecording, stopOnPageHide } from '../core/recorder.js';
 import { LOSS_SHARE } from '../dsp/render.js';
 import { createRenderer } from './renderer.js';
 import { createPlayer } from './player.js';
 import { createController, errorCode } from './controller.js';
+import { BANDS } from '../dsp/constants.js';
 import { buildPicture } from './picture.js';
 
 const copy = __COPY__;
@@ -30,6 +31,10 @@ const advanced = find('advanced');
 const views = { speech: find('view-speech'), every: find('view-every') };
 const heardCount = find('heard-count');
 const chart = document.querySelector('[data-chart]');
+const ears = { left: find('ear-left'), right: find('ear-right') };
+const linkEars = find('link-ears');
+const capNote = find('cap-note');
+const bandInputs = BANDS.map((hz) => find(`band-${hz}`));
 const soundList = document.querySelector('[data-list]');
 const lingNote = document.querySelector('[data-ling]');
 const STEPS = ['normal', 'mild', 'moderate', 'severe'];
@@ -109,6 +114,16 @@ function start() {
     lingNote.textContent = picture.ling;
     lingNote.hidden = !picture.ling;
   };
+  // The number entries show the selected ear. A field being typed in keeps its text until it is committed.
+  let selectedEar = 'left';
+  const drawAudiogram = (settings) => {
+    for (const [name, button] of Object.entries(ears)) button.setAttribute('aria-pressed', String(name === selectedEar));
+    linkEars.checked = settings.linkEars;
+    bandInputs.forEach((input, i) => {
+      if (input !== document.activeElement) input.value = String(settings.ears[selectedEar][i]);
+    });
+    capNote.hidden = !exceedsCap(settings);
+  };
   const update = () => {
     drawPicture();
     const { playing, mode } = controller.playback();
@@ -128,6 +143,7 @@ function start() {
     if (step >= 0) severity.value = String(step);
     profileName.textContent = copy.profile[`${profile}_name`];
     profileDesc.textContent = copy.profile[`${profile}_desc`];
+    drawAudiogram(controller.settings());
     now.textContent = playing ? nowPlaying[mode] : '';
     busy.hidden = !controller.busy();
     if (busy.hidden) progress.removeAttribute('value');
@@ -355,6 +371,25 @@ function start() {
     });
   }
   window.addEventListener('resize', drawPicture);
+  for (const [name, button] of Object.entries(ears)) {
+    button.addEventListener('click', () => {
+      selectedEar = name;
+      drawAudiogram(controller.settings());
+    });
+  }
+  linkEars.addEventListener('change', guarded(() => controller.setLinkEars(linkEars.checked)));
+  // A rejected entry says why and puts the stored value back.
+  bandInputs.forEach((input, i) => {
+    input.addEventListener('change', () => {
+      error.hidden = true;
+      try {
+        controller.setThreshold(selectedEar, i, input.value);
+      } catch (e) {
+        fail(codeOf(e));
+      }
+      input.value = String(controller.settings().ears[selectedEar][i]);
+    });
+  });
   for (const name of ['age', 'noise']) kinds[name].addEventListener('click', guarded(() => controller.selectProfile(name)));
   kinds.overall.addEventListener('click', guarded(() => controller.selectProfile(STEPS[Number(severity.value)])));
   kinds.custom.addEventListener('click', guarded(() => {

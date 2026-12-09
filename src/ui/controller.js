@@ -1,6 +1,6 @@
 // Decides what is played. The player only ever receives what render or setupSound returned.
 import { setupSound } from '../dsp/render.js';
-import { selectProfile } from '../core/state.js';
+import { selectProfile, setThreshold, setLinkEars } from '../core/state.js';
 
 const MODES = ['original', 'loss'];
 const SCENES = [50, 65, 80];
@@ -133,6 +133,13 @@ export function createController({
     else onChange();
   }
 
+  // Settings are replaced, never changed in place. Playing carries on from where it is, unless the change is silent.
+  function change(next, audible = true) {
+    current = next;
+    if (audible && active()) start();
+    else onChange();
+  }
+
   const getRendered = (name) => copyAudio(cache.get(keyOf(name))) ?? null;
 
   return {
@@ -186,10 +193,14 @@ export function createController({
     },
     // Both ears take the profile; what is playing carries on from where it is, with the new sound.
     selectProfile(id) {
-      current = selectProfile(current, id);
-      const resume = active();
-      if (resume) start();
-      else onChange();
+      change(selectProfile(current, id));
+    },
+    // An audiogram edit: a bad entry throws and leaves the settings, and the sound, as they were.
+    setThreshold(ear, bandIndex, value) {
+      change(setThreshold(current, ear, bandIndex, value));
+    },
+    setLinkEars(linked) {
+      change(setLinkEars(current, linked), false);
     },
     setVolume(next) {
       player.setVolume(next);

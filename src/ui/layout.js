@@ -1,3 +1,5 @@
+import { BANDS } from '../dsp/constants.js';
+
 // The static page body (FR-12), filled in at build time. main.js finds its controls by data-testid.
 export const escapeHtml = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
@@ -33,6 +35,8 @@ export function layout(copy, icon) {
 <p class="hint" data-ling></p>
 <div class="sr" data-list></div>
 </div>`;
+  const bandInputs = BANDS.map((hz) => `<label>${hz < 1000 ? hz : `${hz / 1000}k`}<input type="text" data-testid="band-${hz}" data-hz="${hz}" autocomplete="off" spellcheck="false"></label>`);
+  const bands = bandInputs.join('');
   const scenes = ['soft', 'normal', 'loud'].map((name) => button(`scene-${name}`, copy.scene[name])).join('');
 
   return `<h1>${t(copy.app.title)}</h1>
@@ -65,6 +69,12 @@ ${button('setup-reopen', copy.setup.reopen, ' class="pill"')}
 <summary class="title">${title(icon('sliders-horizontal', 16), copy.steps.advanced)}</summary>
 <h3 id="scene-label">${t(copy.scene.label)}</h3>
 <div class="seg" role="group" aria-labelledby="scene-label">${scenes}</div>
+<h3 id="audiogram-title">${t(copy.audiogram.title)}</h3>
+<p class="hint">${t(copy.audiogram.scene_hint)}</p>
+<div class="seg" role="group" aria-labelledby="audiogram-title">${button('ear-left', copy.audiogram.left)}${button('ear-right', copy.audiogram.right)}</div>
+<label class="link"><input type="checkbox" data-testid="link-ears" checked>${t(copy.audiogram.link)}</label>
+<div class="bands" role="group" aria-labelledby="audiogram-title">${bands}</div>
+<p class="hint" data-testid="cap-note" role="status" hidden>${t(copy.audiogram.capped)}</p>
 </details>
 <p class="made" data-testid="made-note">${t(copy.app.made)}</p>
 <dialog class="card setup" data-testid="setup" aria-labelledby="setup-title">

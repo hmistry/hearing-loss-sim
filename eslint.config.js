@@ -7,7 +7,7 @@ const browser = readonly([
   'AudioContext', 'Blob', 'MediaRecorder', 'OfflineAudioContext', 'URL', 'Worker', 'console', 'document',
   'navigator', 'performance', 'self', 'setInterval', 'setTimeout', 'clearInterval', 'clearTimeout',
   'requestAnimationFrame', 'cancelAnimationFrame', 'structuredClone', 'window',
-  'atob', 'DataTransfer', 'File', 'DOMException',
+  'atob', 'DataTransfer', 'File', 'DOMException', 'getComputedStyle',
 ]);
 // Filled in by scripts/build.mjs.
 const injected = readonly(['__COPY__', '__WORKER__', '__ICONS__']);

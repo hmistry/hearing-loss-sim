@@ -25,6 +25,35 @@ export function selectProfile(settings, id) {
   return { ...settings, profile: id, ears: pair({ left: PRESETS[id], right: PRESETS[id] }), custom };
 }
 
+export const MIN_THRESHOLD = -10;
+export const MAX_THRESHOLD = 120;
+export const CAP = 90; // the simulation treats anything above this as this
+
+// Digits only, with an optional sign and decimals: no hex, exponent, blank or boolean.
+function parseThreshold(value) {
+  const text = typeof value === 'string' ? value.trim() : value;
+  const number = typeof text === 'string' && /^[+-]?\d+(\.\d+)?$/.test(text) ? Number(text) : text;
+  if (typeof number !== 'number' || !(number >= MIN_THRESHOLD && number <= MAX_THRESHOLD)) throw new RangeError('value_range');
+  return Math.round(number / 5) * 5 + 0; // + 0: never -0
+}
+
+// The range applies to what was entered, then it is rounded to 5. The edit becomes the stored Custom audiogram.
+export function setThreshold(settings, ear, bandIndex, value) {
+  if (ear !== 'left' && ear !== 'right') throw new RangeError(`ear ${ear}`);
+  if (!Number.isInteger(bandIndex) || bandIndex < 0 || bandIndex >= BANDS.length) throw new RangeError(`band ${bandIndex}`);
+  const rounded = parseThreshold(value);
+  const ears = { left: [...settings.ears.left], right: [...settings.ears.right] };
+  for (const side of settings.linkEars ? ['left', 'right'] : [ear]) ears[side][bandIndex] = rounded;
+  return { ...settings, profile: 'custom', ears, custom: { left: [...ears.left], right: [...ears.right] } };
+}
+
+export function setLinkEars(settings, linked) {
+  if (typeof linked !== 'boolean') throw new RangeError(`link ${linked}`);
+  return { ...settings, linkEars: linked };
+}
+
+export const exceedsCap = (settings) => [...settings.ears.left, ...settings.ears.right].some((value) => value > CAP);
+
 export const MAX_CLIP_SECONDS = 300;
 
 export function checkClip(durationSeconds) {

@@ -10,11 +10,12 @@
   },
   "status": {
    "blocked": 1,
+   "doing": 1,
    "done": 13,
-   "todo": 6
+   "todo": 5
   }
  },
- "generated": "2026-12-09T06:20:32Z",
+ "generated": "2026-12-09T06:23:35Z",
  "tickets": [
   {
    "depends_on": [],
@@ -130,7 +131,7 @@
    "id": "T-010",
    "path": "tickets/audiogram/T-010.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "high",
    "title": "Add audiogram number entry in Advanced"
   },
