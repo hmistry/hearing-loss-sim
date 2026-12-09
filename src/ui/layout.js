@@ -12,6 +12,9 @@ export function layout(copy, icon) {
 </section>`;
   const button = (testid, text, attrs = '') => `<button type="button" data-testid="${testid}"${attrs}>${t(text)}</button>`;
   const slider = (attrs = '') => `<label class="vol">${t(copy.play.volume)}<input type="range"${attrs} min="0" max="1" step="0.01" value="0.25" autocomplete="off"></label>`;
+  const tiles = [['voice', 'audio-lines'], ['noise', 'audio-waveform'], ['sweep', 'activity']]
+    .map(([name, glyph]) => `<button type="button" data-testid="sample-${name}">${icon(glyph, 26)}${t(copy.input[name])}</button>`)
+    .join('');
   const scenes = ['soft', 'normal', 'loud'].map((name) => button(`scene-${name}`, copy.scene[name])).join('');
 
   return `<h1>${t(copy.app.title)}</h1>
@@ -20,7 +23,8 @@ export function layout(copy, icon) {
 <p class="disclaimer" data-testid="disclaimer">${t(copy.app.disclaimer)}</p>
 ${step(1, copy.steps.hearing)}
 ${step(2, copy.steps.sound, `
-<div class="tiles"><button type="button" data-testid="sample-voice">${icon('audio-lines', 26)}${t(copy.input.voice)}</button></div>`)}
+<div class="tiles">${tiles}</div>
+<p class="source" data-testid="source-info" role="status"></p>`)}
 ${step(3, copy.steps.aid)}
 <section class="card stage">
 <h2 class="title">${title(icon('ear', 16), copy.steps.listen)}</h2>

@@ -6,3 +6,4 @@
 {"id":"D-006","ts":"2026-12-09T01:48","feature":"N/A","step":"prd","tier":"high","tags":[],"decision":"PRD/spec v2 from mockups/v5: sound picture FR-13, new layout, link ears replaces copy, colors 18","why":"user design review"}
 {"id":"D-007","ts":"2026-12-09T03:27","feature":"N/A","step":"build","tier":"critical","tags":["T-002","spec"],"decision":"limiter gain is linked across ears","why":"user choice: keeps left/right balance true"}
 {"id":"D-008","ts":"2026-12-09T04:29","feature":"N/A","step":"feature","tier":"high","tags":["T-019","spec"],"decision":"setup Skip always resets volume to 0.25","why":"user choice at simulation gate"}
+{"id":"D-009","ts":"2026-12-09T04:40","feature":"N/A","step":"usage","tier":"low","tags":[],"decision":"soft_stop_pct 50->70","why":"user: run next feature up to 70% of 5h"}

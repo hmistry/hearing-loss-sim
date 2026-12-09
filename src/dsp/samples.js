@@ -11,6 +11,11 @@ const VOWELS = [[730, 1090, 2440], [270, 2290, 3010], [300, 870, 2240], [530, 18
 const FORMANT_WIDTHS = [90, 110, 170];
 const FORMANT_LEVELS = [1, 0.5, 0.25];
 const BURSTS = [3500, 5000, 6500]; // t, sh and s-like noise
+const NOISE_SNR = 5; // dB, voice over the background noise
+const NOISE_SEED = 2;
+const SWEEP_LOW = 100;
+const SWEEP_HIGH = 8000;
+const SWEEP_FADE = 0.05; // s
 
 function random(seed) {
   let s = seed;
@@ -77,9 +82,44 @@ function voice() {
   return out.map((v) => (v * PEAK) / peak);
 }
 
+// Speech-shaped background: white noise through two low-pass stages, scaled to sit SNR dB below the voice.
+function voiceInNoise() {
+  const speech = voice();
+  const noise = random(NOISE_SEED);
+  const hiss = new Float32Array(speech.length);
+  let a = 0;
+  let b = 0;
+  for (let i = 0; i < hiss.length; i++) {
+    a += 0.1 * (noise() - a);
+    b += 0.2 * (a - b);
+    hiss[i] = b;
+  }
+  const rms = (x) => Math.sqrt(x.reduce((sum, v) => sum + v * v, 0) / x.length);
+  const gain = rms(speech) / 10 ** (NOISE_SNR / 20) / rms(hiss);
+  const mix = speech.map((v, i) => v + gain * hiss[i]);
+  const peak = mix.reduce((max, v) => Math.max(max, Math.abs(v)), 0);
+  return mix.map((v) => (v * PEAK) / peak);
+}
+
+// A tone rising from SWEEP_LOW to SWEEP_HIGH on a log scale.
+function sweep() {
+  const n = SECONDS * FS;
+  const out = new Float32Array(n);
+  const rate = Math.log(SWEEP_HIGH / SWEEP_LOW);
+  for (let i = 0; i < n; i++) {
+    const t = i / FS;
+    const phase = (2 * Math.PI * SWEEP_LOW * SECONDS * (Math.exp((rate * t) / SECONDS) - 1)) / rate;
+    const fade = Math.min(1, t / SWEEP_FADE, (SECONDS - t) / SWEEP_FADE);
+    out[i] = PEAK * fade * Math.sin(phase);
+  }
+  return out;
+}
+
+const SAMPLES = { voice, noise: voiceInNoise, sweep };
+
 export function makeSample(name) {
-  if (name !== 'voice') throw new RangeError(`sample ${name}`);
-  const left = voice();
+  if (!Object.hasOwn(SAMPLES, name)) throw new RangeError(`sample ${name}`);
+  const left = SAMPLES[name]();
   return { left, right: left.slice(), sampleRate: FS };
 }
 

@@ -17,7 +17,7 @@ commands:
   - node --test "tests/unit/**/*.test.js"
 usage:
   window: five_hour            # five_hour | seven_day
-  soft_stop_pct: 50
+  soft_stop_pct: 70
   hard_stop_pct: 85
   source: statusline           # statusline | claude-plan-usage | tickets_per_session
   tickets_per_session: 4

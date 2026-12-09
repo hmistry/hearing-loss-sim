@@ -9,11 +9,12 @@
    "simulation": 7
   },
   "status": {
+   "doing": 1,
    "done": 7,
-   "todo": 12
+   "todo": 11
   }
  },
- "generated": "2026-12-09T04:32:59Z",
+ "generated": "2026-12-09T04:41:32Z",
  "tickets": [
   {
    "depends_on": [],
@@ -93,7 +94,7 @@
    "id": "T-007",
    "path": "tickets/audio-input/T-007.yaml",
    "size": "S",
-   "status": "todo",
+   "status": "doing",
    "tier": "high",
    "title": "Add noise and sweep samples"
   },

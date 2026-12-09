@@ -1,6 +1,7 @@
 // Page entry. __COPY__ (docs/copy.yaml) and __WORKER__ (worker script) are filled in by scripts/build.mjs.
 import { makeSample } from '../dsp/samples.js';
 import { initialSettings } from '../core/state.js';
+import { describeSource } from '../core/source.js';
 import { LOSS_SHARE } from '../dsp/render.js';
 import { createRenderer } from './renderer.js';
 import { createPlayer } from './player.js';
@@ -9,7 +10,8 @@ import { createController, errorCode } from './controller.js';
 const copy = __COPY__;
 
 const find = (testid) => document.querySelector(`[data-testid="${testid}"]`);
-const voice = find('sample-voice');
+const tiles = Object.fromEntries(['voice', 'noise', 'sweep'].map((name) => [name, find(`sample-${name}`)]));
+const sourceInfo = find('source-info');
 const buttons = { original: find('mode-original'), loss: find('mode-processed') };
 const scenes = { 50: find('scene-soft'), 65: find('scene-normal'), 80: find('scene-loud') };
 const play = find('play');
@@ -85,8 +87,13 @@ function start() {
       fail(errorCode(e));
     }
   };
-  const loadVoice = () => controller.load(makeSample('voice'));
-  voice.addEventListener('click', guarded(loadVoice));
+  const loadSample = (name) => {
+    const audio = makeSample(name);
+    controller.load(audio);
+    sourceInfo.textContent = describeSource(copy.input[name], audio.left.length / audio.sampleRate);
+    for (const [tile, button] of Object.entries(tiles)) button.setAttribute('aria-pressed', String(tile === name));
+  };
+  for (const [name, button] of Object.entries(tiles)) button.addEventListener('click', guarded(() => loadSample(name)));
   play.addEventListener('click', guarded(() => controller.togglePlay()));
   find('stop').addEventListener('click', guarded(() => controller.stop()));
   find('cancel').addEventListener('click', guarded(() => {
@@ -128,7 +135,7 @@ function start() {
       for (const other of volumes) if (other !== volume) other.value = volume.value;
     });
   }
-  loadVoice();
+  loadSample('voice');
   Object.defineProperty(window, '__hearingSim', { value: controller.inspector() });
 }
 

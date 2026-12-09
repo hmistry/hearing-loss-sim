@@ -67,3 +67,5 @@ details[open] > summary.title::after { content: "▴"; }
 .help { color: var(--mute); font-size: var(--t4); }
 .made { margin: 0; color: var(--mute); font-size: var(--t4); text-align: center; }
 @media (max-width: 420px) { .card { padding: 16px; } }
+.tiles button[aria-pressed="true"] { border-color: var(--turq); color: var(--stage); font-weight: 600; }
+.source { min-height: 24px; margin: 8px 0 0; color: var(--mute); font-size: var(--t4); }
