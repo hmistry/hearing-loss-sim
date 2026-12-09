@@ -13,6 +13,9 @@ const refit = (settings) => ({
   },
 });
 
+// Tinnitus defaults: shared by the initial settings and Reset.
+export const TINNITUS_DEFAULTS = { freq: 4000, levelDb: -45, ear: 'both' };
+
 export function initialSettings() {
   return {
     profile: 'age',
@@ -21,7 +24,7 @@ export function initialSettings() {
     custom: null,
     scene: 65,
     aid: { enabled: false, left: fitted(PRESETS.age), right: fitted(PRESETS.age) },
-    tinnitus: { enabled: false, freq: 4000, levelDb: -45, ear: 'both' },
+    tinnitus: { enabled: false, ...TINNITUS_DEFAULTS },
   };
 }
 
@@ -109,6 +112,9 @@ export function setTinnitusEnabled(settings, enabled) {
 }
 
 // Numbers outside the range are clamped to it; what is not a number is rejected.
+// Back to the default pitch, level and ear; tinnitus stays on or off as it was.
+export const resetTinnitus = (settings) => setTinnitus(settings, TINNITUS_DEFAULTS);
+
 export const setTinnitusFreq = (settings, value) =>
   setTinnitus(settings, { freq: Math.max(TINNITUS_MIN_HZ, Math.min(TINNITUS_MAX_HZ, parseNumber(value, -Infinity, Infinity, 'tinnitus_value'))) });
 

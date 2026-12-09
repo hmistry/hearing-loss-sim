@@ -609,6 +609,7 @@ function start() {
     for (const end of ['pointerup', 'pointercancel']) slider.input.addEventListener(end, () => setTimeout(() => sliding.delete(key), 0));
   }
   find('aid-reset').addEventListener('click', guarded(() => controller.resetAid()));
+  find('tinnitus-reset').addEventListener('click', guarded(() => controller.resetTinnitus()));
   for (const name of ['age', 'noise']) kinds[name].addEventListener('click', guarded(() => controller.selectProfile(name)));
   kinds.overall.addEventListener('click', guarded(() => controller.selectProfile(STEPS[Number(severity.value)])));
   kinds.custom.addEventListener('click', guarded(() => {

@@ -162,6 +162,7 @@ extras:
   ear_left: "Left"
   ear_right: "Right"
   ear_both: "Both ears"
+  reset: "Reset ringing to default"
 errors:
   generic: "Something went wrong. Try again, or reload the page."
   file_read: "That file could not be read. It may be damaged or in another format. Try a WAV, MP3 or M4A file."

@@ -5,8 +5,8 @@ tier: med
 size: S
 depends_on:
 - T-034
-status: todo
-note: ''
+status: done
+note: "Tinnitus Reset built; extras unlocked (D-035) for lint fix and relocked; node 358, extras chromium+webkit 12 pass"
 fr:
 - FR-11
 spec_ref: "prod_spec.md FR-11 AC-1"

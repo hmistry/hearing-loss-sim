@@ -221,3 +221,28 @@ test('TC-123 edge: unticking hides the controls again; closed Advanced hides the
   await id(page, 'advanced').locator(':scope > summary').click();
   await expect(id(page, 'tinnitus-pitch')).toBeHidden();
 });
+
+test('TC-168 tinnitus Reset restores pitch, level and ear, keeps tinnitus on; hidden when off; after the ear pills', async ({ page }) => {
+  await tinnitusOn(page);
+  const reset = id(page, 'tinnitus-reset');
+  await expect(reset).toBeVisible();
+  const afterEar = await page.evaluate(() => {
+    const q = (t) => document.querySelector(`[data-testid="${t}"]`);
+    return !!(q('tinnitus-ear').compareDocumentPosition(q('tinnitus-reset')) & 4); // 4 = DOCUMENT_POSITION_FOLLOWING
+  });
+  expect(afterEar).toBe(true);
+  await slide(page, 'tinnitus-pitch', 7300);
+  await slide(page, 'tinnitus-level', -30);
+  await pickEar(page, 'left');
+  await expect.poll(async () => (await settings(page)).tinnitus).toMatchObject({ freq: 7300, levelDb: -30, ear: 'left' });
+  await reset.click();
+  await expect(id(page, 'tinnitus-pitch')).toHaveValue('4000');
+  await expect(id(page, 'tinnitus-pitch-value')).toHaveText('4000 Hz');
+  await expect(id(page, 'tinnitus-level')).toHaveValue('-45');
+  await expect(id(page, 'tinnitus-level-value')).toHaveText('-45 dB');
+  await expect(id(page, 'tinnitus-ear-both')).toHaveAttribute('aria-pressed', 'true');
+  await expect(id(page, 'tinnitus')).toBeChecked();
+  await expect.poll(async () => (await settings(page)).tinnitus).toMatchObject({ enabled: true, freq: 4000, levelDb: -45, ear: 'both' });
+  await id(page, 'tinnitus').uncheck();
+  await expect(reset).toBeHidden();
+});

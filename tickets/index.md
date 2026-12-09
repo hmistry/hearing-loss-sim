@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T23:29:13Z
+Generated: 2026-12-09T23:42:46Z
 
 ## audio-input
 
@@ -29,7 +29,7 @@ Generated: 2026-12-09T23:29:13Z
 | T-023 | Apply extras copy review fixes | med | S | done | T-015 |
 | T-026 | Export original, 3 s gap and simulated sound | med | S | done | T-014 |
 | T-034 | Tinnitus sliders and ear selector like mockup v5 | high | M | done | T-031 |
-| T-035 | Tinnitus reset button | med | S | todo | T-034 |
+| T-035 | Tinnitus reset button | med | S | done | T-034 |
 
 ## hearing-aid
 

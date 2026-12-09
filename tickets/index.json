@@ -9,11 +9,10 @@
    "simulation": 11
   },
   "status": {
-   "done": 34,
-   "todo": 1
+   "done": 35
   }
  },
- "generated": "2026-12-09T23:29:13Z",
+ "generated": "2026-12-09T23:42:46Z",
  "tickets": [
   {
    "depends_on": [],
@@ -430,7 +429,7 @@
    "id": "T-035",
    "path": "tickets/extras/T-035.yaml",
    "size": "S",
-   "status": "todo",
+   "status": "done",
    "tier": "med",
    "title": "Tinnitus reset button"
   }

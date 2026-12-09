@@ -101,6 +101,7 @@ ${button('aid-reset', copy.aid.reset, ' class="pill reset"')}
 <label class="vol"><span>${t(copy.extras.pitch)}</span><span class="rv" data-testid="tinnitus-pitch-value"></span><input type="range" data-testid="tinnitus-pitch" min="1000" max="10000" step="100" value="4000" autocomplete="off"></label>
 <label class="vol"><span>${t(copy.extras.level)}</span><span class="rv" data-testid="tinnitus-level-value"></span><input type="range" data-testid="tinnitus-level" min="-60" max="-20" step="1" value="-45" autocomplete="off"></label>
 <div class="seg" role="group" aria-label="${t(copy.extras.ear)}" data-testid="tinnitus-ear">${['left', 'right', 'both'].map((ear) => button(`tinnitus-ear-${ear}`, copy.extras[`ear_${ear}`])).join('')}</div>
+${button('tinnitus-reset', copy.extras.reset, ' class="pill reset"')}
 </div>
 </details>
 <footer>

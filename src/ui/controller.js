@@ -3,7 +3,7 @@ import { setupSound } from '../dsp/render.js';
 import { joinWithGap } from '../core/wav.js';
 import {
   selectProfile, setThreshold, setLinkEars, setAidEnabled, setAidGain, setAidRatio, resetAid,
-  setTinnitusEnabled, setTinnitusFreq, setTinnitusLevel, setTinnitusEar,
+  setTinnitusEnabled, setTinnitusFreq, setTinnitusLevel, setTinnitusEar, resetTinnitus,
 } from '../core/state.js';
 
 const MODES = ['original', 'loss'];
@@ -281,6 +281,9 @@ export function createController({
     },
     setTinnitusEar(ear) {
       change(setTinnitusEar(current, ear), mode !== 'original');
+    },
+    resetTinnitus() {
+      change(resetTinnitus(current), mode !== 'original');
     },
     setVolume(next) {
       player.setVolume(next);

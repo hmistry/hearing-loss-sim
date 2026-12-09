@@ -32,3 +32,4 @@
 {"id":"D-032","ts":"2026-12-09T22:23","feature":"N/A","step":"prd","tier":"high","tags":["spec"],"decision":"PRD: Listen layout, file/record panels, aid sliders+select (Reset kept), audiogram order; tickets T-028..T-031","why":"user review of cards vs mockup v5; spec edits approved"}
 {"id":"D-033","ts":"2026-12-09T23:09","feature":"N/A","step":"prd","tier":"high","tags":["spec"],"decision":"PRD: whole-dB aid fit, compression pills, aligned Overall labels, tinnitus sliders","why":"User review vs mockup v5"}
 {"id":"D-034","ts":"2026-12-09T23:28","feature":"N/A","step":"prd","tier":"med","tags":["spec"],"decision":"FR-11: tinnitus Reset button under ear selector (T-035)","why":"User request"}
+{"id":"D-035","ts":"2026-12-09T23:37","feature":"N/A","step":"build","tier":"med","tags":["lock"],"decision":"Unlocked tests/acceptance/extras for lint fix (T-035)","why":"User approved"}
