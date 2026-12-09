@@ -28,6 +28,7 @@ export function createController({
   let quietRender = false; // the render last given to the player is nearly silent
   let ready = false; // sound setup was completed or skipped
   let setup = null; // while sound setup is open: {thenPlay}
+  let exporting = false; // an export render is in flight; it is not tracked as job
 
   // A render is only reused for the settings it was made with. The original depends on the scene alone.
   // The second mode plays with the aid when it is on.
@@ -149,11 +150,43 @@ export function createController({
 
   const getRendered = (name) => copyAudio(cache.get(keyOf(name))) ?? null;
 
+  // The render of the selected mode, for download. Volume is not part of it; setup does not gate it.
+  // Shares the one render worker with playback: a playback render in flight is waited for, not cancelled,
+  // and the export then uses its output or renders again. A second Export while one runs does nothing.
+  // A render cancelled by a Play or setting change makes the export return null rather than an error.
+  async function exportAudio() {
+    if (!source || exporting) return null;
+    exporting = true;
+    try {
+      for (;;) {
+        const from = source;
+        const wanted = rendering();
+        const key = keyOf(wanted);
+        const cached = cache.get(key);
+        if (cached) return copyAudio(cached);
+        if (job) {
+          await job.result.catch(() => {});
+          continue;
+        }
+        const audio = await render(from, current, wanted, () => {});
+        // Kept for playback and for the next download; skipped if the source changed meanwhile.
+        if (from === source) remember(key, audio);
+        return copyAudio(audio);
+      }
+    } catch (error) {
+      if (error?.message === 'cancelled') return null;
+      throw error;
+    } finally {
+      exporting = false;
+    }
+  }
+
   return {
     playback,
     stop,
     active,
     rendered: getRendered,
+    exportAudio,
     mode: () => mode,
     scene: () => current.scene,
     profile: () => current.profile,

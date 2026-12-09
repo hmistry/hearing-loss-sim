@@ -11,11 +11,10 @@
   "status": {
    "blocked": 3,
    "doing": 1,
-   "done": 17,
-   "todo": 1
+   "done": 18
   }
  },
- "generated": "2026-12-09T06:58:26Z",
+ "generated": "2026-12-09T07:19:06Z",
  "tickets": [
   {
    "depends_on": [],
@@ -180,7 +179,7 @@
    "id": "T-014",
    "path": "tickets/extras/T-014.yaml",
    "size": "S",
-   "status": "todo",
+   "status": "doing",
    "tier": "med",
    "title": "Export WAV"
   },
@@ -192,7 +191,7 @@
    "id": "T-015",
    "path": "tickets/extras/T-015.yaml",
    "size": "S",
-   "status": "doing",
+   "status": "done",
    "tier": "critical",
    "title": "Add tinnitus simulation"
   },

@@ -5,8 +5,8 @@ tier: critical
 size: S
 depends_on:
 - T-013
-status: doing
-note: ''
+status: done
+note: "Nice: no ramp-out at natural end (spec: no fade); TC-029 needs T-014"
 fr:
 - FR-11
 spec_ref: "tech_spec.md \xA73 safety.js"

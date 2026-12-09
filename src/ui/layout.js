@@ -60,7 +60,7 @@ ${step(3, copy.steps.aid, `
 <div class="meter" data-testid="meter" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
 <button type="button" class="play" data-testid="play" aria-label="${t(copy.play.play)}">${icon('play', 32)}${icon('pause', 32)}</button>
 <div class="seg">${button('mode-original', copy.play.original)}${button('mode-processed', copy.play.loss)}</div>
-<div class="controls">${button('stop', copy.play.stop, ' class="pill"')}
+<div class="controls">${button('stop', copy.play.stop, ' class="pill"')}${button('export', copy.extras.export, ' class="pill"')}
 ${slider(' data-testid="volume"')}</div>
 <div class="status">
 <div class="busy" data-testid="busy" hidden><span role="status">${t(copy.play.processing)}</span><progress max="1" aria-label="${t(copy.play.processing)}"></progress>${button('cancel', copy.play.cancel, ' class="pill"')}</div>

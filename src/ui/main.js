@@ -3,6 +3,7 @@ import { makeSample } from '../dsp/samples.js';
 import { initialSettings, setThreshold, exceedsCap } from '../core/state.js';
 import { describeSource, loadAudioFile } from '../core/source.js';
 import { startRecording, stopOnPageHide } from '../core/recorder.js';
+import { encodeWav } from '../core/wav.js';
 import { LOSS_SHARE } from '../dsp/render.js';
 import { createRenderer } from './renderer.js';
 import { createPlayer } from './player.js';
@@ -483,6 +484,24 @@ function start() {
   for (const [name, button] of Object.entries(tiles)) button.addEventListener('click', guarded(() => loadSample(name)));
   play.addEventListener('click', guarded(() => controller.togglePlay()));
   find('stop').addEventListener('click', guarded(() => controller.stop()));
+  find('export').addEventListener('click', guarded(async () => {
+    let audio;
+    try {
+      audio = await controller.exportAudio();
+    } catch (e) {
+      fail(errorCode(e));
+      return;
+    }
+    if (!audio) return;
+    const url = URL.createObjectURL(new Blob([encodeWav(audio)], { type: 'audio/wav' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'hearing-sim.wav';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }));
   find('cancel').addEventListener('click', guarded(() => {
     controller.stop();
     play.focus(); // the button that had focus is gone

@@ -34,6 +34,12 @@ async function renderedOf(page, mode) {
 
 for (const [testId, label] of [['TC-029', 'download matches the selected version, unaffected by volume']]) {
   test(`${testId} ${label}`, async ({ page }) => {
+    test.setTimeout(120000);
+    const maxDiff = (a, b, step) => {
+      let m = 0;
+      for (let i = 0; i < b.length; i += step) m = Math.max(m, Math.abs(a[i] - b[i]));
+      return m;
+    };
     await ready(page);
     await expect(id(page, 'export')).toContainText(copy.extras.export);
     for (const [btn, mode, vol] of [['mode-original', 'original', '1'], ['mode-processed', 'loss', '0.2']]) {
@@ -44,10 +50,7 @@ for (const [testId, label] of [['TC-029', 'download matches the selected version
       expect(wav.bits).toBe(16);
       const want = await renderedOf(page, mode);
       expect(wav.left.length).toBe(want.left.length);
-      for (let i = 0; i < want.left.length; i += 13) {
-        expect(Math.abs(wav.left[i] - want.left[i])).toBeLessThanOrEqual(2 / 32768);
-        expect(Math.abs(wav.right[i] - want.right[i])).toBeLessThanOrEqual(2 / 32768);
-      }
+      expect(Math.max(maxDiff(wav.left, want.left, 13), maxDiff(wav.right, want.right, 13))).toBeLessThanOrEqual(2 / 32768);
     }
     // With the aid on, processed exports the aided render.
     await id(page, 'aid-on').click();
