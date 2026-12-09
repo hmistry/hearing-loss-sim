@@ -86,6 +86,13 @@ ${button('setup-reopen', copy.setup.reopen, ' class="pill"')}
 <div class="bands" role="group" aria-labelledby="aid-title">${aidGains}</div>
 <label class="ratio">${t(copy.aid.compression)}<input type="text" data-testid="aid-ratio" autocomplete="off" spellcheck="false"></label>
 ${button('aid-reset', copy.aid.reset, ' class="pill reset"')}
+<label class="link"><input type="checkbox" data-testid="tinnitus">${t(copy.extras.tinnitus)}</label>
+<div class="ringing" data-tinnitus hidden>
+<p class="hint" data-testid="tinnitus-note">${t(copy.extras.tinnitus_help)}</p>
+<label class="ratio"><span>${t(copy.extras.pitch)}</span><input type="text" data-testid="tinnitus-pitch" autocomplete="off" spellcheck="false"></label>
+<label class="ratio"><span>${t(copy.extras.level)}</span><input type="text" data-testid="tinnitus-level" autocomplete="off" spellcheck="false"></label>
+<label class="ratio"><span>${t(copy.extras.ear)}</span><select data-testid="tinnitus-ear">${['left', 'right', 'both'].map((ear) => `<option value="${ear}">${t(copy.extras[`ear_${ear}`])}</option>`).join('')}</select></label>
+</div>
 </details>
 <p class="made" data-testid="made-note">${t(copy.app.made)}</p>
 <dialog class="card setup" data-testid="setup" aria-labelledby="setup-title">

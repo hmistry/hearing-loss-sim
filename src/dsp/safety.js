@@ -52,3 +52,32 @@ export function limit({ left, right, sampleRate }) {
   }
   return { left: l, right: r, sampleRate };
 }
+
+export const TINNITUS_MIN_DB = -60;
+export const TINNITUS_MAX_DB = -20;
+export const TINNITUS_MIN_HZ = 1000;
+export const TINNITUS_MAX_HZ = 10000;
+
+const EARS = ['left', 'right', 'both'];
+const within = (v, lo, hi, name) => {
+  if (typeof v !== 'number' || Number.isNaN(v)) throw new RangeError(`tinnitus ${name}`);
+  return Math.max(lo, Math.min(hi, v));
+};
+
+// Added before the limiter, so the output limits still hold. Level and pitch are clamped, never rejected.
+export function addTinnitus(audio, { freq, levelDb, ear }) {
+  if (!EARS.includes(ear)) throw new RangeError(`tinnitus ear ${ear}`);
+  const hz = within(freq, TINNITUS_MIN_HZ, TINNITUS_MAX_HZ, 'freq');
+  const amp = 10 ** (within(levelDb, TINNITUS_MIN_DB, TINNITUS_MAX_DB, 'level') / 20);
+  const step = (2 * Math.PI * hz) / audio.sampleRate;
+  const add = (x) => {
+    const out = new Float32Array(x.length);
+    for (let i = 0; i < x.length; i++) out[i] = x[i] + amp * Math.sin(step * i);
+    return out;
+  };
+  return {
+    left: ear === 'right' ? audio.left.slice() : add(audio.left),
+    right: ear === 'left' ? audio.right.slice() : add(audio.right),
+    sampleRate: audio.sampleRate,
+  };
+}

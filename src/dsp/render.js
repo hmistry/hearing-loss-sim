@@ -1,7 +1,7 @@
 import { applyAid } from './aid.js';
 import { scaleToScene } from './level.js';
 import { simulateLoss } from './loss.js';
-import { limit } from './safety.js';
+import { addTinnitus, limit } from './safety.js';
 import { checkTone, makeSample } from './samples.js';
 
 const MODES = ['original', 'loss', 'aided'];
@@ -18,6 +18,7 @@ export function render(source, settings, mode, onProgress = () => {}) {
     audio = applyAid(audio, settings.aid, (f) => onProgress((f * LOSS_SHARE) / 2));
     audio = simulateLoss(audio, settings.ears, (f) => onProgress(((1 + f) * LOSS_SHARE) / 2));
   }
+  if (mode !== 'original' && settings.tinnitus?.enabled) audio = addTinnitus(audio, settings.tinnitus);
   const out = limit(audio);
   onProgress(1);
   return out;

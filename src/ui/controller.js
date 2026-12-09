@@ -2,6 +2,7 @@
 import { setupSound } from '../dsp/render.js';
 import {
   selectProfile, setThreshold, setLinkEars, setAidEnabled, setAidGain, setAidRatio, resetAid,
+  setTinnitusEnabled, setTinnitusFreq, setTinnitusLevel, setTinnitusEar,
 } from '../core/state.js';
 
 const MODES = ['original', 'loss'];
@@ -31,7 +32,9 @@ export function createController({
   // A render is only reused for the settings it was made with. The original depends on the scene alone.
   // The second mode plays with the aid when it is on.
   const rendering = () => (mode === 'loss' && current.aid.enabled ? 'aided' : mode);
-  const keyOf = (wanted) => JSON.stringify([wanted, wanted === 'original' ? current.scene : current]);
+  // Pitch, level and ear do not matter while ringing is off.
+  const keyOf = (wanted) =>
+    JSON.stringify([wanted, wanted === 'original' ? current.scene : { ...current, tinnitus: current.tinnitus.enabled ? current.tinnitus : false }]);
 
   function dropJob() {
     if (!job) return;
@@ -218,6 +221,19 @@ export function createController({
     },
     resetAid() {
       change(resetAid(current), current.aid.enabled && mode !== 'original');
+    },
+    // Tinnitus is in the processed sounds only, so the original is neither changed nor re-rendered.
+    setTinnitusEnabled(enabled) {
+      change(setTinnitusEnabled(current, enabled), mode !== 'original');
+    },
+    setTinnitusFreq(value) {
+      change(setTinnitusFreq(current, value), mode !== 'original');
+    },
+    setTinnitusLevel(value) {
+      change(setTinnitusLevel(current, value), mode !== 'original');
+    },
+    setTinnitusEar(ear) {
+      change(setTinnitusEar(current, ear), mode !== 'original');
     },
     setVolume(next) {
       player.setVolume(next);

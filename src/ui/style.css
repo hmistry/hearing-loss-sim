@@ -118,5 +118,6 @@ details .seg { margin-bottom: 12px; }
 .bands label { display: flex; flex-direction: column; gap: 2px; color: var(--mute); }
 .bands input { width: 100%; min-width: 44px; min-height: 44px; padding: 4px 8px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
 .ratio { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: var(--t4); color: var(--mute); }
+.ratio select { min-height: 44px; padding: 4px 8px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
 .ratio input { width: 80px; min-height: 44px; padding: 4px 8px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
 details .reset { margin-top: 12px; background: var(--soft); color: var(--accent); }

@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T06:53:24Z
+Generated: 2026-12-09T06:58:26Z
 
 ## audio-input
 
@@ -23,7 +23,7 @@ Generated: 2026-12-09T06:53:24Z
 | ID | Title | Tier | Size | Status | Depends on |
 |---|---|---|---|---|---|
 | T-014 | Export WAV | med | S | todo | T-013 |
-| T-015 | Add tinnitus simulation | critical | S | todo | T-013 |
+| T-015 | Add tinnitus simulation | critical | S | doing | T-013 |
 
 ## hearing-aid
 

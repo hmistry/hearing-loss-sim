@@ -1,5 +1,6 @@
 import { BANDS, PRESETS } from '../dsp/constants.js';
 import { nalrGains } from '../dsp/aid.js';
+import { TINNITUS_MIN_DB, TINNITUS_MAX_DB, TINNITUS_MIN_HZ, TINNITUS_MAX_HZ } from '../dsp/safety.js';
 
 // Aid gains follow nalrGains of the ears until edited; ratio is the user's and is kept when the gains refit.
 const fitted = (thresholds, ratio = 1) => ({ gains: nalrGains(thresholds), ratio });
@@ -99,6 +100,25 @@ export const resetAid = (settings) => ({
   ...settings,
   aid: { ...settings.aid, left: fitted(settings.ears.left), right: fitted(settings.ears.right) },
 });
+
+const setTinnitus = (settings, change) => ({ ...settings, tinnitus: { ...settings.tinnitus, ...change } });
+
+export function setTinnitusEnabled(settings, enabled) {
+  if (typeof enabled !== 'boolean') throw new RangeError(`tinnitus ${enabled}`);
+  return setTinnitus(settings, { enabled });
+}
+
+// Numbers outside the range are clamped to it; what is not a number is rejected.
+export const setTinnitusFreq = (settings, value) =>
+  setTinnitus(settings, { freq: Math.max(TINNITUS_MIN_HZ, Math.min(TINNITUS_MAX_HZ, parseNumber(value, -Infinity, Infinity, 'tinnitus_value'))) });
+
+export const setTinnitusLevel = (settings, value) =>
+  setTinnitus(settings, { levelDb: Math.max(TINNITUS_MIN_DB, Math.min(TINNITUS_MAX_DB, parseNumber(value, -Infinity, Infinity, 'tinnitus_value'))) });
+
+export function setTinnitusEar(settings, ear) {
+  if (!['left', 'right', 'both'].includes(ear)) throw new RangeError(`tinnitus ear ${ear}`);
+  return setTinnitus(settings, { ear });
+}
 
 export const exceedsCap = (settings) => [...settings.ears.left, ...settings.ears.right].some((value) => value > CAP);
 

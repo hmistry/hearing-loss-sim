@@ -40,6 +40,11 @@ const capNote = find('cap-note');
 const aidButtons = { false: find('aid-off'), true: find('aid-on') };
 const aidGains = BANDS.map((hz) => find(`aid-gain-${hz}`));
 const aidRatio = find('aid-ratio');
+const tinnitus = find('tinnitus');
+const tinnitusBox = document.querySelector('[data-tinnitus]');
+const tinnitusPitch = find('tinnitus-pitch');
+const tinnitusLevel = find('tinnitus-level');
+const tinnitusEar = find('tinnitus-ear');
 const bandInputs = BANDS.map((hz) => find(`band-${hz}`));
 const soundList = document.querySelector('[data-list]');
 const lingNote = document.querySelector('[data-ling]');
@@ -142,6 +147,11 @@ function start() {
       if (input !== document.activeElement) input.value = gainText(aid.gains[i]);
     });
     if (aidRatio !== document.activeElement) aidRatio.value = String(aid.ratio);
+    tinnitus.checked = settings.tinnitus.enabled;
+    tinnitusBox.hidden = !settings.tinnitus.enabled;
+    if (tinnitusPitch !== document.activeElement) tinnitusPitch.value = String(settings.tinnitus.freq);
+    if (tinnitusLevel !== document.activeElement) tinnitusLevel.value = String(settings.tinnitus.levelDb);
+    tinnitusEar.value = settings.tinnitus.ear;
     const measured = Math.round(audiogram.clientWidth);
     const shown = pending ? setThreshold(settings, selectedEar, pending.band, pending.value) : settings;
     const band = pending?.band ?? cursorBand;
@@ -500,42 +510,31 @@ function start() {
     });
   }
   linkEars.addEventListener('change', guarded(() => controller.setLinkEars(linkEars.checked)));
-  // A rejected entry says why and puts the stored value back.
+  // A rejected entry says why; either way the stored value is put back (a clamped number shows its clamped value).
+  const commitNumber = (input, apply, stored) => () => {
+    error.hidden = true;
+    try {
+      apply(input.value);
+    } catch (e) {
+      fail(codeOf(e));
+    }
+    input.value = stored();
+  };
+  const settings = () => controller.settings();
   bandInputs.forEach((input, i) => {
-    input.addEventListener('change', () => {
-      error.hidden = true;
-      try {
-        controller.setThreshold(selectedEar, i, input.value);
-      } catch (e) {
-        fail(codeOf(e));
-      }
-      input.value = String(controller.settings().ears[selectedEar][i]);
-    });
+    input.addEventListener('change', commitNumber(input, (v) => controller.setThreshold(selectedEar, i, v), () => String(settings().ears[selectedEar][i])));
   });
   for (const [on, button] of Object.entries(aidButtons)) {
     button.addEventListener('click', guarded(() => controller.setAidEnabled(on === 'true')));
   }
-  // A rejected entry says why and puts the stored value back.
   aidGains.forEach((input, i) => {
-    input.addEventListener('change', () => {
-      error.hidden = true;
-      try {
-        controller.setAidGain(selectedEar, i, input.value);
-      } catch (e) {
-        fail(codeOf(e));
-      }
-      input.value = gainText(controller.settings().aid[selectedEar].gains[i]);
-    });
+    input.addEventListener('change', commitNumber(input, (v) => controller.setAidGain(selectedEar, i, v), () => gainText(settings().aid[selectedEar].gains[i])));
   });
-  aidRatio.addEventListener('change', () => {
-    error.hidden = true;
-    try {
-      controller.setAidRatio(selectedEar, aidRatio.value);
-    } catch (e) {
-      fail(codeOf(e));
-    }
-    aidRatio.value = String(controller.settings().aid[selectedEar].ratio);
-  });
+  aidRatio.addEventListener('change', commitNumber(aidRatio, (v) => controller.setAidRatio(selectedEar, v), () => String(settings().aid[selectedEar].ratio)));
+  tinnitus.addEventListener('change', guarded(() => controller.setTinnitusEnabled(tinnitus.checked)));
+  tinnitusEar.addEventListener('change', guarded(() => controller.setTinnitusEar(tinnitusEar.value)));
+  tinnitusPitch.addEventListener('change', commitNumber(tinnitusPitch, (v) => controller.setTinnitusFreq(v), () => String(settings().tinnitus.freq)));
+  tinnitusLevel.addEventListener('change', commitNumber(tinnitusLevel, (v) => controller.setTinnitusLevel(v), () => String(settings().tinnitus.levelDb)));
   find('aid-reset').addEventListener('click', guarded(() => controller.resetAid()));
   for (const name of ['age', 'noise']) kinds[name].addEventListener('click', guarded(() => controller.selectProfile(name)));
   kinds.overall.addEventListener('click', guarded(() => controller.selectProfile(STEPS[Number(severity.value)])));

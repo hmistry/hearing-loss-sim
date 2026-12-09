@@ -151,3 +151,4 @@ errors:
   value_range: "Enter a number from -10 to 120."
   aid_gain_range: "Enter a gain from 0 to 50 dB."
   aid_ratio_range: "Enter a ratio from 1 to 3."
+  tinnitus_value: "Enter a number."
