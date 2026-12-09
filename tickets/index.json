@@ -5,16 +5,16 @@
    "audiogram": 2,
    "extras": 2,
    "hearing-aid": 2,
-   "profiles": 3,
+   "profiles": 4,
    "simulation": 7
   },
   "status": {
-   "doing": 1,
-   "done": 12,
+   "blocked": 1,
+   "done": 13,
    "todo": 6
   }
  },
- "generated": "2026-12-09T05:24:47Z",
+ "generated": "2026-12-09T06:16:57Z",
  "tickets": [
   {
    "depends_on": [],
@@ -215,7 +215,7 @@
    "id": "T-017",
    "path": "tickets/profiles/T-017.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "high",
    "title": "Draw the sound picture"
   },
@@ -242,6 +242,18 @@
    "status": "done",
    "tier": "high",
    "title": "Reset volume on setup Skip"
+  },
+  {
+   "depends_on": [
+    "T-017"
+   ],
+   "feature": "profiles",
+   "id": "T-020",
+   "path": "tickets/profiles/T-020.yaml",
+   "size": "S",
+   "status": "blocked",
+   "tier": "med",
+   "title": "Apply profiles copy review fixes"
   }
  ]
 }

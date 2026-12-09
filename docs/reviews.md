@@ -15,3 +15,4 @@
 | T-009 | critical | 2 | 2 | approved after fix | 1 fixed (page-hide mic release), 2 nice-to-have fixed |
 | T-006 | high | 1 | 1 | approved | N/A |
 | T-016 | high | 1 | 1 | approved | N/A |
+| T-017 | high | 1 | 2 | approved after fix | 1 fixed (360 px label overlap, TC-131), quadratic loop fixed |

@@ -5,8 +5,8 @@ tier: high
 size: M
 depends_on:
 - T-016
-status: doing
-note: ''
+status: done
+note: "TC-114/115/130 red until T-010/T-012 add band, link-ears, aid-on"
 fr:
 - FR-13
 spec_ref: "tech_spec.md \xA73 picture.js and UI contract"
