@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T04:30:01Z
+Generated: 2026-12-09T04:32:59Z
 
 ## audio-input
 
@@ -49,4 +49,4 @@ Generated: 2026-12-09T04:30:01Z
 | T-004 | Complete the player | critical | M | done | T-018 |
 | T-005 | Add sound setup and safety notices | critical | S | done | T-004 |
 | T-018 | Apply the visual design and page layout | med | M | done | T-003 |
-| T-019 | Reset volume on setup Skip | high | S | doing | T-005 |
+| T-019 | Reset volume on setup Skip | high | S | done | T-005 |

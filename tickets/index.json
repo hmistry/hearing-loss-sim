@@ -9,12 +9,11 @@
    "simulation": 7
   },
   "status": {
-   "doing": 1,
-   "done": 6,
+   "done": 7,
    "todo": 12
   }
  },
- "generated": "2026-12-09T04:30:01Z",
+ "generated": "2026-12-09T04:32:59Z",
  "tickets": [
   {
    "depends_on": [],
@@ -239,7 +238,7 @@
    "id": "T-019",
    "path": "tickets/simulation/T-019.yaml",
    "size": "S",
-   "status": "doing",
+   "status": "done",
    "tier": "high",
    "title": "Reset volume on setup Skip"
   }

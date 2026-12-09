@@ -6,6 +6,7 @@
 | T-018 | med | 1 | 2 | approved | 3 fixed (see below) |
 | T-004 | critical | 2 | 1 | approved | N/A |
 | T-005 | critical | 2 | 2 | approved | 1 fixed (see below) |
+| T-019 | high | 1 | 1 | approved | N/A |
 
 - T-018: error off-screen at 360 px; faint focus ring; duplicated escapeHtml (all fixed).
 - T-005: dialog repeated card styles and added a raw colour (fixed).
