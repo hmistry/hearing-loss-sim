@@ -27,3 +27,12 @@ Before/after (source: copy review of profiles; keys in docs/copy.yaml unless a f
    loss. Move the sliders to hear more." (optional)
 Checks with no change: capitalization, glossary, count strings, profile name/desc lookups.
 Note: changing 5 to 7 renames sounds, so check the label placement test (TC-131) still passes.
+
+## Decisions (user review)
+- 1 Speech sound names: skip.
+- 2 Severity slider label: apply ("Severity").
+- 3 Typical: apply "Typical hearing" for ticks and names.
+- 4 Ling note: apply.
+- 5, 6, 7 Ticking watch, Dripping tap, Live band: apply.
+- 8 Legend shapes: apply.
+- 9 Faded note: skip.
