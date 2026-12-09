@@ -10,3 +10,11 @@ On hold until the user reviews it after all tickets are done. Source: extras cop
 6. link.download file name (src/ui/main.js ~499). Before: literal 'hearing-sim.wav'. After: acceptable as is; add a key only if file names are meant to be catalogued.
 
 Not checked: extras.title ("Extras") use in code.
+
+## Decisions (user review)
+- 1 Tinnitus non-number error: apply as proposed.
+- 2 Export errors: apply both; memory variant ends "Use a shorter audio file."
+- 3 Units on Level and Pitch labels: apply.
+- 4 Help wording "audio with hearing loss": apply.
+- 5 Export button: "Download audio (WAV)".
+- 6 File name as a copy key: apply, default file name "hearing-loss-sim.wav".
