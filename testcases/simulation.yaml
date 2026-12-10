@@ -424,3 +424,80 @@ cases:
   - T-036#AC-1
   status: todo
   title: Given Advanced, when opened, then a hint under the scene heading says it is room loudness, not playback volume
+- id: TC-176
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-6
+  status: todo
+  title: "Given a loaded sound, then the bar shows position and total m:ss and follows playback"
+- id: TC-177
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-6
+  status: todo
+  title: "Given playing or paused, when the bar is moved by pointer or keys, then playback is or starts there"
+- id: TC-178
+  tier: high
+  type: edge
+  traces_to:
+  - FR-6
+  status: todo
+  title: "Given a seek past the end, before setup, or during a render, then position is as specified"
+- id: TC-179
+  tier: critical
+  type: acceptance
+  traces_to:
+  - FR-7
+  status: todo
+  title: "Given sound setup, when the reference plays, then it is the first 6 s of Voice at the fixed level"
+- id: TC-182
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-6
+  status: todo
+  title: "Given a moved position, when a new sound is chosen, then it is stopped at 0:00"
+- id: TC-197
+  tier: high
+  type: unit
+  traces_to:
+  - T-039#AC-1
+  status: todo
+  title: Given a loaded sound, then the bar shows position and total and follows playback
+- id: TC-198
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-039#AC-1
+  status: todo
+  title: Given a loaded sound, then the bar shows position and total and follows playback
+- id: TC-199
+  tier: high
+  type: unit
+  traces_to:
+  - T-039#AC-2
+  status: todo
+  title: Given playing or paused, when moved by pointer or 5 s keys and released, then playback is or starts there
+- id: TC-200
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-039#AC-2
+  status: todo
+  title: Given playing or paused, when moved by pointer or 5 s keys and released, then playback is or starts there
+- id: TC-201
+  tier: high
+  type: unit
+  traces_to:
+  - T-039#AC-3
+  status: todo
+  title: Given the end, before setup, during a render or a new sound, then position behaves as the spec says
+- id: TC-202
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-039#AC-3
+  status: todo
+  title: Given the end, before setup, during a render or a new sound, then position behaves as the spec says

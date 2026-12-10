@@ -1,0 +1,27 @@
+id: T-038
+title: Voice in noise with four noise steps
+feature: audio-input
+tier: high
+size: M
+depends_on:
+- T-037
+status: todo
+note: ''
+fr:
+- FR-1
+spec_ref: tech_spec.md §3 mix.js, level.js, Player rules
+description: Add mixBabble and gatedRms, the Background noise slider (noise-level, Easy/Moderate/Challenging/Difficult,
+  default Moderate) and controller.replace so a step keeps the position.
+acceptance:
+- id: AC-1
+  text: Given voice and talkers, when mixed at 20/15/10/5 dB, then the babble sits that far below the unchanged
+    voice
+- id: AC-2
+  text: Given Voice in noise, then the slider shows with 4 labelled steps, default Moderate, kept across tile switches,
+    hidden for other sounds
+- id: AC-3
+  text: Given a position, when the step changes while playing or paused, then position and state stay
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: Reuse the Overall slider markup and style.
+out_of_scope: SNR values other than 20/15/10/5.

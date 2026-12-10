@@ -12,7 +12,7 @@ cases:
   traces_to:
   - FR-1
   status: todo
-  title: makeSample returns identical 6 s voice, noise and sweep audio on every call
+  title: makeSample returns identical 10 s sweep audio on every call; other names throw
 - id: TC-003
   tier: high
   type: acceptance
@@ -54,16 +54,14 @@ cases:
   traces_to:
   - T-007#AC-1
   status: todo
-  title: Given any sample id, when makeSample runs twice, then results are identical 6 s stereo audio, and the picker loads
-    each
+  title: Given the sweep id, when makeSample runs twice, then results are identical 10 s stereo audio
 - id: TC-072
   tier: high
   type: acceptance
   traces_to:
   - T-007#AC-1
   status: todo
-  title: Given any sample id, when makeSample runs twice, then results are identical 6 s stereo audio, and the picker loads
-    each
+  title: Given each sample tile, when chosen again, then the loaded source is identical
 - id: TC-073
   tier: high
   type: unit
@@ -192,3 +190,177 @@ cases:
   - T-029#AC-2
   status: todo
   title: Given Record, when chosen, then a round record button, level dots, elapsed time out of 3:00 and the hint show; one button starts and stops
+- id: TC-170
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-1
+  status: todo
+  title: "Given the page, when Voice is chosen, then the recording (about 33 s) loads and plays"
+- id: TC-171
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-1
+  status: todo
+  title: "Given Voice in noise, then the slider shows 4 steps, default Moderate, and is hidden for other sounds"
+- id: TC-172
+  tier: high
+  type: unit
+  traces_to:
+  - FR-1
+  status: todo
+  title: "Given voice and talkers, when mixed at 20/15/10/5 dB, then babble sits that far below the voice"
+- id: TC-173
+  tier: high
+  type: edge
+  traces_to:
+  - FR-1
+  status: todo
+  title: "Given short or silent talkers or voice, when mixed, then it throws or stays finite"
+- id: TC-174
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-1
+  status: todo
+  title: "Given a position, when the noise step changes while playing or paused, then position and state stay"
+- id: TC-175
+  tier: med
+  type: acceptance
+  traces_to:
+  - FR-2
+  status: todo
+  title: "Given the drop area is open, when another tile is chosen, then it closes and a card drop still loads"
+- id: TC-180
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-1
+  status: todo
+  title: "Given decoding is pending or fails, then tiles are disabled with a message and other inputs work"
+- id: TC-181
+  tier: high
+  type: acceptance
+  traces_to:
+  - FR-1
+  status: todo
+  title: "Given Voice in noise, when the Voice source is subtracted, then the babble is 20/15/10/5 dB below (±0.5 dB)"
+- id: TC-183
+  tier: high
+  type: unit
+  traces_to:
+  - T-037#AC-1
+  status: todo
+  title: Given the page, when it opens, then Voice (32.8 s ±0.2) loads and plays and each recording is embedded once, under
+    2 MB
+- id: TC-184
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-037#AC-1
+  status: todo
+  title: Given the page, when it opens, then Voice (32.8 s ±0.2) loads and plays and each recording is embedded once, under
+    2 MB
+- id: TC-185
+  tier: high
+  type: unit
+  traces_to:
+  - T-037#AC-2
+  status: todo
+  title: Given Tone sweep, when chosen, then it is 10 s
+- id: TC-186
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-037#AC-2
+  status: todo
+  title: Given Tone sweep, when chosen, then it is 10 s
+- id: TC-187
+  tier: high
+  type: unit
+  traces_to:
+  - T-037#AC-3
+  status: todo
+  title: Given sound setup, when the reference plays, then it is the first 6 s of Voice at the fixed level
+- id: TC-188
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-037#AC-3
+  status: todo
+  title: Given sound setup, when the reference plays, then it is the first 6 s of Voice at the fixed level
+- id: TC-189
+  tier: high
+  type: unit
+  traces_to:
+  - T-037#AC-4
+  status: todo
+  title: Given decoding is pending or fails, then voice tiles, bar-less Play and reference are disabled as the spec says;
+    sweep, file and record work
+- id: TC-190
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-037#AC-4
+  status: todo
+  title: Given decoding is pending or fails, then voice tiles, bar-less Play and reference are disabled as the spec says;
+    sweep, file and record work
+- id: TC-191
+  tier: high
+  type: unit
+  traces_to:
+  - T-038#AC-1
+  status: todo
+  title: Given voice and talkers, when mixed at 20/15/10/5 dB, then the babble sits that far below the unchanged voice
+- id: TC-192
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-038#AC-1
+  status: todo
+  title: Given voice and talkers, when mixed at 20/15/10/5 dB, then the babble sits that far below the unchanged voice
+- id: TC-193
+  tier: high
+  type: unit
+  traces_to:
+  - T-038#AC-2
+  status: todo
+  title: Given Voice in noise, then the slider shows with 4 labelled steps, default Moderate, kept across tile switches, hidden
+    for other sounds
+- id: TC-194
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-038#AC-2
+  status: todo
+  title: Given Voice in noise, then the slider shows with 4 labelled steps, default Moderate, kept across tile switches, hidden
+    for other sounds
+- id: TC-195
+  tier: high
+  type: unit
+  traces_to:
+  - T-038#AC-3
+  status: todo
+  title: Given a position, when the step changes while playing or paused, then position and state stay
+- id: TC-196
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-038#AC-3
+  status: todo
+  title: Given a position, when the step changes while playing or paused, then position and state stay
+- id: TC-203
+  tier: med
+  type: unit
+  traces_to:
+  - T-040#AC-1
+  status: todo
+  title: Given the drop area is open, when Voice, Voice in noise, Tone sweep or Record is chosen, then it closes
+- id: TC-204
+  tier: med
+  type: unit
+  traces_to:
+  - T-040#AC-2
+  status: todo
+  title: Given the area is closed, when a file is dropped on the sound card, then it loads

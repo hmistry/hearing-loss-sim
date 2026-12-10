@@ -1,0 +1,31 @@
+id: T-037
+title: Load the recorded Voice sample and 10 s sweep
+feature: audio-input
+tier: high
+size: M
+depends_on: []
+status: todo
+note: ''
+fr:
+- FR-1
+- FR-7
+spec_ref: tech_spec.md §2 Recordings, §3 samples/setupSound/Player rules
+description: Move docs/*.mp3 to src/assets/audio/. build.mjs defines __CLIPS__ (base64) for the main bundle only.
+  src/ui/clips.js decodes at start. Voice tile and setup reference (first 6 s) use the recording. Sweep is 10 s;
+  synthetic voice moves to tests/helpers/. Loading and failure states.
+acceptance:
+- id: AC-1
+  text: Given the page, when it opens, then Voice (32.8 s ±0.2) loads and plays and each recording is embedded once,
+    under 2 MB
+- id: AC-2
+  text: Given Tone sweep, when chosen, then it is 10 s
+- id: AC-3
+  text: Given sound setup, when the reference plays, then it is the first 6 s of Voice at the fixed level
+- id: AC-4
+  text: Given decoding is pending or fails, then voice tiles, bar-less Play and reference are disabled as the spec
+    says; sweep, file and record work
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: Locked tests assuming 6 s synthetic samples (audio-input, hearing-aid, sim helpers) are revised
+  by the acceptance agent first.
+out_of_scope: Voice in noise (T-038); progress bar (T-039).

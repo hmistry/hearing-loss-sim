@@ -1,18 +1,19 @@
 {
  "counts": {
   "feature": {
-   "audio-input": 4,
+   "audio-input": 7,
    "audiogram": 4,
    "extras": 6,
    "hearing-aid": 5,
    "profiles": 5,
-   "simulation": 12
+   "simulation": 13
   },
   "status": {
-   "done": 36
+   "done": 36,
+   "todo": 4
   }
  },
- "generated": "2026-12-10T00:53:01Z",
+ "generated": "2026-12-10T23:29:20Z",
  "tickets": [
   {
    "depends_on": [],
@@ -444,6 +445,50 @@
    "status": "done",
    "tier": "low",
    "title": "Scene loudness note"
+  },
+  {
+   "depends_on": [],
+   "feature": "audio-input",
+   "id": "T-037",
+   "path": "tickets/audio-input/T-037.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "high",
+   "title": "Load the recorded Voice sample and 10 s sweep"
+  },
+  {
+   "depends_on": [
+    "T-037"
+   ],
+   "feature": "audio-input",
+   "id": "T-038",
+   "path": "tickets/audio-input/T-038.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "high",
+   "title": "Voice in noise with four noise steps"
+  },
+  {
+   "depends_on": [
+    "T-037"
+   ],
+   "feature": "simulation",
+   "id": "T-039",
+   "path": "tickets/simulation/T-039.yaml",
+   "size": "M",
+   "status": "todo",
+   "tier": "high",
+   "title": "Add the progress bar with seek to Listen"
+  },
+  {
+   "depends_on": [],
+   "feature": "audio-input",
+   "id": "T-040",
+   "path": "tickets/audio-input/T-040.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "med",
+   "title": "Close the file drop area when another sound is chosen"
   }
  ]
 }

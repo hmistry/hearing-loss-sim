@@ -4,8 +4,8 @@ type: prd
 feature: hearing-sim
 tier: critical
 status: draft
-version: 2
-updated: 2026-12-08
+version: 3
+updated: 2026-12-10
 tags: [ui, audio]
 ---
 # PRD: Hearing Loss Simulator
@@ -24,7 +24,7 @@ inattention or "just turn it up", and students see audiograms without hearing wh
 ## 3. Goals and non-goals
 - Goals: see §6.
 - Non-goals: diagnosis, hearing test, real-time (live) processing, frequency smearing or other distortion
-  models, aid applied to already-impaired audio, recorded speech samples, saving profiles between visits.
+  models, aid applied to already-impaired audio, saving profiles between visits.
 
 ## 4. Functional requirements
 Audiogram bands: 125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000 Hz; -10 to 120 dB HL in 5 dB steps.
@@ -33,7 +33,13 @@ Audiogram bands: 125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000 Hz
 - Priority: P0 | Tier: high | Feature: audio-input
 - Acceptance:
   - AC-1: The voice sample is loaded when the page opens; picking another sample loads it, playable.
-  - AC-2: Samples are synthesised in the page: speech-like voice, the same in noise, and a tone sweep.
+  - AC-2: Voice is a recording of a woman reading sentences (about 33 s), embedded in the page. Tone sweep is
+    synthesised in the page and lasts 10 s.
+  - AC-3: Voice in noise is the Voice recording over four-talker babble (four embedded recordings, one gain
+    for their sum), as long as the Voice recording. While it is chosen, a "Background noise" slider labelled like
+    Overall shows Easy, Moderate (default), Challenging and Difficult: speech is 20, 15, 10 and 5 dB above the
+    babble, each measured as in FR-5 AC-6. The scene level applies to the mix. A step applies on release and
+    keeps the position, playing or paused, with the busy state of FR-6 AC-2.
 
 ### FR-2: Load an audio file
 - Priority: P0 | Tier: high | Feature: audio-input
@@ -43,6 +49,7 @@ Audiogram bands: 125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000 Hz
     "Choose a file or drop it here" and the format and length limit; there is no browser file button.
   - AC-2: Given an unreadable or over-long file, when chosen, then a message says why and what to do, and
     the previously loaded audio stays.
+  - AC-4: The drop area closes when another sound tile is chosen; a file dropped on the card still loads.
 
 ### FR-3: Record from the microphone
 - Priority: P0 | Tier: critical | Feature: audio-input
@@ -91,6 +98,10 @@ interpolation between bands and time constants.
   - AC-3: Play toggles pause; Cancel stops a render in progress. Under the mode toggle, Sound setup and Download
     audio sit on one line, and the volume has its own full-width line below. A level indicator shows it is
     playing, with a note when the result may be nearly silent.
+  - AC-4: Under the play button a progress bar shows the position and the total length (m:ss). The user can
+    drag, tap or use the keyboard to move it, while playing or paused; playback carries on, or later starts,
+    from there. A drag applies on release; arrow keys move 5 s. At the end, or after a new sound is chosen,
+    playback is stopped at 0:00.
 
 ### FR-7: Safe output and volume setup
 - Priority: P0 | Tier: critical | Feature: simulation
@@ -98,8 +109,8 @@ interpolation between bands and time constants.
   - AC-1: For any input, profile, aid or tinnitus setting, including Original and check tones, no output
     sample exceeds -1 dBFS and short-term level stays at or below -10 dBFS RMS. Playback fades in.
   - AC-2: Before first playback one screen says to turn device volume down and use headphones, offers
-    optional left and right check tones, and sets volume against a reference voice ("like someone
-    talking next to you"). It can be skipped and reopened. Volume starts low.
+    optional left and right check tones, and sets volume against a reference voice (the first
+    6 s of the Voice recording, "like someone talking next to you"). It can be skipped and reopened. Volume starts low.
   - AC-3: Under the instructions, the page states that this is an illustration, not a medical or calibrated measurement, that
     changing volume changes the result, and that real hearing loss can also make sound unclear.
 
@@ -193,4 +204,4 @@ interpolation between bands and time constants.
 | Plausible but wrong simulation | high | FR-5 measurable criteria |
 | Mic blocked on local files (mainly phones) | med | FR-3 AC-2; hosting over HTTPS avoids it |
 | Sound picture positions are approximate (one point per sound, from a school chart) | high | Audiologist check before teaching use |
-| Synthetic voice is less convincing than speech | med | File and recording inputs cover real speech |
+| Embedded recordings bring the page close to the NFR-1 size limit | med | Build fails above 2 MB |

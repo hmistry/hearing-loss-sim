@@ -4,8 +4,8 @@ type: tech_spec
 feature: hearing-sim
 tier: critical
 status: draft
-version: 2
-updated: 2026-12-08
+version: 3
+updated: 2026-12-10
 tags: [ui, audio]
 ---
 # Tech spec: Hearing Loss Simulator
@@ -24,12 +24,14 @@ browser `npx playwright test`. Node 24.
 
 ## 2. Architecture
 ```
-sample | file | mic → source {L,R @48 kHz} → scene scaling
+recording | sweep | file | mic → source {L,R @48 kHz} → scene scaling
    original: ──────────────────────→ makeup ─────────→ limiter → player (volume, fades)
    loss:     → hearing loss ──────→ makeup → +tinnitus → limiter → player / WAV
    aided:    → aid → hearing loss → makeup → +tinnitus → limiter → player / WAV
 ```
 `src/dsp/` and `src/core/` are pure (no DOM, no Web Audio). `src/ui/` holds DOM, decode, mic, playback.
+Recordings: `src/assets/audio/*.mp3` → base64 `__CLIPS__`, defined for the main bundle only (never the
+worker), decoded once at start in `src/ui/clips.js` (`atob`, `decodeAudioData` at 48 kHz; no fetch).
 Walking skeleton: build → voice sample → Age-related → worker render with limiter → toggle and play.
 
 ## 3. Interfaces
@@ -80,11 +82,20 @@ src/dsp/render.js
   `onProgress(fraction 0..1)`. Silent input stays silent.
 
 src/dsp/samples.js
-- `makeSample('voice'|'noise'|'sweep') → Audio`, 6 s, seeded, identical on every call.
-  Voice: pulse train through formants, syllable envelope, high-frequency consonant bursts.
+- `makeSample('sweep') → Audio`, 10 s, 100 to 8000 Hz on a log scale, identical on every call. Other names
+  throw. The old synthetic voice moves to `tests/helpers/` as a test signal.
 - `checkTone('left'|'right') → Audio`: 1 s, 1 kHz, -35 dBFS before the playback makeup, other channel silent.
-- Check tones and the reference voice (`scaleToScene(makeSample('voice'), 65)`) ignore user settings and
+- Check tones and the reference voice ignore user settings and
   take the playback makeup (+14 dB, `MAKEUP_DB`), then `limit`: the tones play at -21 dBFS RMS.
+- `setupSound('left'|'right'|'reference', voice) → Audio` (in render.js): reference is the first 6 s of
+  `voice`, scaled to 65.
+
+src/dsp/mix.js
+- `mixBabble(voice, talkers /*Audio[]*/, snrDb) → Audio`, length of `voice`: talkers are summed (cut to that
+  length), then one gain (no boost cap) puts the sum's gated RMS snrDb below the voice's, and the voice is
+  added unchanged. SNR steps: 20, 15, 10, 5. `RangeError`: no talkers, a shorter talker ('talker_short'),
+  differing sample rate, non-finite snrDb. Silent voice or silent sum returns the voice.
+- level.js exports `gatedRms(audio) → number`: 400 ms back-to-back blocks, as `scaleToScene`.
 
 src/core/wav.js
 - `encodeWav(audio) → ArrayBuffer`: 16-bit PCM stereo.
@@ -109,7 +120,8 @@ src/core/picture.js
   Compression is ignored.
 
 UI contract (browser tests). `data-testid`s: sample-voice, sample-noise, sample-sweep, file-input,
-record, record-elapsed, source-info, error, setup, setup-skip, setup-done, setup-reopen, check-left,
+record, record-elapsed, source-info, noise-level (range 0..3, default 1), position (range, seconds),
+position-time, error, setup, setup-skip, setup-done, setup-reopen, check-left,
 check-right, reference, kind-{age|noise|overall|custom}, severity, profile-name, profile-desc,
 view-{speech|every}, picture, sound-{id} (data-heard="true|false"), heard-count, scene-{soft|normal|loud},
 mode-{original|processed}, play, stop, volume, meter, busy, cancel, quiet-note, advanced (details),
@@ -128,6 +140,24 @@ Player rules
 - Setting changes apply on release, Enter or blur. The newest render supersedes older ones; old audio plays
   until the new one is ready. Cancel stops playback; stale audio is never played as the new setting.
 - `mode-processed` plays `aided` when the aid is enabled, else `loss`; toggling the aid re-renders in place.
+- Until decoded: Voice and Voice in noise tiles, Play, the bar (0:00 / 0:00) and the setup reference are
+  disabled and `busy` shows "Preparing sound..." without Cancel. Decode failure shows error
+  `recordings_failed`; sweep, file and record work; in setup the reference stays disabled, Ready and Skip
+  work. A newer choice supersedes a pending one.
+- Recordings: Voice 32.8 s ±0.2; every talker is at least 1 s longer. The noise step is UI state (default
+  1 = Moderate), kept across tile switches; its slider shows only for Voice in noise. `getSource()` then
+  returns the unscaled mix. The drop area is `data-testid="file-area"`.
+- `controller.load(audio)` is a new sound (stopped, position 0). `controller.replace(audio)` is a noise step:
+  clears the render cache, keeps position and playing/paused state; old audio plays until the new render.
+  A mode toggle then waits for the new render too; Cancel stops at 0:00 and keeps the new source.
+- `player.seek(seconds)` / `controller.seek(seconds)`: playing restarts there with the 50 ms fade; stopped or
+  paused sets where Play starts; at or past the end it stops at 0. A position set before setup survives it.
+  The total comes from the source, so the bar works before the first render. `position` has min 0, max =
+  duration, step 0.1; `position-time` reads "m:ss / m:ss"; `aria-valuetext` uses `play.position_value`.
+  Drag or held key only moves the readout (playback ticks do not move a held thumb); seek on release or
+  keyup; arrow keys 5 s. A seek never starts or cancels a render: it moves the old audio or the pending
+  start, and the new render starts from the latest position. A render that finishes after the old audio
+  ended is cached, not played.
 - A take with peak below -60 dBFS is `mic_silent`. `quiet-note` shows when the loss render's RMS is more
   than 30 dB below the original's.
 </api_design>
@@ -152,12 +182,12 @@ Volume slider 0..1 after the limiter, default 0.25. Nothing is persisted.
 ## 5. FR mapping
 | FR | Approach | Section | Tier |
 |---|---|---|---|
-| FR-1 | makeSample | samples | high |
+| FR-1 | embedded recordings, mixBabble, makeSample | ui, mix, samples | high |
 | FR-2 | `decodeAudioData` in a 48 kHz context; mono copied to both; checkClip | ui, state | high |
 | FR-3 | getUserMedia (processing off), MediaRecorder, 180 s timer, tracks stopped on stop/error | ui | critical |
 | FR-4 | PRESETS, selectProfile | state | high |
 | FR-5 | scaleToScene, simulateLoss | level, loss | high |
-| FR-6 | Cache source and 2 rendered versions (least recently used dropped); restart at position | ui | high |
+| FR-6 | Cache source and 2 rendered versions (least recently used dropped); restart at position; seek | ui | high |
 | FR-7 | limit in render; setup dialog; 50 ms fades; volume after limiter | safety, ui | critical |
 | FR-8 | SVG chart + number inputs | ui, state | high |
 | FR-9 | nalrGains, applyAid | aid | critical |
@@ -166,10 +196,10 @@ Volume slider 0..1 after the limiter, default 0.25. Nothing is persisted.
 | FR-12 | One column; Advanced in `<details>` | ui | med |
 | FR-13 | picture.js; inline SVG chart shared with FR-8 | picture, ui | high |
 
-NFR-1: CSP `default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src
+NFR-1: a build test checks each recording appears once. CSP `default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src
 'unsafe-inline'; media-src blob:; font-src data:`. Build fails above 2 MB. NFR-4: progress per 100 frames; cancel
 terminates the worker. NFR-5: native controls, visible focus, SVG points keyboard operable.
-Every played or exported buffer is `limit` output. A 30 s render benchmark (≤ 5 s) is an acceptance test.
+Every played or exported buffer is `limit` output. A 30 s render benchmark (≤ 5 s) is an acceptance test; the 33 s Voice sample is checked by hand.
 Browser tests run Chromium, Firefox, WebKit and a 360 px viewport; phones are checked by hand.
 
 ## 6. Risks
@@ -179,12 +209,14 @@ Browser tests run Chromium, Firefox, WebKit and a 360 px viewport; phones are ch
 | Per-band flat gain steps at band edges are audible | high | Overlap-add smooths; listening check; tones prototyped at 0.01 dB error |
 | Per-band level reads lower for broadband sound | med | Accepted approximation; disclaimer |
 | 5-min clip exhausts phone memory | med | Cache cap; error message on allocation failure |
+| Page near the 2 MB limit (about 250 KB spare) | med | Size check in build; embed once |
+| MP3 padding gives slightly different lengths per browser | low | Tests allow ±0.2 s |
 | iOS: file://, silent switch, gesture-only audio | med | Resume context on tap; NFR-3 HTTPS note |
 | NAL-R k at 750/1500 Hz unconfirmed; RETSPL, X and other k match secondary sources only | med | State in README |
 
 ## 7. Style budget (UI only)
 font sizes <= 4, input styles <= 2, colors <= 18 (adds ear red/blue and flag accents); UI code in `src`.
-Build inlines the Latin woff2 fonts as data URIs (about 100 KB), only the used icons, and the OFL and ISC
+Build inlines the recordings (about 1.65 MB as base64, once), the Latin woff2 fonts as data URIs (about 100 KB), only the used icons, and the OFL and ISC
 licence texts.
 
 ## 8. Open questions

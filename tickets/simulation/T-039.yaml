@@ -1,0 +1,25 @@
+id: T-039
+title: Add the progress bar with seek to Listen
+feature: simulation
+tier: high
+size: M
+depends_on:
+- T-037
+status: todo
+note: ''
+fr:
+- FR-6
+spec_ref: tech_spec.md §3 Player rules (seek)
+description: Add player.seek, controller.seek and a range under Play with m:ss / m:ss. Follow the spec for release,
+  keys, renders in flight, setup, end and new sound.
+acceptance:
+- id: AC-1
+  text: Given a loaded sound, then the bar shows position and total and follows playback
+- id: AC-2
+  text: Given playing or paused, when moved by pointer or 5 s keys and released, then playback is or starts there
+- id: AC-3
+  text: Given the end, before setup, during a render or a new sound, then position behaves as the spec says
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: testids position, position-time. No new input style if the volume range style fits.
+out_of_scope: Waveform display, looping a section.

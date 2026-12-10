@@ -1,0 +1,22 @@
+id: T-040
+title: Close the file drop area when another sound is chosen
+feature: audio-input
+tier: med
+size: S
+depends_on: []
+status: todo
+note: ''
+fr:
+- FR-2
+spec_ref: prod_spec.md FR-2 AC-4
+description: loadSample leaves the Your file drop area visible. Hide it for the built-in tiles; keep the card drop
+  target working.
+acceptance:
+- id: AC-1
+  text: Given the drop area is open, when Voice, Voice in noise, Tone sweep or Record is chosen, then it closes
+- id: AC-2
+  text: Given the area is closed, when a file is dropped on the sound card, then it loads
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: testid file-area on the panel.
+out_of_scope: Remembering the chosen file.
