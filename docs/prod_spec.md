@@ -78,7 +78,8 @@ interpolation between bands and time constants.
   - AC-5: T above 90 is simulated as 90, and the screen says so.
   - AC-6: The user can set how loud the original scene is: soft (50), normal (65, default) or loud
     (80 dB SPL average); the clip is scaled to that level before processing, with one gain for both
-    channels and a maximum boost so near-silent clips stay quiet.
+    channels and a maximum boost so near-silent clips stay quiet. A one-line note under the control says
+    it is the loudness of the sound in the room, not the playback volume.
 
 ### FR-6: Compare playback
 - Priority: P0 | Tier: high | Feature: simulation

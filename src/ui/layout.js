@@ -78,6 +78,7 @@ ${slider(' data-testid="volume"')}
 <details class="card" data-testid="advanced">
 <summary class="title">${title(icon('sliders-horizontal', 16), copy.steps.advanced)}</summary>
 <h3 id="scene-label">${t(copy.scene.label)}</h3>
+<p class="hint">${t(copy.scene.hint)}</p>
 <div class="seg" role="group" aria-labelledby="scene-label">${scenes}</div>
 <h3 id="audiogram-title">${t(copy.audiogram.title)}</h3>
 <p class="hint">${t(copy.audiogram.scene_hint)}</p>

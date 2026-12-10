@@ -33,3 +33,4 @@
 {"id":"D-033","ts":"2026-12-09T23:09","feature":"N/A","step":"prd","tier":"high","tags":["spec"],"decision":"PRD: whole-dB aid fit, compression pills, aligned Overall labels, tinnitus sliders","why":"User review vs mockup v5"}
 {"id":"D-034","ts":"2026-12-09T23:28","feature":"N/A","step":"prd","tier":"med","tags":["spec"],"decision":"FR-11: tinnitus Reset button under ear selector (T-035)","why":"User request"}
 {"id":"D-035","ts":"2026-12-09T23:37","feature":"N/A","step":"build","tier":"med","tags":["lock"],"decision":"Unlocked tests/acceptance/extras for lint fix (T-035)","why":"User approved"}
+{"id":"D-036","ts":"2026-12-10T00:51","feature":"N/A","step":"build","tier":"low","tags":["copy"],"decision":"T-036: scene loudness hint under How loud is the scene","why":"User request"}

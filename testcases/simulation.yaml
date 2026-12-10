@@ -417,3 +417,10 @@ cases:
   - T-028#AC-1
   status: todo
   title: Given the Listen card, when shown, then there is no Stop button, Sound setup and Download audio share one line and the volume has its own full-width line
+- id: TC-169
+  tier: low
+  type: smoke
+  traces_to:
+  - T-036#AC-1
+  status: todo
+  title: Given Advanced, when opened, then a hint under the scene heading says it is room loudness, not playback volume

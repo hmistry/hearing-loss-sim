@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-09T23:42:46Z
+Generated: 2026-12-10T00:53:01Z
 
 ## audio-input
 
@@ -66,3 +66,4 @@ Generated: 2026-12-09T23:42:46Z
 | T-025 | Match the page styling to mockup v5 | med | M | done | T-018 |
 | T-027 | Fix silent audio in sound setup and playback | high | M | done | T-018 |
 | T-028 | Listen card layout like mockup v5 | med | S | done | T-025 |
+| T-036 | Scene loudness note | low | S | done | T-028 |

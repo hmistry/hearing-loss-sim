@@ -1,0 +1,21 @@
+id: T-036
+title: Scene loudness note
+feature: simulation
+tier: low
+size: S
+depends_on:
+- T-028
+status: done
+note: "Scene hint added; node 359, sim+aid chromium 27 pass"
+fr:
+- FR-5
+spec_ref: "prod_spec.md FR-5 AC-6"
+description: 'A one-line hint under "How loud is the scene?" says it is the loudness of the sound in the room,
+  not the speaker volume, and that hearing loss and the aid work on this level.'
+acceptance:
+- id: AC-1
+  text: Given Advanced, when opened, then a hint under the scene heading says it is room loudness, not playback volume
+test_requirements:
+- 'unit: AC tagged with its ticket AC id'
+technical_notes: 'Copy key scene.hint; reuse .hint style.'
+out_of_scope: Scene behaviour.

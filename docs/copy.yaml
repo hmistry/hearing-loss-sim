@@ -92,6 +92,7 @@ picture:
   plane: "Plane"
 scene:
   label: "How loud is the scene?"
+  hint: "How loud the sound is in the room, not your speaker volume. Hearing loss and the hearing aid work on this level."
   soft: "Soft"
   normal: "Normal"
   loud: "Loud"

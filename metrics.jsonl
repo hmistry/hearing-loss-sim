@@ -33,3 +33,4 @@
 {"ts":"2026-12-09T23:29:12+00:00","ticket":"T-032","feature":"hearing-aid","tier":"high","size":"M","model":"sonnet","effort":"high","usage_pct":47,"retries":0,"review_cycles":1}
 {"ts":"2026-12-09T23:29:13+00:00","ticket":"T-034","feature":"extras","tier":"high","size":"M","model":"sonnet","effort":"high","usage_pct":47,"retries":0,"review_cycles":1}
 {"ts":"2026-12-09T23:42:46+00:00","ticket":"T-035","feature":"extras","tier":"med","size":"S","model":"haiku","effort":"low","usage_pct":49,"retries":0,"review_cycles":0}
+{"ts":"2026-12-10T00:53:01+00:00","ticket":"T-036","feature":"simulation","tier":"low","size":"S","model":"sonnet","effort":"low","usage_pct":51,"retries":0,"review_cycles":0}

@@ -6,13 +6,13 @@
    "extras": 6,
    "hearing-aid": 5,
    "profiles": 5,
-   "simulation": 11
+   "simulation": 12
   },
   "status": {
-   "done": 35
+   "done": 36
   }
  },
- "generated": "2026-12-09T23:42:46Z",
+ "generated": "2026-12-10T00:53:01Z",
  "tickets": [
   {
    "depends_on": [],
@@ -432,6 +432,18 @@
    "status": "done",
    "tier": "med",
    "title": "Tinnitus reset button"
+  },
+  {
+   "depends_on": [
+    "T-028"
+   ],
+   "feature": "simulation",
+   "id": "T-036",
+   "path": "tickets/simulation/T-036.yaml",
+   "size": "S",
+   "status": "done",
+   "tier": "low",
+   "title": "Scene loudness note"
   }
  ]
 }
