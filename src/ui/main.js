@@ -15,7 +15,8 @@ import { bandName } from './bands.js';
 import { buildAudiogram } from './audiogram.js';
 import { nearestBand, dbAt, keyEdit } from '../core/audiogram.js';
 import { showGain, previewGain, nearestRatio } from './aid-fit.js';
-import { decodeVoice, soundControls } from './clips.js';
+import { decodeRecordings, soundControls } from './clips.js';
+import { mixBabble, NOISE_SNR_DB } from '../dsp/mix.js';
 
 const copy = __COPY__;
 const icons = __ICONS__;
@@ -27,6 +28,8 @@ const filePanel = document.querySelector('[data-file]');
 const recordTile = document.querySelector('[data-tile="record"]');
 const recordPanel = document.querySelector('[data-record]');
 const sourceInfo = find('source-info');
+const noise = find('noise-level');
+const noiseBox = document.querySelector('[data-noise]');
 const buttons = { original: find('mode-original'), loss: find('mode-processed') };
 const scenes = { 50: find('scene-soft'), 65: find('scene-normal'), 80: find('scene-loud') };
 const kinds = Object.fromEntries(['age', 'noise', 'overall', 'custom'].map((name) => [name, find(`kind-${name}`)]));
@@ -276,8 +279,9 @@ function start() {
   });
   advanced.addEventListener('toggle', () => drawAudiogram(controller.settings()));
 
-  // The Voice recording is decoded once, at start. Until then, and if that fails, what needs it is disabled.
+  // The recordings are decoded once, at start. Until then, and if that fails, what needs them is disabled.
   let voice = null;
+  let talkers = null;
   let decoding = true;
   let chosen = false; // a sound has been loaded
   let taking = false; // the microphone is in use
@@ -349,6 +353,7 @@ function start() {
   };
   const showSource = (label, audio, pressed) => {
     chosen = true;
+    noiseBox.hidden = pressed !== 'noise';
     controller.load(audio);
     sourceInfo.textContent = describeSource(label, audio.left.length / audio.sampleRate);
     for (const [tile, button] of Object.entries({ ...tiles, file: fileTile, record: recordTile })) {
@@ -369,11 +374,19 @@ function start() {
     showControls();
     recordPanel.replaceChildren();
   };
-  // Voice in noise is the plain recording until its talkers are mixed in (T-038).
+  // The Background noise step is the slider's own value, so it lasts across tile switches.
+  const noiseMix = () => mixBabble(voice, talkers, NOISE_SNR_DB[Number(noise.value)]);
+  const nameStep = () => noise.setAttribute('aria-valuetext', noiseBox.querySelectorAll('.ticks span')[Number(noise.value)].textContent);
+  nameStep();
+  noise.addEventListener('change', guarded(() => {
+    nameStep();
+    controller.replace(noiseMix());
+  }));
+  const samples = { voice: () => voice, noise: noiseMix, sweep: () => makeSample('sweep') };
   const loadSample = (name) => {
     leaveRecording();
     loading++;
-    showSource(copy.input[name], name === 'sweep' ? makeSample(name) : voice, name);
+    showSource(copy.input[name], samples[name](), name);
   };
   // 48 kHz context: the browser resamples while decoding. Two channels at most.
   const decode = async (bytes) => {
@@ -397,6 +410,7 @@ function start() {
   // The picker is made when "Your file" is chosen; from then on the sound card is also a drop target.
   const openFilePanel = () => {
     leaveRecording();
+    noiseBox.hidden = true;
     filePanel.hidden = false;
     if (filePanel.firstChild) return;
     const zone = document.createElement('label');
@@ -502,6 +516,7 @@ function start() {
   };
   const openRecordPanel = () => {
     if (panel) return;
+    noiseBox.hidden = true;
     filePanel.hidden = true;
     const button = document.createElement('button');
     button.type = 'button';
@@ -669,13 +684,13 @@ function start() {
   }
   Object.defineProperty(window, '__hearingSim', { value: controller.inspector() });
   update();
-  decodeVoice(decode).then((audio) => {
-    voice = audio;
+  decodeRecordings(decode).then((recordings) => {
+    ({ voice, talkers } = recordings);
     decoding = false;
-    controller.setReference(audio);
+    controller.setReference(voice);
     // A sound chosen meanwhile stays.
     if (chosen) update();
-    else showSource(copy.input.voice, audio, 'voice');
+    else showSource(copy.input.voice, voice, 'voice');
   }, () => {
     decoding = false;
     update();

@@ -26,11 +26,14 @@ function gatedPower({ left, right, sampleRate }) {
   return count ? energy / count : 0;
 }
 
+// RMS over those blocks: the level that scaling and mixing work to.
+export const gatedRms = (audio) => Math.sqrt(gatedPower(audio));
+
 export function scaleToScene(audio, spl) {
   if (!SCENES.includes(spl)) throw new RangeError(`scene level ${spl}`);
   const finite = (x) => x.map((v) => (Number.isFinite(v) ? v : 0));
   const clean = { left: finite(audio.left), right: finite(audio.right), sampleRate: audio.sampleRate };
-  const gain = Math.min(10 ** ((spl - FS_SPL) / 20) / Math.sqrt(gatedPower(clean)), MAX_GAIN);
+  const gain = Math.min(10 ** ((spl - FS_SPL) / 20) / gatedRms(clean), MAX_GAIN);
   const scale = (x) => x.map((v) => v * gain);
   return { left: scale(clean.left), right: scale(clean.right), sampleRate: clean.sampleRate };
 }

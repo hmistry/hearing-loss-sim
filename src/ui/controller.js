@@ -233,6 +233,16 @@ export function createController({
       cache.clear();
       stop();
     },
+    // A noise step: other audio for the same sound. Position and playing or paused stay, and the old audio plays
+    // until the new render. A render in flight is of the old source, so it is dropped rather than reused.
+    replace(audio) {
+      const resume = active();
+      source = audio;
+      cache.clear();
+      dropJob();
+      if (resume) start();
+      else onChange();
+    },
     setMode(next) {
       if (!MODES.includes(next)) throw new RangeError(`mode ${next}`);
       if (next === mode) return;

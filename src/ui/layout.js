@@ -27,6 +27,9 @@ export function layout(copy, icon, meta = { version: '1.0', built: '' }) {
   const recordTile = `<button type="button" data-tile="record">${icon('mic', 26)}${t(copy.input.record)}</button>`;
   const kinds = ['age', 'noise', 'overall', 'custom'].map((name) => button(`kind-${name}`, copy.profile[name])).join('');
   const ticks = ['normal', 'mild', 'moderate', 'severe'].map((name) => `<span>${t(copy.profile[name])}</span>`).join('');
+  // Easy to Difficult, in the markup and style of the Overall slider.
+  const noiseTicks = ['easy', 'moderate', 'challenging', 'difficult'].map((name) => `<span>${t(copy.input[name])}</span>`).join('');
+  const noiseLevel = `<div class="amount" data-noise hidden><input type="range" data-testid="noise-level" min="0" max="3" step="1" value="1" aria-label="${t(copy.input.noise_level)}" autocomplete="off"><div class="ticks" aria-hidden="true">${noiseTicks}</div></div>`;
   const hearing = `
 <div class="seg" role="group" aria-label="${t(copy.steps.hearing)}">${kinds}</div>
 <div class="amount" data-amount hidden><input type="range" data-testid="severity" min="0" max="3" step="1" value="1" aria-label="${t(copy.profile.severity)}" autocomplete="off"><div class="ticks" aria-hidden="true">${ticks}</div></div>
@@ -54,6 +57,7 @@ export function layout(copy, icon, meta = { version: '1.0', built: '' }) {
 ${step(1, copy.steps.hearing, hearing)}
 ${step(2, copy.steps.sound, `
 <div class="tiles">${tiles}${fileTile}${recordTile}</div>
+${noiseLevel}
 <template data-upload>${icon('upload', 26)}</template>
 <div class="file" data-file></div>
 <div class="record" data-record></div>

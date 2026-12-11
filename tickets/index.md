@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-11T01:22:56Z
+Generated: 2026-12-11T01:40:23Z
 
 ## audio-input
 
@@ -11,7 +11,7 @@ Generated: 2026-12-11T01:22:56Z
 | T-009 | Record from the microphone | critical | M | done | T-008 |
 | T-029 | File drop area and recorder like mockup v5 | med | M | done | T-025 |
 | T-037 | Load the recorded Voice sample and 10 s sweep | high | M | done | N/A |
-| T-038 | Voice in noise with four noise steps | high | M | todo | T-037 |
+| T-038 | Voice in noise with four noise steps | high | M | review | T-037 |
 | T-040 | Close the file drop area when another sound is chosen | med | S | todo | N/A |
 
 ## audiogram
