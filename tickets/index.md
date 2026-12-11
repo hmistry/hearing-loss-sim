@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-11T04:38:16Z
+Generated: 2026-12-11T04:42:56Z
 
 ## audio-input
 
@@ -24,7 +24,7 @@ Generated: 2026-12-11T04:38:16Z
 | T-011 | Add the editable audiogram chart | high | M | done | T-010 |
 | T-021 | Apply audiogram copy review fixes | med | S | done | T-011 |
 | T-031 | Audiogram controls order and checkbox style like mockup v5 | med | S | done | T-025 |
-| T-042 | Copy the selected ear to both when Same for both ears is ticked | high | S | todo | T-031 |
+| T-042 | Copy the selected ear to both when Same for both ears is ticked | high | S | review | T-031 |
 
 ## extras
 

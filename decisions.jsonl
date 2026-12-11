@@ -43,3 +43,4 @@
 {"id":"D-043","ts":"2026-12-11T01:51","feature":"N/A","step":"build","tier":"med","tags":["spec"],"decision":"T-041: Your file and Record tiles highlight as soon as they are chosen, after T-039","why":"User bug report: only the sound tiles highlighted on click"}
 {"id":"D-044","ts":"2026-12-11T04:38","feature":"N/A","step":"build","tier":"high","tags":["spec"],"decision":"Gate 3 approved. FR-8 AC-5: ticking Same for both ears copies the selected ear (T-042); keyboard drop area (T-043)","why":"User request at Gate 3"}
 {"id":"D-045","ts":"2026-12-11T04:38","feature":"N/A","step":"build","tier":"low","tags":["copy"],"decision":"recordings_failed wording updated per copy review","why":"User approved"}
+{"id":"D-046","ts":"2026-12-11T04:38","feature":"N/A","step":"build","tier":"high","tags":["lock"],"decision":"Unlocked audiogram and audio-input acceptance tests to add T-042 and T-043 cases","why":"Follow-ups the user chose at Gate 3"}

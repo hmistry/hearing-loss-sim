@@ -68,9 +68,15 @@ export function setThreshold(settings, ear, bandIndex, value) {
   return refit({ ...settings, profile: 'custom', ears, custom: { left: [...ears.left], right: [...ears.right] } });
 }
 
-export function setLinkEars(settings, linked) {
+// Linking ears that differ copies `ear`'s curve to both, as a Custom audiogram; otherwise only the flag changes.
+export function setLinkEars(settings, linked, ear = 'left') {
   if (typeof linked !== 'boolean') throw new RangeError(`link ${linked}`);
-  return { ...settings, linkEars: linked };
+  checkEar(ear);
+  const { left, right } = settings.ears;
+  if (!linked || left.every((value, i) => value === right[i])) return { ...settings, linkEars: linked };
+  const source = settings.ears[ear];
+  const ears = { left: [...source], right: [...source] };
+  return refit({ ...settings, linkEars: linked, profile: 'custom', ears, custom: { left: [...source], right: [...source] } });
 }
 
 export function setAidEnabled(settings, enabled) {

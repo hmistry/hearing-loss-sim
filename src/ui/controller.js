@@ -298,8 +298,10 @@ export function createController({
     setThreshold(ear, bandIndex, value) {
       change(setThreshold(current, ear, bandIndex, value));
     },
-    setLinkEars(linked) {
-      change(setLinkEars(current, linked), false);
+    // Re-rendered only when linking copied a curve; the flag alone is not heard.
+    setLinkEars(linked, ear) {
+      const next = setLinkEars(current, linked, ear);
+      change(next, next.ears !== current.ears);
     },
     // The aid does not touch the original, and while it is off its edits are not heard.
     setAidEnabled(enabled) {

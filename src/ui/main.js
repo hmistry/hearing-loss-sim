@@ -611,7 +611,7 @@ function start() {
       drawAudiogram(controller.settings());
     });
   }
-  linkEars.addEventListener('change', guarded(() => controller.setLinkEars(linkEars.checked)));
+  linkEars.addEventListener('change', guarded(() => controller.setLinkEars(linkEars.checked, selectedEar)));
   // A rejected entry says why; either way the stored value is put back (a clamped number shows its clamped value).
   const commitNumber = (input, apply, stored, show = (value) => { input.value = value; }) => () => {
     error.hidden = true;

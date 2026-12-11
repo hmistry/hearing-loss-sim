@@ -10,10 +10,11 @@
   },
   "status": {
    "done": 41,
-   "todo": 2
+   "review": 1,
+   "todo": 1
   }
  },
- "generated": "2026-12-11T04:38:16Z",
+ "generated": "2026-12-11T04:42:56Z",
  "tickets": [
   {
    "depends_on": [],
@@ -510,7 +511,7 @@
    "id": "T-042",
    "path": "tickets/audiogram/T-042.yaml",
    "size": "S",
-   "status": "todo",
+   "status": "review",
    "tier": "high",
    "title": "Copy the selected ear to both when Same for both ears is ticked"
   },
