@@ -365,15 +365,19 @@ function start() {
     duration: () => controller.duration(),
     seek: (seconds) => guarded(() => controller.seek(seconds))(),
   });
+  // Only the tile named by pressed is highlighted.
+  const pressTile = (pressed) => {
+    for (const [tile, button] of Object.entries({ ...tiles, file: fileTile, record: recordTile })) {
+      button.setAttribute('aria-pressed', String(tile === pressed));
+    }
+  };
   const showSource = (label, audio, pressed) => {
     chosen = true;
     noiseBox.hidden = pressed !== 'noise';
     seekBar.reset();
     controller.load(audio);
     sourceInfo.textContent = describeSource(label, audio.left.length / audio.sampleRate);
-    for (const [tile, button] of Object.entries({ ...tiles, file: fileTile, record: recordTile })) {
-      button.setAttribute('aria-pressed', String(tile === pressed));
-    }
+    pressTile(pressed);
   };
   let loading = 0; // only the newest choice may replace the source
   let session = null; // the recording in progress, or being started
@@ -428,6 +432,7 @@ function start() {
     leaveRecording();
     noiseBox.hidden = true;
     filePanel.hidden = false;
+    pressTile('file');
     if (filePanel.firstChild) return;
     const zone = document.createElement('label');
     zone.className = 'drop';
@@ -532,9 +537,10 @@ function start() {
     }
   };
   const openRecordPanel = () => {
-    if (panel) return;
     noiseBox.hidden = true;
     filePanel.hidden = true;
+    pressTile('record');
+    if (panel) return;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'recbtn';
@@ -707,7 +713,13 @@ function start() {
     controller.setReference(voice);
     // A sound chosen meanwhile stays.
     if (chosen) update();
-    else showSource(copy.input.voice, voice, 'voice');
+    else {
+      showSource(copy.input.voice, voice, 'voice');
+      // Voice is the source, but an open panel keeps its own tile highlighted.
+      // The file panel has content only once Your file was chosen.
+      if (panel) pressTile('record');
+      else if (filePanel.firstChild && !filePanel.hidden) pressTile('file');
+    }
   }, () => {
     decoding = false;
     update();

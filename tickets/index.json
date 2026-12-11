@@ -9,11 +9,11 @@
    "simulation": 13
   },
   "status": {
-   "doing": 1,
-   "done": 40
+   "done": 40,
+   "review": 1
   }
  },
- "generated": "2026-12-11T02:12:50Z",
+ "generated": "2026-12-11T02:14:10Z",
  "tickets": [
   {
    "depends_on": [],
@@ -498,7 +498,7 @@
    "id": "T-041",
    "path": "tickets/audio-input/T-041.yaml",
    "size": "S",
-   "status": "doing",
+   "status": "review",
    "tier": "med",
    "title": "Highlight Your file and Record as soon as they are chosen"
   }

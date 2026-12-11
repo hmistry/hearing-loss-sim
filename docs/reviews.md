@@ -27,3 +27,4 @@
 | T-038 | high | 1 | 1 | approved | N/A |
 | T-040 | med | 1 | 1 | approved | N/A |
 | T-039 | high | 1 | 1 | approved | N/A |
+| T-041 | med | 1 | 2 | approved after fix | 1 fixed (load finishing moved highlight back to Voice) |

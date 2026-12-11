@@ -5,7 +5,7 @@ tier: med
 size: S
 depends_on:
 - T-040
-status: doing
+status: review
 note: ''
 fr:
 - FR-2
