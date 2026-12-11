@@ -5,7 +5,7 @@ cases:
   traces_to:
   - FR-10
   status: todo
-  title: Downloaded stereo WAV matches the selected rendered version, unaffected by volume
+  title: Downloaded stereo MP3 (256 kbps) matches the selected rendered version, unaffected by volume
 - id: TC-030
   tier: critical
   type: acceptance
@@ -26,7 +26,7 @@ cases:
   traces_to:
   - T-014#AC-1
   status: todo
-  title: Given a selected mode, when exported, then a 16-bit stereo WAV of its render output downloads, unaffected by volume
+  title: Given a selected mode, when exported, then a 256 kbps stereo MP3 of its render output downloads, unaffected by volume
 - id: TC-107
   tier: critical
   type: unit
@@ -105,7 +105,7 @@ cases:
   traces_to:
   - T-026#AC-1
   status: todo
-  title: Given a sound, when exported, then the WAV is original, 3 s of silence, then the simulated render, 16-bit stereo, unaffected by volume
+  title: Given a sound, when exported, then the MP3 is original, 3 s of silence, then the simulated render, 256 kbps stereo, unaffected by volume
 - id: TC-148
   tier: med
   type: unit
@@ -162,3 +162,17 @@ cases:
   - T-035#AC-1
   status: todo
   title: Given changed tinnitus pitch, level and ear, when Reset is pressed, then sliders and pills show the defaults
+- id: TC-215
+  tier: med
+  type: unit
+  traces_to:
+  - T-044#AC-1
+  status: todo
+  title: Given stereo audio, when encoded, then a valid 256 kbps stereo MP3 at the same sample rate and length, decoding close to the input, results
+- id: TC-216
+  tier: med
+  type: unit
+  traces_to:
+  - T-044#AC-2
+  status: todo
+  title: Given a long export, when encoding, then progress is reported and the page is not blocked; the downloaded file is audio/mpeg named .mp3

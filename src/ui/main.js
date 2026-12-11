@@ -39,6 +39,7 @@ const amount = document.querySelector('[data-amount]');
 const profileName = find('profile-name');
 const profileDesc = find('profile-desc');
 const advanced = find('advanced');
+const pictureToggle = find('picture-toggle');
 const views = { speech: find('view-speech'), every: find('view-every') };
 const heardCount = find('heard-count');
 const chart = document.querySelector('[data-chart]');
@@ -282,6 +283,7 @@ function start() {
     drawAudiogram(controller.settings());
   });
   advanced.addEventListener('toggle', () => drawAudiogram(controller.settings()));
+  pictureToggle.addEventListener('toggle', drawPicture); // the width reads 0 while it is closed
 
   // The recordings are decoded once, at start. Until then, and if that fails, what needs them is disabled.
   let voice = null;

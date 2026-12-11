@@ -1,0 +1,28 @@
+id: T-045
+title: Collapse and expand the Speech Banana Audiogram
+feature: profiles
+tier: med
+size: S
+depends_on:
+- T-017
+status: doing
+note: "Hook blocked rm of a scratch file (dev agent); not retried, no delete needed"
+fr:
+- FR-13
+spec_ref: "prod_spec.md FR-13 AC-6; tech_spec.md §3 picture, ui"
+description: 'Wrap the sound picture in step 1 in a details element with a "Speech Banana Audiogram" summary
+  styled like the Advanced header. Starts open. Presets, slider and profile text stay outside it.'
+acceptance:
+- id: AC-1
+  text: Given step 1, when the page loads, then the Speech Banana Audiogram header shows with the picture expanded
+    and the preset buttons visible
+- id: AC-2
+  text: Given the header, when clicked or Enter or Space is pressed, then the whole sound picture collapses
+    and expands, styled like Advanced
+- id: AC-3
+  text: Given the picture collapsed, when expanded again, then the chosen tab, count and chart are unchanged
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: 'Add copy picture.title. Locked profiles acceptance tests change via the acceptance agent:
+  tools/tk unlock profiles. Existing tests that read the picture must still find it when open.'
+out_of_scope: N/A

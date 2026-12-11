@@ -52,7 +52,7 @@ test('TC-140 T-022#AC-1 aided copy avoids the Never word restore and uses the ra
 test('TC-141 T-023#AC-1 export and tinnitus errors say what happened and what to do', () => {
   assert.equal(copy.errors.export_failed, 'Could not prepare the download. Try a shorter file, or reload the page.');
   assert.ok(copy.errors.export_memory.endsWith('Use a shorter audio file.'));
-  assert.equal(copy.extras.export, 'Download audio (WAV)');
-  assert.equal(copy.extras.download_name, 'hearing-loss-sim.wav');
+  assert.equal(copy.extras.export, 'Download audio (MP3)');
+  assert.equal(copy.extras.download_name, 'hearing-loss-sim.mp3');
   assert.match(copy.errors.tinnitus_value, /^That is not a number\. .+ then press Enter\.$/);
 });

@@ -35,6 +35,8 @@ export function layout(copy, icon, meta = { version: '1.0', built: '' }) {
 <div class="amount" data-amount hidden><input type="range" data-testid="severity" min="0" max="3" step="1" value="1" aria-label="${t(copy.profile.severity)}" autocomplete="off"><div class="ticks" aria-hidden="true">${ticks}</div></div>
 <p class="pname" data-testid="profile-name" role="status"></p>
 <p class="pdesc" data-testid="profile-desc"></p>
+<details class="picture-toggle" open data-testid="picture-toggle">
+<summary class="title">${title(icon('activity', 16), copy.picture.title)}</summary>
 <div class="seg view" role="group">${button('view-speech', copy.picture.speech)}${button('view-every', copy.picture.every)}</div>
 <div class="picture" data-testid="picture">
 <p class="count" data-testid="heard-count" aria-live="polite"></p>
@@ -43,7 +45,8 @@ export function layout(copy, icon, meta = { version: '1.0', built: '' }) {
 <p class="hint">${t(copy.picture.faded)}</p>
 <p class="hint" data-ling></p>
 <div class="sr" data-list></div>
-</div>`;
+</div>
+</details>`;
   const bandInputs = (prefix, label) => BANDS.map((hz) => `<label>${bandName(copy, hz)}<input type="text" aria-label="${t(label.replace('{hz}', bandName(copy, hz)))}" data-testid="${prefix}-${hz}" data-hz="${hz}" autocomplete="off" spellcheck="false"></label>`).join('');
   const bands = bandInputs('band', copy.audiogram.band_label);
   const aidGains = BANDS.map((hz) => `<label class="eq-col"><span class="eq-val" data-testid="aid-gain-value-${hz}"></span><input type="range" min="0" max="50" step="1" value="0" aria-label="${t(copy.aid.gain_label.replace('{hz}', bandName(copy, hz)))}" data-testid="aid-gain-${hz}" data-hz="${hz}" autocomplete="off"><span>${bandName(copy, hz)}</span></label>`).join('');

@@ -17,7 +17,7 @@ const copy = parse(readFileSync(new URL('../../docs/copy.yaml', import.meta.url)
 const css = readFileSync(new URL('../../src/ui/style.css', import.meta.url), 'utf8');
 const html = await buildHtml();
 const body = html.slice(html.indexOf('<body>'), html.indexOf('<script>'));
-const advanced = body.slice(body.indexOf('data-testid="advanced"'), body.indexOf('</details>'));
+const advanced = body.slice(body.indexOf('data-testid="advanced"'), body.lastIndexOf('</details>'));
 const rule = (selector) => {
   const at = css.indexOf(`${selector} {`);
   assert.ok(at >= 0, `rule ${selector} exists`);

@@ -147,9 +147,10 @@ interpolation between bands and time constants.
 ### FR-10: Export
 - Priority: P3 | Tier: med | Feature: extras
 - Acceptance:
-  - AC-1: The user can download one stereo WAV: the original sound, 3 s of silence, then the simulated
-    sound (aided when the aid is on, else with hearing loss). Each part matches what plays, apart from
-    the volume control. The same file is downloaded whichever version is selected.
+  - AC-1: The user can download one stereo MP3 (256 kbps): the original sound, 3 s of silence, then the
+    simulated sound (aided when the aid is on, else with hearing loss). Each part matches what plays,
+    apart from the volume control and MP3 coding. The same file is downloaded whichever version is
+    selected. WAV is no longer offered.
 
 ### FR-11: Tinnitus
 - Priority: P3 | Tier: critical | Feature: extras
@@ -180,6 +181,10 @@ interpolation between bands and time constants.
   - AC-3: A count "n of m ... heard" matches the unfaded sounds and updates with any threshold change.
   - AC-4: With the hearing aid on, each ear's aid gain at that pitch is added to the sound's level.
   - AC-5: The list of heard and missed sounds is available to screen readers.
+  - AC-6: In step 1 the sound picture (tabs, count, chart, legend, notes) sits under a header "Speech
+    Banana Audiogram" that collapses and expands it, styled and operated like the Advanced header
+    (chevron, click, Enter, Space). Starts expanded. The preset buttons, severity slider and profile text
+    stay visible. The chart and list keep their state while collapsed.
 
 ## 5. Non-functional requirements
 - NFR-1: One .html file, at most 2 MB, working with the network off; a content security policy blocks all network requests.
@@ -207,4 +212,4 @@ interpolation between bands and time constants.
 | Plausible but wrong simulation | high | FR-5 measurable criteria |
 | Mic blocked on local files (mainly phones) | med | FR-3 AC-2; hosting over HTTPS avoids it |
 | Sound picture positions are approximate (one point per sound, from a school chart) | high | Audiologist check before teaching use |
-| Embedded recordings bring the page close to the NFR-1 size limit | med | Build fails above 2 MB |
+| Embedded recordings and the MP3 encoder (FR-10) bring the page close to the NFR-1 size limit | med | Build fails above 2 MB |

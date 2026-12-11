@@ -26,8 +26,8 @@ browser `npx playwright test`. Node 24.
 ```
 recording | sweep | file | mic → source {L,R @48 kHz} → scene scaling
    original: ──────────────────────→ makeup ─────────→ limiter → player (volume, fades)
-   loss:     → hearing loss ──────→ makeup → +tinnitus → limiter → player / WAV
-   aided:    → aid → hearing loss → makeup → +tinnitus → limiter → player / WAV
+   loss:     → hearing loss ──────→ makeup → +tinnitus → limiter → player / MP3
+   aided:    → aid → hearing loss → makeup → +tinnitus → limiter → player / MP3
 ```
 `src/dsp/` and `src/core/` are pure (no DOM, no Web Audio). `src/ui/` holds DOM, decode, mic, playback.
 Recordings: `src/assets/audio/*.mp3` → base64 `__CLIPS__`, defined for the main bundle only (never the
@@ -97,8 +97,11 @@ src/dsp/mix.js
   differing sample rate, non-finite snrDb. Silent voice or silent sum returns the voice.
 - level.js exports `gatedRms(audio) → number`: 400 ms back-to-back blocks, as `scaleToScene`.
 
-src/core/wav.js
-- `encodeWav(audio) → ArrayBuffer`: 16-bit PCM stereo.
+src/core/mp3.js (replaces wav.js)
+- `encodeMp3(audio, onProgress?) → Promise<ArrayBuffer>`: stereo, 256 kbps CBR, audio's sample rate (48000),
+  by the bundled lamejs encoder (LGPL-3.0, bundled by esbuild). Float samples are clipped to 16 bit; no
+  gain change. Encodes in blocks of 1152 frames and yields to the page between batches, so the busy
+  indicator and Cancel keep working. `RangeError` on a non-finite or zero sample rate.
 - `joinWithGap(first, second, seconds) → Audio`: first, then `seconds` of silence, then second; same sample
   rate (throws `RangeError` if they differ). Export = `joinWithGap(original, simulated, 3)`; both parts are
   the cached renders, so the limiter and sample rate are unchanged. A 180 s clip gives about 360 s.
@@ -125,7 +128,7 @@ UI contract (browser tests). `data-testid`s: sample-voice, sample-noise, sample-
 record, record-elapsed, source-info, noise-level (range 0..3, default 1), position (range, seconds),
 position-time, error, setup, setup-skip, setup-done, setup-reopen, check-left,
 check-right, reference, kind-{age|noise|overall|custom}, severity, profile-name, profile-desc,
-view-{speech|every}, picture, sound-{id} (data-heard="true|false"), heard-count, scene-{soft|normal|loud},
+picture-toggle (details, open by default, summary text from copy picture.title; holds view-{speech|every} and picture), view-{speech|every}, picture, sound-{id} (data-heard="true|false"), heard-count, scene-{soft|normal|loud},
 mode-{original|processed}, play, stop, volume, meter, busy, cancel, quiet-note, advanced (details),
 link-ears, ear-{left|right}, audiogram, band-{hz}, cap-note, disclaimer, made-note, aid-{off|on},
 aid-note, record-level, no-sound-help, aid-gain-{hz} (selected ear), aid-ratio, aid-reset, tinnitus,
@@ -194,10 +197,10 @@ Volume slider 0..1 after the limiter, default 0.25. Nothing is persisted.
 | FR-7 | limit in render; setup dialog; 50 ms fades; volume after limiter | safety, ui | critical |
 | FR-8 | SVG chart + number inputs | ui, state | high |
 | FR-9 | nalrGains, applyAid | aid | critical |
-| FR-10 | encodeWav of render output, Blob download | wav | med |
+| FR-10 | encodeMp3 of render output, Blob download (audio/mpeg) | mp3 | med |
 | FR-11 | addTinnitus | safety | critical |
 | FR-12 | One column; Advanced in `<details>` | ui | med |
-| FR-13 | picture.js; inline SVG chart shared with FR-8 | picture, ui | high |
+| FR-13 | picture.js; inline SVG chart shared with FR-8; AC-6: `<details open data-testid="picture-toggle">` with a `summary.title` like Advanced, wrapping the `.picture` block | picture, ui | high |
 
 NFR-1: a build test checks each recording appears once. CSP `default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src
 'unsafe-inline'; media-src blob:; font-src data:`. Build fails above 2 MB. NFR-4: progress per 100 frames; cancel
@@ -212,7 +215,7 @@ Browser tests run Chromium, Firefox, WebKit and a 360 px viewport; phones are ch
 | Per-band flat gain steps at band edges are audible | high | Overlap-add smooths; listening check; tones prototyped at 0.01 dB error |
 | Per-band level reads lower for broadband sound | med | Accepted approximation; disclaimer |
 | 5-min clip exhausts phone memory | med | Cache cap; error message on allocation failure |
-| Page near the 2 MB limit (about 250 KB spare) | med | Size check in build; embed once |
+| Page near the 2 MB limit (about 250 KB spare; lamejs about 150 KB) | high | Size check in build; embed once; fall back to a smaller encoder if over |
 | MP3 padding gives slightly different lengths per browser | low | Tests allow ±0.2 s |
 | iOS: file://, silent switch, gesture-only audio | med | Resume context on tap; NFR-3 HTTPS note |
 | NAL-R k at 750/1500 Hz unconfirmed; RETSPL, X and other k match secondary sources only | med | State in README |

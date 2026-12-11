@@ -5,7 +5,7 @@ tier: med
 size: S
 depends_on:
 - T-014
-status: done
+status: stale
 note: "Export = original+3 s gap+simulated; review fixes (snapshot, no extra copies); unit+node acc 304, chromium extras pass"
 fr:
 - FR-10

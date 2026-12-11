@@ -144,6 +144,8 @@ details[open] > summary.title::after { content: "▴"; }
 .legend .l { color: var(--left); }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 details .seg { margin-bottom: 12px; }
+.picture-toggle { margin-top: 18px; }
+.picture-toggle > .view { margin-top: 18px; }
 .link { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .chk { gap: 3px; cursor: pointer; }
 /* The input is the 44 px tap target; the 26 px box and its tick are drawn inside it. */

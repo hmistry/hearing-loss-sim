@@ -31,12 +31,12 @@ test('TC-133 T-018#AC-1 header, disclaimer, cards in FR-12 order and footer', ()
 });
 
 test('TC-133 T-018#AC-1 Advanced is a collapsed details; existing controls are in their cards', () => {
-  const details = body.match(/<details[^>]*>/)[0];
+  const details = body.match(/<details[^>]*data-testid="advanced"[^>]*>/)[0];
   assert.match(details, /data-testid="advanced"/);
   assert.doesNotMatch(details, /\sopen\b/);
   const ids = [...body.matchAll(/data-testid="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(ids, ['disclaimer', 'kind-age', 'kind-noise', 'kind-overall', 'kind-custom', 'severity', 'profile-name',
-    'profile-desc', 'view-speech', 'view-every', 'picture', 'heard-count', 'sample-voice', 'sample-noise', 'sample-sweep', 'noise-level', 'source-info', 'aid-off', 'aid-on', 'meter', 'play', 'position', 'position-time', 'mode-original',
+    'profile-desc', 'picture-toggle', 'view-speech', 'view-every', 'picture', 'heard-count', 'sample-voice', 'sample-noise', 'sample-sweep', 'noise-level', 'source-info', 'aid-off', 'aid-on', 'meter', 'play', 'position', 'position-time', 'mode-original',
     'mode-processed', 'setup-reopen', 'export', 'volume', 'busy', 'cancel', 'quiet-note', 'error',
     'advanced', 'scene-soft', 'scene-normal', 'scene-loud',
     'link-ears', 'ear-left', 'ear-right', 'audiogram', ...BANDS.map((hz) => `band-${hz}`), 'cap-note', ...BANDS.flatMap((hz) => [`aid-gain-value-${hz}`, `aid-gain-${hz}`]), 'aid-ratio', 'aid-ratio-1', 'aid-ratio-2', 'aid-ratio-3', 'aid-note', 'aid-reset', 'tinnitus', 'tinnitus-note', 'tinnitus-pitch-value', 'tinnitus-pitch', 'tinnitus-level-value', 'tinnitus-level', 'tinnitus-ear', 'tinnitus-ear-left', 'tinnitus-ear-right', 'tinnitus-ear-both', 'tinnitus-reset', 'made-note', 'footer-copyright', 'footer-version', 'footer-built', 'setup', 'check-left', 'check-right',
@@ -58,7 +58,7 @@ test('TC-134 T-018#AC-2 Latin woff2 fonts and licence texts are embedded; nothin
 
 test('TC-134 T-018#AC-2 only the used icons are inlined', () => {
   const names = [...body.matchAll(/data-icon="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(names, ['audio-lines', 'audio-waveform', 'activity', 'file-audio', 'mic', 'upload', 'ear', 'play', 'pause', 'sliders-horizontal']);
+  assert.deepEqual(names, ['activity', 'audio-lines', 'audio-waveform', 'activity', 'file-audio', 'mic', 'upload', 'ear', 'play', 'pause', 'sliders-horizontal']);
   assert.equal(body.match(/<svg/g).length, names.length);
 });
 

@@ -67,6 +67,7 @@ profile:
   severe_name: "Severe loss"
   severe_desc: "Much of speech may be inaudible."
 picture:
+  title: "Speech Banana Audiogram"
   speech: "Speech sounds"
   every: "Everyday sounds"
   speech_count: "{n} of {m} speech sounds heard"
@@ -159,8 +160,8 @@ aid:
   limits: "A hearing aid helps, but it cannot return hearing to normal."
   gain_label: "Gain at {hz} Hz"
 extras:
-  export: "Download audio (WAV)"
-  download_name: "hearing-loss-sim.wav"
+  export: "Download audio (MP3)"
+  download_name: "hearing-loss-sim.mp3"
   title: "Extras"
   tinnitus: "Add ringing (tinnitus)"
   tinnitus_help: "Tinnitus is ringing that only the person hears. This adds a similar tone to the audio with hearing loss."

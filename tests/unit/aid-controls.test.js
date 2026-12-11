@@ -187,7 +187,7 @@ test('TC-100 TC-103 T-013#AC-1 T-013#AC-2 the page has the aid toggle, note, and
   assert.ok(step.includes(copy.aid.without) && step.includes(copy.aid.with));
   assert.ok(!step.includes(copy.aid.compression_help), 'the compression note moved to Advanced (T-032)');
   assert.ok(step.includes(copy.aid.limits), 'limits');
-  const advanced = body.slice(advancedAt, body.indexOf('</details>'));
+  const advanced = body.slice(advancedAt, body.lastIndexOf('</details>'));
   for (const hz of BANDS) {
     const input = advanced.match(new RegExp(`<input[^>]*data-testid="aid-gain-${hz}"[^>]*>`))?.[0];
     assert.ok(input, `aid-gain-${hz}`);
@@ -207,7 +207,7 @@ test('TC-102 T-013#AC-1 edge: aid limits have their own messages and are shown b
   assert.equal(copy.errors.aid_ratio_range, 'That ratio is outside 1:1 to 3:1. Enter a value from 1:1 to 3:1.');
   const html = await buildHtml();
   const body = html.slice(html.indexOf('<body>'), html.indexOf('<script>'));
-  const advanced = body.slice(body.indexOf('data-testid="advanced"'), body.indexOf('</details>'));
+  const advanced = body.slice(body.indexOf('data-testid="advanced"'), body.lastIndexOf('</details>'));
   assert.ok(advanced.includes(copy.aid.range_hint), 'limits shown near the controls');
   assert.ok(html.includes('aid_gain_range') && html.includes('aid_ratio_range'), 'coded errors reach main.js');
 });
