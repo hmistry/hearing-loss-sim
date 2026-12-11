@@ -12,3 +12,4 @@ node_modules/
 test-results/
 playwright-report/
 dist/
+docs/hearing-loss-simulator-v1.pxd
