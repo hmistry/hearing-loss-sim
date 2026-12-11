@@ -75,13 +75,17 @@ export const delayWorker = (page, ms) => page.evaluate((v) => { globalThis.__spy
 export const waitPlaying = (page, value = true) =>
   expect.poll(async () => (await playback(page)).playing, { timeout: 10000 }).toBe(value);
 
-// Load the voice sample, press play, pass setup. Skip may or may not start playback by itself.
-export async function startPlaying(page) {
-  await id(page, 'sample-voice').click();
+// Load a built-in sample, press play, pass setup. Skip may or may not start playback by itself.
+// The 10 s sweep is the default; pass 'voice' where a case depends on speech. The voice tiles stay
+// disabled until decoding finishes (click waits), and a long render must end before play is pressed
+// again, or the second press would pause it.
+export async function startPlaying(page, sample = 'sweep') {
+  await id(page, `sample-${sample}`).click();
   await id(page, 'play').click();
   await id(page, 'setup-skip').click();
   await expect(id(page, 'setup')).toBeHidden();
   await page.waitForTimeout(700);
+  await expect(id(page, 'busy')).toBeHidden({ timeout: 30000 });
   if (!(await playback(page)).playing) await id(page, 'play').click();
   await waitPlaying(page);
 }

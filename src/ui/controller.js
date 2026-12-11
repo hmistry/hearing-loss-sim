@@ -30,6 +30,7 @@ export function createController({
   let quietRender = false; // the render last given to the player is nearly silent
   let ready = false; // sound setup was completed or skipped
   let setup = null; // while sound setup is open: {thenPlay}
+  let reference = null; // the Voice recording, for sound setup; null until it is decoded
   let exporting = false; // an export (both of its renders) is in flight; its renders are not tracked as job
 
   // A render is only reused for the settings it was made with. The original depends on the scene alone.
@@ -217,8 +218,11 @@ export function createController({
       closeSetup(true);
     },
     setupOpen: () => setup !== null,
+    setReference(voice) {
+      reference = voice;
+    },
     playSetupSound(name) {
-      const audio = setupSound(name);
+      const audio = setupSound(name, reference);
       if (!setup) return;
       player.stop(); // from the start, not from where the last one was
       player.play(audio, 'setup');

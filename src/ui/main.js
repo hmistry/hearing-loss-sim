@@ -15,6 +15,7 @@ import { bandName } from './bands.js';
 import { buildAudiogram } from './audiogram.js';
 import { nearestBand, dbAt, keyEdit } from '../core/audiogram.js';
 import { showGain, previewGain, nearestRatio } from './aid-fit.js';
+import { decodeVoice, soundControls } from './clips.js';
 
 const copy = __COPY__;
 const icons = __ICONS__;
@@ -275,6 +276,22 @@ function start() {
   });
   advanced.addEventListener('toggle', () => drawAudiogram(controller.settings()));
 
+  // The Voice recording is decoded once, at start. Until then, and if that fails, what needs it is disabled.
+  let voice = null;
+  let decoding = true;
+  let chosen = false; // a sound has been loaded
+  let taking = false; // the microphone is in use
+  const showControls = () => {
+    const state = soundControls({ voice: voice !== null, decoding, chosen, taking, rendering: controller.busy() });
+    tiles.voice.disabled = state.voiceDisabled;
+    tiles.noise.disabled = state.voiceDisabled;
+    find('reference').disabled = state.referenceDisabled;
+    play.disabled = state.playDisabled;
+    busy.hidden = !state.busy;
+    find('cancel').hidden = !state.cancel;
+    if (!state.cancel) progress.removeAttribute('value');
+  };
+
   const update = () => {
     drawPicture();
     const { playing, mode } = controller.playback();
@@ -300,8 +317,7 @@ function start() {
     profileDesc.textContent = copy.profile[`${profile}_desc`];
     drawAudiogram(controller.settings());
     now.textContent = playing ? nowPlaying[mode] : '';
-    busy.hidden = !controller.busy();
-    if (busy.hidden) progress.removeAttribute('value');
+    showControls();
     quietNote.hidden = !controller.quiet();
     if (controller.setupOpen() !== setup.open) {
       if (setup.open) setup.close();
@@ -332,6 +348,7 @@ function start() {
     }
   };
   const showSource = (label, audio, pressed) => {
+    chosen = true;
     controller.load(audio);
     sourceInfo.textContent = describeSource(label, audio.left.length / audio.sampleRate);
     for (const [tile, button] of Object.entries({ ...tiles, file: fileTile, record: recordTile })) {
@@ -348,13 +365,15 @@ function start() {
     session?.cancel();
     session = null;
     panel = null;
-    play.disabled = false;
+    taking = false;
+    showControls();
     recordPanel.replaceChildren();
   };
+  // Voice in noise is the plain recording until its talkers are mixed in (T-038).
   const loadSample = (name) => {
     leaveRecording();
     loading++;
-    showSource(copy.input[name], makeSample(name), name);
+    showSource(copy.input[name], name === 'sweep' ? makeSample(name) : voice, name);
   };
   // 48 kHz context: the browser resamples while decoding. Two channels at most.
   const decode = async (bytes) => {
@@ -421,8 +440,8 @@ function start() {
       return;
     }
     error.hidden = true;
-    controller.stop(); // the speakers must not play into the microphone
-    play.disabled = true;
+    taking = true;
+    controller.stop(); // the speakers must not play into the microphone; the redraw disables Play
     const request = ++loading;
     const ui = panel;
     ui.button.disabled = true;
@@ -435,7 +454,8 @@ function start() {
     } catch (e) {
       if (request !== loading) return;
       ui.button.disabled = false;
-      play.disabled = false;
+      taking = false;
+      showControls();
       fail(codeOf(e));
       return;
     }
@@ -472,7 +492,8 @@ function start() {
       unwatch();
       unhide();
       if (session === take) session = null;
-      play.disabled = session !== null;
+      taking = session !== null;
+      showControls();
       ui.button.classList.remove('recording');
       ui.button.setAttribute('aria-label', copy.input.record);
       ui.button.disabled = false;
@@ -646,8 +667,20 @@ function start() {
       for (const other of volumes) if (other !== volume) other.value = volume.value;
     });
   }
-  loadSample('voice');
   Object.defineProperty(window, '__hearingSim', { value: controller.inspector() });
+  update();
+  decodeVoice(decode).then((audio) => {
+    voice = audio;
+    decoding = false;
+    controller.setReference(audio);
+    // A sound chosen meanwhile stays.
+    if (chosen) update();
+    else showSource(copy.input.voice, audio, 'voice');
+  }, () => {
+    decoding = false;
+    update();
+    fail('recordings_failed');
+  });
 }
 
 try {

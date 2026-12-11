@@ -6,6 +6,7 @@ import { scaleToScene } from '../../src/dsp/level.js';
 import { simulateLoss } from '../../src/dsp/loss.js';
 import { render, setupSound, MAKEUP_DB } from '../../src/dsp/render.js';
 import { makeSample } from '../../src/dsp/samples.js';
+import { syntheticSample } from '../helpers/synthetic-voice.js';
 import { createPlayer } from '../../src/ui/player.js';
 
 const FS = 48000;
@@ -39,7 +40,7 @@ test('TC-146 T-027#AC-1 the makeup is a positive gain in dB', () => {
 });
 
 test('TC-146 T-027#AC-1 voice is audible at the default volume in every mode, and the limits hold', () => {
-  const voice = makeSample('voice');
+  const voice = syntheticSample('voice');
   const original = render(voice, settings, 'original');
   const loss = render(voice, settings, 'loss');
   assert.ok(atSpeakers(original, DEFAULT_VOLUME) >= -40, `original ${atSpeakers(original, DEFAULT_VOLUME)}`);
@@ -52,7 +53,7 @@ test('TC-146 T-027#AC-1 voice is audible at the default volume in every mode, an
 
 test('TC-146 T-027#AC-1 the same makeup applies to original, loss and aided, whatever the input', () => {
   const gain = 10 ** (MAKEUP_DB / 20);
-  const input = makeSample('noise');
+  const input = syntheticSample('noise');
   const none = { scene: 65, ears: { left: PRESETS.normal, right: PRESETS.normal } };
   const scaled = scaleToScene(input, 65);
   const out = render(input, none, 'original');
@@ -61,7 +62,7 @@ test('TC-146 T-027#AC-1 the same makeup applies to original, loss and aided, wha
 });
 
 test('TC-146 T-027#AC-1 the loudest scene is scaled down smoothly, not clipped', () => {
-  const voice = makeSample('voice');
+  const voice = syntheticSample('voice');
   const gain = 10 ** (MAKEUP_DB / 20);
   const loud = scaleToScene(voice, 80);
   assert.ok(peak(loud.left) * gain > 2, 'the case needs to overshoot the ceiling');
@@ -86,7 +87,7 @@ test('TC-146 T-027#AC-1 loud inputs and loud scenes stay within -1 dBFS and -10 
   for (const scene of [50, 65, 80]) {
     const s = { ...settings, scene, aid, tinnitus: { enabled: true, freq: 4000, levelDb: -20, ear: 'both' } };
     for (const mode of ['original', 'loss', 'aided']) {
-      for (const input of [loud(1), loud(0.001), makeSample('voice'), makeSample('sweep')]) {
+      for (const input of [loud(1), loud(0.001), syntheticSample('voice'), makeSample('sweep')]) {
         assertSafe(render(input, s, mode), `${mode} scene ${scene}`);
       }
     }
@@ -95,18 +96,18 @@ test('TC-146 T-027#AC-1 loud inputs and loud scenes stay within -1 dBFS and -10 
 
 test('TC-146 T-027#AC-1 setup check tones and reference voice are audible at default and limited', () => {
   for (const name of ['left', 'right', 'reference']) {
-    const out = setupSound(name);
+    const out = setupSound(name, syntheticSample('voice'));
     assertSafe(out, name);
     const ch = name === 'right' ? out.right : out.left;
     assert.ok(rmsDb(ch) + 20 * Math.log10(DEFAULT_VOLUME) >= -46, `${name} ${rmsDb(ch)}`);
   }
-  const reference = setupSound('reference');
-  const original = render(makeSample('voice'), settings, 'original');
+  const reference = setupSound('reference', syntheticSample('voice'));
+  const original = render(syntheticSample('voice'), settings, 'original');
   assert.ok(Math.abs(rmsDb(reference.left) - rmsDb(original.left)) < 0.5, 'reference is the Original voice');
 });
 
 test('TC-146 T-027#AC-1 calibration is unchanged: simulateLoss and scaleToScene give the same levels', () => {
-  const voice = makeSample('voice');
+  const voice = syntheticSample('voice');
   const scaled = scaleToScene(voice, 65);
   assert.ok(Math.abs(rmsDb(scaled.left) - -35) < 0.1);
   const loss = simulateLoss(scaled, settings.ears);

@@ -41,6 +41,7 @@ test('TC-117 choosing Your file opens a picker that also accepts drops', async (
   await expect(id(page, 'file-input')).toHaveCount(0);
   await fileTile(page).click();
   await expect(id(page, 'file-input')).toBeAttached();
+  await expectSourceLoaded(page);
   const before = await source(page);
   const path = wavFile('dropped.wav', 1);
   const b64 = (await import('node:fs')).readFileSync(path).toString('base64');

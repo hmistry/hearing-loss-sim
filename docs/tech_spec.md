@@ -131,7 +131,7 @@ tinnitus-pitch, tinnitus-level, tinnitus-ear, export.
 `window.__hearingSim = {getSettings(), getSource(), getRendered(mode), getPlayback() → {playing, mode,
 position, volume}}`, read-only.
 `error` carries `data-code`: file_read, file_long, memory, mic_denied, mic_missing, mic_unavailable,
-mic_silent, unsupported, value_range, generic. A failed or cancelled load keeps the previous source.
+mic_silent, unsupported, value_range, generic, recordings_failed. A failed or cancelled load keeps the previous source.
 
 Player rules
 - No audio before setup is completed or skipped; opening setup stops playback. Skip sets volume to 0.25.
@@ -141,7 +141,8 @@ Player rules
   until the new one is ready. Cancel stops playback; stale audio is never played as the new setting.
 - `mode-processed` plays `aided` when the aid is enabled, else `loss`; toggling the aid re-renders in place.
 - Until decoded: Voice and Voice in noise tiles, Play, the bar (0:00 / 0:00) and the setup reference are
-  disabled and `busy` shows "Preparing sound..." without Cancel. Decode failure shows error
+  disabled and `busy` shows "Preparing sound..." without Cancel. Choosing sweep, a file or a recording
+  meanwhile enables Play and the bar. Decode failure shows error
   `recordings_failed`; sweep, file and record work; in setup the reference stays disabled, Ready and Skip
   work. A newer choice supersedes a pending one.
 - Recordings: Voice 32.8 s ±0.2; every talker is at least 1 s longer. The noise step is UI state (default

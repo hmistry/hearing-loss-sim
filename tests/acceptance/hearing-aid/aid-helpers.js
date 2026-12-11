@@ -35,4 +35,22 @@ export async function aidSettings(profile, patch = {}) {
 export function expectedAid(gain, spl, ratio) {
   return Math.min(50, Math.max(0, gain + (65 - Math.max(spl, 50)) * (1 - 1 / ratio)));
 }
+// Generated test signals (the built-in voice is a recording, not available to node tests).
+// Speech-like: harmonics of a wandering pitch plus hiss, in 4 Hz syllables with a pause every 2 s.
+export function speechLike(seconds = 6, seed = 3) {
+  const n = Math.round(seconds * FS);
+  const hiss = noise(n, 1, seed);
+  let phase = 0;
+  const x = Float32Array.from({ length: n }, (_, i) => {
+    const t = i / FS;
+    phase += (2 * Math.PI * (200 + 40 * Math.sin(2 * Math.PI * 0.7 * t))) / FS;
+    let v = 0;
+    for (let k = 1; k <= 30; k++) v += Math.sin(k * phase) / k;
+    const envelope = t % 2 > 1.7 ? 0 : Math.sin(Math.PI * ((t * 4) % 1)) ** 2;
+    return envelope * (0.06 * v + 0.02 * hiss[i]);
+  });
+  return audio(x);
+}
+export const noiseLike = (seconds = 6) => audio(noise(seconds * FS, 0.1, 5), noise(seconds * FS, 0.1, 9));
+
 export { assert };

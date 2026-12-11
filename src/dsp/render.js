@@ -2,7 +2,7 @@ import { applyAid } from './aid.js';
 import { scaleToScene } from './level.js';
 import { simulateLoss } from './loss.js';
 import { addTinnitus, limit } from './safety.js';
-import { checkTone, makeSample } from './samples.js';
+import { checkTone } from './samples.js';
 
 const MODES = ['original', 'loss', 'aided'];
 // Playback makeup, after the loss and aid and before the tinnitus and `limit`: the same for every mode and
@@ -34,7 +34,17 @@ export function render(source, settings, mode, onProgress = () => {}) {
   return out;
 }
 
-// The sounds of sound setup: 'left', 'right' or 'reference'. They take no settings, so their level is fixed.
-export function setupSound(name) {
-  return limit(amplify(name === 'reference' ? scaleToScene(makeSample('voice'), 65) : checkTone(name)));
+const REFERENCE_SECONDS = 6;
+
+const opening = ({ left, right, sampleRate }) => {
+  const end = REFERENCE_SECONDS * sampleRate;
+  return { left: left.subarray(0, end), right: right.subarray(0, end), sampleRate };
+};
+
+// The sounds of sound setup: 'left', 'right' or 'reference' (the start of `voice`, the Voice recording). They take
+// no settings, so their level is fixed.
+export function setupSound(name, voice) {
+  if (name !== 'reference') return limit(amplify(checkTone(name)));
+  if (!voice) throw new RangeError('no voice');
+  return limit(amplify(scaleToScene(opening(voice), 65)));
 }

@@ -6,13 +6,16 @@ test('TC-001 voice is loaded on open; each sample loads and plays', async ({ pag
   await open(page);
   await expectSourceLoaded(page);
   const voice = await source(page);
-  expect(voice.length).toBe(6 * 48000);
+  // the recording, 32.8 s +-0.2
+  expect(voice.length).toBeGreaterThanOrEqual(32.6 * 48000);
+  expect(voice.length).toBeLessThanOrEqual(33.0 * 48000);
   await id(page, 'sample-noise').click();
   await expect.poll(async () => (await source(page)).hash).not.toBe(voice.hash);
   const noise = await source(page);
+  expect(noise.length).toBe(voice.length);
   await id(page, 'sample-sweep').click();
   await expect.poll(async () => (await source(page)).hash).not.toBe(noise.hash);
-  expect((await source(page)).length).toBe(6 * 48000);
+  expect((await source(page)).length).toBe(10 * 48000);
   await expectPlays(page);
   await id(page, 'sample-voice').click();
   await expect.poll(async () => (await source(page)).hash).toBe(voice.hash);

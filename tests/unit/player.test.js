@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initialSettings } from '../../src/core/state.js';
 import { PRESETS } from '../../src/dsp/constants.js';
-import { makeSample } from '../../src/dsp/samples.js';
+import { syntheticSample } from '../helpers/synthetic-voice.js';
 import { render } from '../../src/dsp/render.js';
 import { createRenderer } from '../../src/ui/renderer.js';
 import { createPlayer } from '../../src/ui/player.js';
@@ -162,7 +162,7 @@ function wired() {
     onProgress: (f) => progress.push(f),
     onError: (e) => errors.push(e),
   });
-  controller.load(makeSample('voice'));
+  controller.load(syntheticSample('voice'));
   controller.openSetup();
   controller.closeSetup(true);
   // Every worker is flushed, terminated ones too: a late answer must be harmless.
@@ -175,7 +175,7 @@ function wired() {
 const rendered = (mode, scene = 65, ears) => {
   const s = { ...initialSettings(), scene };
   if (ears) s.ears = { left: ears, right: ears };
-  return render(makeSample('voice'), s, mode);
+  return render(syntheticSample('voice'), s, mode);
 };
 
 test('TC-052 T-004#AC-1 play fades in over 50 ms through its own gain, then the volume', async () => {
@@ -485,7 +485,7 @@ test('TC-058 T-004#AC-3 edge: play during the first render cancels it; stop twic
 test('TC-058 T-004#AC-3 edge: loading another source cancels the waiting render', async () => {
   const { context, workers, controller, flush } = wired();
   controller.togglePlay();
-  controller.load(makeSample('voice'));
+  controller.load(syntheticSample('voice'));
   assert.equal(controller.busy(), false);
   assert.equal(workers[0].terminated, true);
   await flush();
@@ -544,7 +544,7 @@ test('TC-052 T-004#AC-1 the worker marks a loss render more than 30 dB below the
     let reply = null;
     scope.postMessage = (data) => { if (data.audio) reply = data.audio; };
     const settings = { ...initialSettings(), scene, ears: { left: thresholds, right: thresholds } };
-    scope.onmessage({ data: { id: 1, source: makeSample('voice'), settings, mode: 'loss' } });
+    scope.onmessage({ data: { id: 1, source: syntheticSample('voice'), settings, mode: 'loss' } });
     return reply.quiet;
   };
   assert.equal(await run(50, PRESETS.severe), true);

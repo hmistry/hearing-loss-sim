@@ -4,8 +4,8 @@ feature: audio-input
 tier: high
 size: M
 depends_on: []
-status: todo
-note: ''
+status: review
+note: "Tests expect each mp3 embedded once as raw base64; bar seeks on change; sweep enables Play while decoding"
 fr:
 - FR-1
 - FR-7

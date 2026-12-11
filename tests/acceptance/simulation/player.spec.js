@@ -41,7 +41,7 @@ test('TC-015 toggling Original/processed or scene during playback keeps position
 
 test('TC-016 volume, meter and the quiet note are available during playback', async ({ page }) => {
   await open(page);
-  await startPlaying(page);
+  await startPlaying(page, 'voice');
   for (const name of ['volume', 'meter']) await expect(id(page, name)).toBeVisible();
   await expect(id(page, 'volume')).toBeEnabled();
   await expect(id(page, 'quiet-note')).toBeHidden();
@@ -64,7 +64,7 @@ test('TC-050 offline: voice sample plays original and loss from render output on
   page.on('request', (r) => requests.push(r.url()));
   await open(page);
   await context.setOffline(true);
-  await startPlaying(page);
+  await startPlaying(page, 'voice');
   await id(page, 'mode-original').click();
   await expect.poll(async () => (await playback(page)).mode).toBe('original');
   await expect.poll(() => matchesRendered(page, 'original')).toBe(true);

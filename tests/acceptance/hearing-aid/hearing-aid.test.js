@@ -2,7 +2,7 @@
 import test from 'node:test';
 import {
   assert, BANDS, FS, audio, flat, sine, noise, rmsDb, load, src, nalr, assertClose, aidOf, toneSpl, gainDb,
-  aidSettings, expectedAid,
+  aidSettings, expectedAid, speechLike, noiseLike,
 } from './aid-helpers.js';
 import { assertSafe, assertSame } from '../simulation/audio-helpers.js';
 
@@ -113,8 +113,7 @@ async function chain(source, s) {
 
 test('TC-025 aided render equals loss simulation applied to the aided original', async () => {
   const { render } = await load.render();
-  const { makeSample } = await src('dsp/samples.js');
-  const voice = makeSample('voice');
+  const voice = speechLike();
   for (const profile of ['moderate', 'age']) {
     const s = await aidSettings(profile);
     assertSame(render(voice, s, 'aided').left, (await chain(voice, s)).left, 1e-5, `${profile} left`);
@@ -124,8 +123,7 @@ test('TC-025 aided render equals loss simulation applied to the aided original',
 
 test('TC-098 aided mode runs original, aid, loss, limit; original and loss modes ignore the aid (T-012#AC-3)', async () => {
   const { render } = await load.render();
-  const { makeSample } = await src('dsp/samples.js');
-  const voice = makeSample('voice');
+  const voice = speechLike();
   const s = await aidSettings('moderate');
   const aided = render(voice, s, 'aided');
   const want = await chain(voice, s);
@@ -142,8 +140,7 @@ test('TC-098 aided mode runs original, aid, loss, limit; original and loss modes
 
 test('TC-099 aided edge: normal ears equal loss render; silent and tiny input safe; progress reported (T-012#AC-3)', async () => {
   const { render } = await load.render();
-  const { makeSample } = await src('dsp/samples.js');
-  const voice = makeSample('voice');
+  const voice = speechLike();
   const s = await aidSettings('normal');
   assertSame(render(voice, s, 'aided').left, render(voice, s, 'loss').left, 1e-5, 'zero gains = loss render');
   const silent = audio(new Float32Array(FS));
@@ -224,7 +221,7 @@ test('TC-028 maximum gain with a loud scene stays within the FR-7 limits', async
   const s = await aidSettings('severe', { scene: 80 });
   const max = { gains: flat(50), ratio: 3 };
   s.aid = { enabled: true, left: max, right: max };
-  const inputs = [makeSample('voice'), makeSample('noise'), makeSample('sweep'), audio(noise(FS, 4)), audio(sine(1000, 1, FS))];
+  const inputs = [speechLike(), noiseLike(), makeSample('sweep'), audio(noise(FS, 4)), audio(sine(1000, 1, FS))];
   for (const [i, input] of inputs.entries()) {
     for (const profile of ['severe', 'normal', 'moderate']) {
       const ss = { ...s, ...(await aidSettings(profile, { scene: 80 })), aid: s.aid };

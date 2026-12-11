@@ -34,6 +34,7 @@ test('TC-020 the disclaimer is visible', async ({ page }) => {
 
 test('TC-062 no audio before setup is passed; opening setup stops playback', async ({ page }) => {
   await open(page);
+  await id(page, 'sample-sweep').click();
   await id(page, 'play').click();
   await expect(id(page, 'setup')).toBeVisible();
   await page.waitForTimeout(1000);
@@ -41,6 +42,7 @@ test('TC-062 no audio before setup is passed; opening setup stops playback', asy
   expect((await playback(page)).playing).toBe(false);
   await id(page, 'setup-done').click();
   await page.waitForTimeout(700);
+  await expect(id(page, 'busy')).toBeHidden({ timeout: 30000 });
   if (!(await playback(page)).playing) await id(page, 'play').click();
   await waitPlaying(page);
   await id(page, 'setup-reopen').click();

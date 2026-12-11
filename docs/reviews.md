@@ -23,3 +23,4 @@
 | T-015 | critical | 2 | 2 | approved after fix | 1 fixed (shared commit helper, tinnitus error message), perf loop |
 | T-014 | med | 1 | 2 | approved after fix | 1 fixed (export vs play render clash) |
 | T-020 T-021 T-022 T-023 | med | 1 | 2 | approved after fix | 1 fixed (duplicated band-name helper, chart literal) |
+| T-037 | high | 1 | 1 | approved | N/A |

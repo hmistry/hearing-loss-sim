@@ -1,4 +1,4 @@
-// Builds dist/hearing-sim.html: one file, with the JS, worker, CSS, copy, fonts and icons inlined.
+// Builds dist/hearing-sim.html: one file, with the JS, worker, CSS, copy, fonts, icons and recordings inlined.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -20,6 +20,13 @@ async function bundle(entry, define = {}) {
   });
   return result.outputFiles[0].text;
 }
+
+// The recordings, as the base64 of their bytes: once each, in the main bundle only (never the worker).
+const clip = (name) => readFileSync(path(`src/assets/audio/${name}.mp3`)).toString('base64');
+const clips = () => ({
+  voice: clip('hearing-sentences-female'),
+  talkers: ['talker-1-female', 'talker-2-male', 'talker-3-female', 'talker-4-female'].map(clip),
+});
 
 // Latin subsets only, as data URIs: the page may not fetch anything.
 function fontFaces() {
@@ -84,6 +91,7 @@ export async function buildHtml() {
   const worker = await bundle('src/ui/worker.js');
   const js = await bundle('src/ui/main.js', {
     __COPY__: JSON.stringify(copy), __WORKER__: JSON.stringify(worker), __ICONS__: JSON.stringify(chartIcons()),
+    __CLIPS__: JSON.stringify(clips()),
   });
   const css = licences() + fontFaces() + readFileSync(path('src/ui/style.css'), 'utf8');
   const built = new Date().toISOString().slice(0, 10);

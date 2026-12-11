@@ -1,39 +1,29 @@
-// T-007#AC-1: TC-071 (makeSample twice gives identical 6 s stereo audio, the picker loads each).
+// T-007#AC-1: TC-071 (makeSample twice gives identical 10 s sweep audio, the picker has a tile for each sound).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeSample } from '../../src/dsp/samples.js';
 import { describeSource } from '../../src/core/source.js';
 import { buildHtml } from '../../scripts/build.mjs';
-import { assertSameAudio, assertDifferentAudio } from './helpers/same-audio.js';
+import { assertSameAudio } from './helpers/same-audio.js';
 
 const FS = 48000;
-const KINDS = ['voice', 'noise', 'sweep'];
 
-test('TC-071 T-007#AC-1 each sample is identical on every call, 6 s stereo, finite and not silent', () => {
-  for (const kind of KINDS) {
-    const a = makeSample(kind);
-    const b = makeSample(kind);
-    assert.equal(a.sampleRate, FS, kind);
-    assert.equal(a.left.length, 6 * FS, kind);
-    assert.equal(a.right.length, 6 * FS, kind);
-    assert.ok(a.left instanceof Float32Array && a.right instanceof Float32Array, kind);
-    assertSameAudio(a.left, b.left, `${kind} left`);
-    assertSameAudio(a.right, b.right, `${kind} right`);
-    assert.ok(a.left.every(Number.isFinite), kind);
-    const peak = a.left.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
-    assert.ok(peak > 0.05 && peak <= 1, `${kind} peak ${peak}`);
-    assert.notEqual(a.left, b.left, `${kind} returns fresh buffers`);
-  }
+test('TC-071 T-007#AC-1 the sweep is identical on every call, 10 s stereo, finite and not silent', () => {
+  const a = makeSample('sweep');
+  const b = makeSample('sweep');
+  assert.equal(a.sampleRate, FS);
+  assert.equal(a.left.length, 10 * FS);
+  assert.equal(a.right.length, 10 * FS);
+  assert.ok(a.left instanceof Float32Array && a.right instanceof Float32Array);
+  assertSameAudio(a.left, b.left, 'left');
+  assertSameAudio(a.right, b.right, 'right');
+  assert.ok(a.left.every(Number.isFinite));
+  const peak = a.left.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  assert.ok(peak > 0.05 && peak <= 1, `peak ${peak}`);
+  assert.notEqual(a.left, b.left, 'returns fresh buffers');
 });
 
-test('TC-071 T-007#AC-1 the three samples differ from each other', () => {
-  const [v, n, s] = KINDS.map((k) => makeSample(k).left);
-  assertDifferentAudio(v, n, 'voice, noise');
-  assertDifferentAudio(v, s, 'voice, sweep');
-  assertDifferentAudio(n, s, 'noise, sweep');
-});
-
-test('TC-071 T-007#AC-1 sweep rises in pitch; noise is voice plus noise in the pauses', () => {
+test('TC-071 T-007#AC-1 the sweep rises in pitch', () => {
   const crossings = (x, from, to) => {
     let c = 0;
     for (let i = from + 1; i < to; i++) if (x[i - 1] < 0 !== x[i] < 0) c++;
@@ -41,13 +31,8 @@ test('TC-071 T-007#AC-1 sweep rises in pitch; noise is voice plus noise in the p
   };
   const sweep = makeSample('sweep').left;
   const early = crossings(sweep, FS / 2, FS);
-  const late = crossings(sweep, 5 * FS, 5.5 * FS);
+  const late = crossings(sweep, 9 * FS, 9.5 * FS);
   assert.ok(late > 3 * early, `crossings ${early} then ${late}`);
-  // Voice pauses 7 of 8 syllables in: 1.75 s to 2 s is silent in voice, filled with noise in noise.
-  const voice = makeSample('voice').left.slice(1.8 * FS, 1.95 * FS);
-  const noise = makeSample('noise').left.slice(1.8 * FS, 1.95 * FS);
-  assert.ok(voice.every((v) => v === 0));
-  assert.ok(noise.some((v) => Math.abs(v) > 0.01));
 });
 
 test('TC-071 T-007#AC-1 an unknown sample id throws RangeError', () => {

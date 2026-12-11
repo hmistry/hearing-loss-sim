@@ -12,6 +12,7 @@ import { limit } from '../../src/dsp/safety.js';
 import { createPlayer } from '../../src/ui/player.js';
 import { createController } from '../../src/ui/controller.js';
 import { layout } from '../../src/ui/layout.js';
+import { syntheticSample } from '../helpers/synthetic-voice.js';
 import { assertSameAudio, makeup } from './helpers/same-audio.js';
 
 const FS = 48000;
@@ -190,7 +191,8 @@ test('TC-064 T-005#AC-2 edge: other ear names are rejected', () => {
 test('TC-064 T-005#AC-2 setup sounds are the tones and the 65 dB voice, through limit', () => {
   assertSameAudio(renders.setupSound('left'), limit(makeup(samples.checkTone('left'))), 'left');
   assertSameAudio(renders.setupSound('right'), limit(makeup(samples.checkTone('right'))), 'right');
-  assertSameAudio(renders.setupSound('reference'), limit(makeup(scaleToScene(samples.makeSample('voice'), 65))), 'reference');
+  const voice = syntheticSample('voice');
+  assertSameAudio(renders.setupSound('reference', voice), limit(makeup(scaleToScene(voice, 65))), 'reference');
 });
 
 test('TC-064 T-005#AC-2 setup plays the same buffers whatever the settings', async () => {
@@ -199,6 +201,7 @@ test('TC-064 T-005#AC-2 setup plays the same buffers whatever the settings', asy
   loud.tinnitus = { enabled: true, freq: 4000, levelDb: -20, ear: 'both' };
   for (const settings of [initialSettings(), loud]) {
     const { context, controller, calls } = fresh({ settings });
+    controller.setReference(syntheticSample('voice'));
     controller.setVolume(1);
     controller.setMode('original');
     controller.openSetup();
@@ -206,7 +209,7 @@ test('TC-064 T-005#AC-2 setup plays the same buffers whatever the settings', asy
       context.currentTime = i * 10;
       controller.playSetupSound(name);
       const { buffer, offset } = context.sources[i];
-      const expected = renders.setupSound(name);
+      const expected = renders.setupSound(name, syntheticSample('voice'));
       assertSameAudio(buffer.data[0], expected.left, `${name} left`);
       assertSameAudio(buffer.data[1], expected.right, `${name} right`);
       assert.equal(offset, 0);
@@ -219,6 +222,7 @@ test('TC-064 T-005#AC-2 setup plays the same buffers whatever the settings', asy
 test('TC-064 T-005#AC-2 edge: repeated presses start over, one sound at a time; closing ends it', async () => {
   const { context, controller } = fresh();
   controller.openSetup();
+  controller.setReference(syntheticSample('voice'));
   controller.playSetupSound('reference');
   context.currentTime = 1;
   controller.playSetupSound('reference');

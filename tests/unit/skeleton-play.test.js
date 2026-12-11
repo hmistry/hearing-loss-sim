@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initialSettings } from '../../src/core/state.js';
-import { makeSample } from '../../src/dsp/samples.js';
+import { syntheticSample } from '../helpers/synthetic-voice.js';
 import { render } from '../../src/dsp/render.js';
 import { createRenderer } from '../../src/ui/renderer.js';
 import { createPlayer } from '../../src/ui/player.js';
@@ -83,14 +83,14 @@ function setup({ worker = fakeWorker() } = {}) {
   controller = createController({
     render: renderer.render, player, settings: initialSettings(), onError: (e) => errors.push(e),
   });
-  controller.load(makeSample('voice'));
+  controller.load(syntheticSample('voice'));
   controller.openSetup();
   controller.closeSetup(true);
   const live = () => context.sources.filter((s) => s.started && !s.stopped);
   return { worker, context, controller, errors, live };
 }
 
-const expected = (mode) => render(makeSample('voice'), initialSettings(), mode);
+const expected = (mode) => render(syntheticSample('voice'), initialSettings(), mode);
 const assertPlays = (source, mode) => {
   const want = expected(mode);
   assertSameAudio(source.buffer.data[0], want.left, `${mode} left`);
@@ -175,7 +175,7 @@ test('TC-049 T-003#AC-2 edge: stop or reload before the render arrives plays not
   assert.equal(context.sources.length, 0);
   controller.setMode('original');
   controller.togglePlay();
-  controller.load(makeSample('voice'));
+  controller.load(syntheticSample('voice'));
   await worker.flush();
   assert.equal(context.sources.length, 0);
   assert.equal(controller.rendered('original'), null, 'a render of the old source is not kept');
@@ -231,7 +231,7 @@ test('TC-049 T-003#AC-2 edge: a failed switch stops the old audio', async () => 
     settings: initialSettings(),
     onError: (e) => errors.push(e),
   });
-  controller.load(makeSample('voice'));
+  controller.load(syntheticSample('voice'));
   controller.openSetup();
   controller.closeSetup(true);
   controller.togglePlay();
@@ -246,10 +246,10 @@ test('TC-049 T-003#AC-2 edge: a failed switch stops the old audio', async () => 
 test('TC-049 T-003#AC-2 edge: a crashed worker rejects waiting and later renders', async () => {
   const worker = fakeWorker();
   const renderer = createRenderer(() => worker);
-  const waiting = renderer.render(makeSample('voice'), initialSettings(), 'loss');
+  const waiting = renderer.render(syntheticSample('voice'), initialSettings(), 'loss');
   worker.onerror({ message: 'blocked' });
   await assert.rejects(waiting);
-  const later = renderer.render(makeSample('voice'), initialSettings(), 'loss');
+  const later = renderer.render(syntheticSample('voice'), initialSettings(), 'loss');
   worker.onerror({ message: 'blocked' });
   await assert.rejects(later);
 });
@@ -275,7 +275,7 @@ test('TC-049 T-003#AC-2 the test hook is read-only: changing what it returns cha
   hook.getSettings().scene = 80;
   hook.getPlayback().volume = 1;
   assertSameAudio(hook.getRendered('loss'), expected('loss'), 'rendered');
-  assertSameAudio(hook.getSource(), makeSample('voice'), 'source');
+  assertSameAudio(hook.getSource(), syntheticSample('voice'), 'source');
   assert.equal(hook.getSettings().scene, 65);
   assert.equal(hook.getPlayback().volume, 0.25);
   controller.togglePlay();

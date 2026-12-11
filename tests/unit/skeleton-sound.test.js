@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { PRESETS } from '../../src/dsp/constants.js';
 import { makeSample } from '../../src/dsp/samples.js';
 import { initialSettings } from '../../src/core/state.js';
+import { syntheticSample } from '../helpers/synthetic-voice.js';
 import { assertSameAudio } from './helpers/same-audio.js';
 
 const FS = 48000;
@@ -14,16 +15,16 @@ const rmsDb = (x, from = 0, to = x.length) => {
 };
 
 test('TC-049 T-003#AC-2 voice is 6 s of 48 kHz stereo, identical on every call', () => {
-  const a = makeSample('voice');
+  const a = syntheticSample('voice');
   assert.equal(a.sampleRate, FS);
   assert.equal(a.left.length, 6 * FS);
   assertSameAudio(a.right, a.left, 'channels');
   assert.notEqual(a.right.buffer, a.left.buffer);
-  assertSameAudio(makeSample('voice'), a, 'repeat');
+  assertSameAudio(syntheticSample('voice'), a, 'repeat');
 });
 
 test('TC-049 T-003#AC-2 voice is audible, finite, within full scale and has syllables', () => {
-  const { left } = makeSample('voice');
+  const { left } = syntheticSample('voice');
   assert.ok(left.every((v) => Number.isFinite(v) && Math.abs(v) <= 0.9));
   assert.ok(rmsDb(left) > -30);
   const blocks = [];
@@ -32,13 +33,13 @@ test('TC-049 T-003#AC-2 voice is audible, finite, within full scale and has syll
 });
 
 test('TC-049 T-003#AC-2 voice has energy above 3 kHz (consonant bursts)', () => {
-  const { left } = makeSample('voice');
+  const { left } = syntheticSample('voice');
   const high = left.map((v, i) => (v - 2 * (left[i - 1] ?? 0) + (left[i - 2] ?? 0)) / 4);
   assert.ok(rmsDb(high) > rmsDb(left) - 35);
 });
 
 test('TC-049 T-003#AC-2 edge: unknown sample names are rejected', () => {
-  for (const name of ['', 'VOICE', 'bogus', undefined]) assert.throws(() => makeSample(name), RangeError);
+  for (const name of ['', 'voice', 'bogus', undefined]) assert.throws(() => makeSample(name), RangeError);
 });
 
 test('TC-049 T-003#AC-2 initial settings are the data model defaults', () => {

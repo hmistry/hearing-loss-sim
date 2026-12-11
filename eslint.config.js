@@ -10,7 +10,7 @@ const browser = readonly([
   'atob', 'DataTransfer', 'File', 'DOMException', 'getComputedStyle',
 ]);
 // Filled in by scripts/build.mjs.
-const injected = readonly(['__COPY__', '__WORKER__', '__ICONS__']);
+const injected = readonly(['__COPY__', '__WORKER__', '__ICONS__', '__CLIPS__']);
 
 export default defineConfig([
   globalIgnores(['delete/', 'dist/', 'mockups/', 'tools/', 'test-results/', 'playwright-report/']),
@@ -40,7 +40,7 @@ export default defineConfig([
   },
   // src/dsp and src/core get no environment globals: they must stay pure.
   { files: ['src/ui/**/*.js'], languageOptions: { globals: browser } },
-  { files: ['src/ui/main.js'], languageOptions: { globals: injected } },
+  { files: ['src/ui/main.js', 'src/ui/clips.js'], languageOptions: { globals: injected } },
   { files: ['scripts/**', 'tests/**', '*.config.js'], languageOptions: { globals: node } },
   // Playwright callbacks run in the page.
   { files: ['tests/acceptance/**', 'playwright.config.js'], languageOptions: { globals: browser } },
