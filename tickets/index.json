@@ -1,18 +1,19 @@
 {
  "counts": {
   "feature": {
-   "audio-input": 8,
-   "audiogram": 4,
+   "audio-input": 9,
+   "audiogram": 5,
    "extras": 6,
    "hearing-aid": 5,
    "profiles": 5,
    "simulation": 13
   },
   "status": {
-   "done": 41
+   "done": 41,
+   "todo": 2
   }
  },
- "generated": "2026-12-11T02:25:43Z",
+ "generated": "2026-12-11T04:38:16Z",
  "tickets": [
   {
    "depends_on": [],
@@ -500,6 +501,30 @@
    "status": "done",
    "tier": "med",
    "title": "Highlight Your file and Record as soon as they are chosen"
+  },
+  {
+   "depends_on": [
+    "T-031"
+   ],
+   "feature": "audiogram",
+   "id": "T-042",
+   "path": "tickets/audiogram/T-042.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "high",
+   "title": "Copy the selected ear to both when Same for both ears is ticked"
+  },
+  {
+   "depends_on": [
+    "T-041"
+   ],
+   "feature": "audio-input",
+   "id": "T-043",
+   "path": "tickets/audio-input/T-043.yaml",
+   "size": "S",
+   "status": "todo",
+   "tier": "high",
+   "title": "Make the file drop area usable from the keyboard"
   }
  ]
 }

@@ -92,3 +92,31 @@ cases:
   - T-031#AC-1
   status: todo
   title: Given Advanced, when opened, then the checkbox is above the ear selector with blue Left and red Right, 26 px navy checkboxes and tinnitus under Extras
+- id: TC-207
+  tier: high
+  type: unit
+  traces_to:
+  - T-042#AC-1
+  status: todo
+  title: "Given unlinked ears with different curves, when Same for both ears is ticked, then both ears take the selected ear's curve, the sound picture and aid fit update, and playback uses it"
+- id: TC-208
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-042#AC-1
+  status: todo
+  title: "Given unlinked ears with different curves, when Same for both ears is ticked, then both ears take the selected ear's curve, the sound picture and aid fit update, and playback uses it"
+- id: TC-209
+  tier: high
+  type: unit
+  traces_to:
+  - T-042#AC-2
+  status: todo
+  title: "Given equal curves, when ticked, then profile and edited aid gains are unchanged"
+- id: TC-210
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-042#AC-2
+  status: todo
+  title: "Given equal curves, when ticked, then profile and edited aid gains are unchanged"

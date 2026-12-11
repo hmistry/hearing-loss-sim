@@ -175,7 +175,7 @@ extras:
   reset: "Reset ringing to default"
 errors:
   generic: "Something went wrong. Try again, or reload the page."
-  recordings_failed: "The built-in recordings could not be loaded. Tone sweep, your file and Record still work."
+  recordings_failed: "The sample recordings could not be loaded. Reload the page to try again. Tone sweep, your file and Record still work."
   file_read: "That file could not be read. It may be damaged or in another format. Try a WAV, MP3 or M4A file."
   file_long: "That file is longer than 3 minutes. Choose a shorter one."
   mic_denied: "The microphone is blocked. Allow it in your browser settings, or open a file instead."

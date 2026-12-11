@@ -378,3 +378,31 @@ cases:
   - T-041#AC-2
   status: todo
   title: 'Given Your file or Record is highlighted and nothing loads, then the source line stays and a built-in tile can be chosen'
+- id: TC-211
+  tier: high
+  type: unit
+  traces_to:
+  - T-043#AC-1
+  status: todo
+  title: "Given the Your file area is open, when the user presses Tab from the tiles, then the area takes focus with a visible ring"
+- id: TC-212
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-043#AC-1
+  status: todo
+  title: "Given the Your file area is open, when the user presses Tab from the tiles, then the area takes focus with a visible ring"
+- id: TC-213
+  tier: high
+  type: unit
+  traces_to:
+  - T-043#AC-2
+  status: todo
+  title: "Given it has focus, when Enter or Space is pressed, then the file picker opens"
+- id: TC-214
+  tier: high
+  type: acceptance
+  traces_to:
+  - T-043#AC-2
+  status: todo
+  title: "Given it has focus, when Enter or Space is pressed, then the file picker opens"

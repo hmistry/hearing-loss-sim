@@ -110,7 +110,9 @@ src/core/state.js
 - `setThreshold(settings, ear, bandIndex, value) → Settings`: parses, rounds to 5, throws `RangeError`
   outside -10..120 or non-numeric; with `linkEars` sets both ears; profile becomes 'custom', `custom` is
   updated, aid gains refit.
-- `setLinkEars(settings, bool)`, `setAidEnabled`, `setAidGain`, `setAidRatio`, `resetAid` likewise.
+- `setLinkEars(settings, bool, ear='left')`: turning it on with differing ears copies `ear`'s thresholds to both
+  (profile 'custom', `custom` updated, aid gains refit) and playback re-renders; equal ears change only the flag.
+- `setAidEnabled`, `setAidGain`, `setAidRatio`, `resetAid` likewise.
 - `checkClip(durationSeconds)`: throws `RangeError('file_long')` above 180.
 
 src/core/picture.js

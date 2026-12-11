@@ -1,0 +1,22 @@
+id: T-043
+title: Make the file drop area usable from the keyboard
+feature: audio-input
+tier: high
+size: S
+depends_on:
+- T-041
+status: todo
+note: ''
+fr:
+- FR-2
+spec_ref: prod_spec.md FR-2 AC-3
+description: "The input inside the drop zone is display:none. Hide it visually instead (still focusable) and ring the zone on focus-within. Keep drop and click behaviour."
+acceptance:
+- id: AC-1
+  text: "Given the Your file area is open, when the user presses Tab from the tiles, then the area takes focus with a visible ring"
+- id: AC-2
+  text: "Given it has focus, when Enter or Space is pressed, then the file picker opens"
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: N/A
+out_of_scope: N/A

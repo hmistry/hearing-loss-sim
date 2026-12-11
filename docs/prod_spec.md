@@ -46,7 +46,8 @@ Audiogram bands: 125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000 Hz
 - Acceptance:
   - AC-1: Given a WAV, MP3 or M4A of up to 3 minutes, when chosen, then name and duration show and it plays.
   - AC-3: Choosing "Your file" opens a large dashed drop area below the sound tiles, with an upload icon,
-    "Choose a file or drop it here" and the format and length limit; there is no browser file button.
+    "Choose a file or drop it here" and the format and length limit; there is no browser file button. The area is
+    reachable with Tab and opens the picker with Enter or Space, with a visible focus ring.
   - AC-2: Given an unreadable or over-long file, when chosen, then a message says why and what to do, and
     the previously loaded audio stays.
   - AC-4: The drop area closes when another sound tile is chosen; a file dropped on the card still loads.
@@ -127,6 +128,7 @@ interpolation between bands and time constants.
   - AC-4: "Same for both ears" is on by default: an edit sets that band in both ears. Off, only the
     selected ear changes. The checkbox sits above the Left/Right selector, whose labels are blue and red.
     Tinnitus sits under an "Extras" heading.
+  - AC-5: Ticking it again copies the selected ear's (Left or Right) curve to both ears.
 
 ### FR-9: Hearing aid compensation
 - Priority: P2 | Tier: critical | Feature: hearing-aid

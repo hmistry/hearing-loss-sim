@@ -1,0 +1,22 @@
+id: T-042
+title: Copy the selected ear to both when Same for both ears is ticked
+feature: audiogram
+tier: high
+size: S
+depends_on:
+- T-031
+status: todo
+note: ''
+fr:
+- FR-8
+spec_ref: prod_spec.md FR-8 AC-5; tech_spec.md §3 setLinkEars
+description: "setLinkEars takes the selected ear (the Left/Right selector in main.js)."
+acceptance:
+- id: AC-1
+  text: "Given unlinked ears with different curves, when Same for both ears is ticked, then both ears take the selected ear's curve, the sound picture and aid fit update, and playback uses it"
+- id: AC-2
+  text: "Given equal curves, when ticked, then profile and edited aid gains are unchanged"
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: N/A
+out_of_scope: N/A
