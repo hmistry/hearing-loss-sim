@@ -51,3 +51,4 @@
 {"id":"D-051","ts":"2026-12-11T17:53","feature":"N/A","step":"spec_tests","tier":"low","tags":[],"decision":"Gate 2 re-approved for FR-10 MP3 and FR-13 AC-6; 2 MiB limit may be exceeded; use wasm-media-encoders","why":"User"}
 {"id":"D-052","ts":"2026-12-11T18:23","feature":"extras","step":"build","tier":"low","tags":["size","csp"],"decision":"MAX_BYTES 2->3 MiB; CSP adds wasm-unsafe-eval; wasm-media-encoders instead of lamejs","why":"User allowed >2 MB and chose the library"}
 {"id":"D-053","ts":"2026-12-11T18:37","feature":"profiles","step":"build","tier":"low","tags":["ui"],"decision":"Picture toggle header is an h3 sub-header without icon; arrow colour kept","why":"User request"}
+{"id":"D-054","ts":"2026-12-11T18:42","feature":"N/A","step":"gate3","tier":"low","tags":[],"decision":"Gate 3 approved for T-044, T-045; MP3 export verified by ear","why":"User"}
