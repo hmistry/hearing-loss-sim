@@ -6,7 +6,7 @@ size: M
 depends_on:
 - T-018
 status: done
-note: "Safari file:// still silent: ctx running, signal reaches output (rms 0.18); Chrome OK. Paused; check tab mute/Auto-Play"
+note: "Closed 2026-12-10: Safari works for user, all 4 audio probes pass; cause unknown. Reopen if it recurs"
 fr:
 - FR-7
 - FR-6
