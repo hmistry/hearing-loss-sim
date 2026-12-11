@@ -48,6 +48,7 @@ h1 { margin: 0; color: var(--accent); font-size: var(--t1); line-height: 1.15; }
 .meter i:nth-child(4n) { --k: .9; }
 .tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
 .stage > .vol { margin-top: 4px; }
+.vol .time { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pill { flex: none; padding: 6px 16px; background: var(--veil); border: 0; border-radius: 99px; }
 .vol { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; font-size: var(--t4); }
 .vol input { flex: 1; min-width: 0; min-height: 44px; accent-color: var(--card); }

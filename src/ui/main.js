@@ -4,6 +4,7 @@ import { initialSettings, setThreshold, exceedsCap, MIN_THRESHOLD, MAX_THRESHOLD
 import { describeSource, loadAudioFile } from '../core/source.js';
 import { MAX_SECONDS, startRecording, stopOnPageHide } from '../core/recorder.js';
 import { clock, elapsedOf } from './clock.js';
+import { positionBar } from './position.js';
 import { encodeWav } from '../core/wav.js';
 import { LOSS_SHARE } from '../dsp/render.js';
 import { createRenderer } from './renderer.js';
@@ -71,6 +72,7 @@ const soundList = document.querySelector('[data-list]');
 const lingNote = document.querySelector('[data-ling]');
 const STEPS = ['normal', 'mild', 'moderate', 'severe'];
 const play = find('play');
+const bar = find('position');
 const setup = find('setup');
 const volumes = [find('volume'), setup.querySelector('input')];
 const meter = find('meter');
@@ -119,6 +121,7 @@ function start() {
   const url = URL.createObjectURL(new Blob([__WORKER__], { type: 'text/javascript' }));
   const renderer = createRenderer(() => new Worker(url));
   let controller = null;
+  let seekBar = null;
   let metering = false;
   const player = createPlayer({
     createContext: () => new AudioContext({ sampleRate: 48000 }),
@@ -127,6 +130,7 @@ function start() {
   const animate = () => {
     metering = player.state().playing;
     meter.style.setProperty('--level', player.level());
+    seekBar.draw();
     if (metering) requestAnimationFrame(animate);
   };
   // The picture is redrawn only when the settings, the tab or the width moved.
@@ -291,6 +295,7 @@ function start() {
     tiles.noise.disabled = state.voiceDisabled;
     find('reference').disabled = state.referenceDisabled;
     play.disabled = state.playDisabled;
+    bar.disabled = state.playDisabled;
     busy.hidden = !state.busy;
     find('cancel').hidden = !state.cancel;
     if (!state.cancel) progress.removeAttribute('value');
@@ -321,6 +326,7 @@ function start() {
     profileDesc.textContent = copy.profile[`${profile}_desc`];
     drawAudiogram(controller.settings());
     now.textContent = playing ? nowPlaying[mode] : '';
+    seekBar.draw();
     showControls();
     quietNote.hidden = !controller.quiet();
     if (controller.setupOpen() !== setup.open) {
@@ -351,9 +357,18 @@ function start() {
       fail(errorCode(e));
     }
   };
+  seekBar = positionBar({
+    bar,
+    readout: find('position-time'),
+    text: copy.play.position_value,
+    position: () => controller.position(),
+    duration: () => controller.duration(),
+    seek: (seconds) => guarded(() => controller.seek(seconds))(),
+  });
   const showSource = (label, audio, pressed) => {
     chosen = true;
     noiseBox.hidden = pressed !== 'noise';
+    seekBar.reset();
     controller.load(audio);
     sourceInfo.textContent = describeSource(label, audio.left.length / audio.sampleRate);
     for (const [tile, button] of Object.entries({ ...tiles, file: fileTile, record: recordTile })) {

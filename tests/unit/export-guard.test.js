@@ -12,7 +12,7 @@ function harness() {
   const pending = [];
   let cancels = 0;
   const player = {
-    play() {}, stop() {}, pause() {}, unlock() {}, setVolume() {},
+    play() {}, stop() {}, pause() {}, seek() {}, unlock() {}, setVolume() {},
     state: () => ({ playing: false, mode: 'loss', position: 0, volume: 0.25 }),
   };
   const render = (source, settings, mode) => {

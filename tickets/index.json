@@ -10,10 +10,10 @@
   },
   "status": {
    "done": 39,
-   "todo": 1
+   "review": 1
   }
  },
- "generated": "2026-12-11T01:43:45Z",
+ "generated": "2026-12-11T02:11:18Z",
  "tickets": [
   {
    "depends_on": [],
@@ -476,7 +476,7 @@
    "id": "T-039",
    "path": "tickets/simulation/T-039.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "review",
    "tier": "high",
    "title": "Add the progress bar with seek to Listen"
   },

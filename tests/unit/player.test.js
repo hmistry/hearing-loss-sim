@@ -282,7 +282,7 @@ test('TC-052 T-004#AC-1 edge: a change as the clip ends plays nothing more', asy
   assert.equal(controller.playback().position, 0);
 });
 
-test('TC-052 T-004#AC-1 edge: the end of the clip resets the position and drops a waiting render', async () => {
+test('TC-052 T-004#AC-1 edge: the end of the clip resets the position; a waiting render is not played', async () => {
   const context = fakeContext();
   let resolve = null;
   let cancelled = 0;
@@ -301,11 +301,12 @@ test('TC-052 T-004#AC-1 edge: the end of the clip resets the position and drops 
   controller.setMode('original');
   context.currentTime = 1;
   context.sources[0].onended();
-  assert.equal(cancelled, 1);
-  assert.equal(controller.busy(), false);
+  assert.equal(cancelled, 0);
   assert.equal(controller.active(), false);
   resolve(tone(1));
   await tick();
+  assert.equal(controller.busy(), false);
+  assert.ok(controller.rendered('original'), 'kept');
   assert.equal(context.sources.length, 1);
 });
 

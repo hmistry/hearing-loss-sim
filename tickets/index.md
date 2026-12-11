@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-11T01:43:45Z
+Generated: 2026-12-11T02:11:18Z
 
 ## audio-input
 
@@ -70,4 +70,4 @@ Generated: 2026-12-11T01:43:45Z
 | T-027 | Fix silent audio in sound setup and playback | high | M | done | T-018 |
 | T-028 | Listen card layout like mockup v5 | med | S | done | T-025 |
 | T-036 | Scene loudness note | low | S | done | T-028 |
-| T-039 | Add the progress bar with seek to Listen | high | M | todo | T-037 |
+| T-039 | Add the progress bar with seek to Listen | high | M | review | T-037 |

@@ -26,3 +26,4 @@
 | T-037 | high | 1 | 1 | approved | N/A |
 | T-038 | high | 1 | 1 | approved | N/A |
 | T-040 | med | 1 | 1 | approved | N/A |
+| T-039 | high | 1 | 1 | approved | N/A |

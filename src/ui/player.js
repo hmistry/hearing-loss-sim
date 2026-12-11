@@ -79,27 +79,45 @@ export function createPlayer({ createContext, onEnded = () => {} }) {
     unlock();
     const from = current ? release() : { at: Math.max(context.currentTime, silentAt), position: held };
     held = 0;
-    const duration = left.length / sampleRate;
-    if (from.position >= duration) return;
+    if (from.position >= left.length / sampleRate) return;
     const buffer = context.createBuffer(2, left.length, sampleRate);
     buffer.copyToChannel(left, 0);
     buffer.copyToChannel(right, 1);
+    mode = nextMode;
+    begin(buffer, from.at, from.position);
+  }
+
+  function begin(buffer, at, position) {
+    const duration = buffer.length / buffer.sampleRate;
     const source = context.createBufferSource();
     const fade = context.createGain();
     source.buffer = buffer;
     source.connect(fade);
     fade.connect(output);
     fade.gain.value = 0;
-    rampParam(fade.gain, { from: 0, to: 1, at: from.at });
-    const node = { source, fade, startAt: from.at, offset: from.position, duration };
+    rampParam(fade.gain, { from: 0, to: 1, at });
+    const node = { source, fade, startAt: at, offset: position, duration };
     source.onended = () => {
       current = null;
       disconnect(node);
       onEnded();
     };
-    source.start(from.at, from.position);
+    source.start(at, position);
     current = node;
-    mode = nextMode;
+  }
+
+  // Playing restarts there; stopped or paused, it is where play() starts. At or past the end it stops at 0.
+  function seek(seconds) {
+    if (!Number.isFinite(seconds)) return;
+    const position = Math.max(0, seconds);
+    if (!current) {
+      held = position;
+      return;
+    }
+    const { duration } = current;
+    const { buffer } = current.source;
+    const { at } = release();
+    if (position < duration) begin(buffer, at, position);
   }
 
   function pause() {
@@ -133,5 +151,5 @@ export function createPlayer({ createContext, onEnded = () => {} }) {
     return { playing: current !== null, mode, position, volume };
   }
 
-  return { unlock, play, pause, stop, setVolume, level, state };
+  return { unlock, play, pause, stop, seek, setVolume, level, state };
 }

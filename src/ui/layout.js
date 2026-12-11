@@ -70,6 +70,7 @@ ${step(3, copy.steps.aid, `
 <p class="now" data-now></p>
 <div class="meter" data-testid="meter" aria-hidden="true">${'<i></i>'.repeat(28)}</div>
 <button type="button" class="play" data-testid="play" aria-label="${t(copy.play.play)}">${icon('play', 32)}${icon('pause', 32)}</button>
+<div class="vol"><input type="range" data-testid="position" min="0" max="0" step="0.1" value="0" aria-label="${t(copy.play.position)}" autocomplete="off" disabled><span class="time" data-testid="position-time">0:00 / 0:00</span></div>
 <div class="seg">${button('mode-original', copy.play.original)}${button('mode-processed', copy.play.loss)}</div>
 <div class="tools">${button('setup-reopen', copy.setup.reopen, ' class="pill"')}${button('export', copy.extras.export, ' class="pill"')}</div>
 ${slider(' data-testid="volume"')}

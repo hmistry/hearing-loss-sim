@@ -26,10 +26,10 @@ export function createController({
   const cache = new Map(); // key to render output of the current source, least recently used first
   let mode = 'loss';
   let latest = 0; // only the newest request may start audio
-  let job = null; // the render being waited for: {key, result}
+  let job = null; // the render being waited for: {key, result, play}; play is false once its audio has ended
   let quietRender = false; // the render last given to the player is nearly silent
   let ready = false; // sound setup was completed or skipped
-  let setup = null; // while sound setup is open: {thenPlay}
+  let setup = null; // while sound setup is open: {thenPlay, position}, position being the program's
   let reference = null; // the Voice recording, for sound setup; null until it is decoded
   let exporting = false; // an export (both of its renders) is in flight; its renders are not tracked as job
 
@@ -67,20 +67,26 @@ export function createController({
     const key = keyOf(wanted);
     try {
       let audio = cache.get(key);
+      let play = true;
       if (audio || job?.key !== key) dropJob();
       if (!audio) {
         if (!job) {
           trim(CACHE_SIZE - 1); // make room before the memory is needed
           job = { key, result: render(source, current, wanted, onProgress) };
-          onChange();
         }
-        audio = await job.result;
+        const waited = job;
+        waited.play = true;
+        onChange();
+        audio = await waited.result;
         if (request !== latest) return;
         job = null;
+        ({ play } = waited);
       }
       remember(key, audio);
-      player.play(audio, wanted);
-      quietRender = wanted !== 'original' && audio.quiet === true;
+      if (play) {
+        player.play(audio, wanted);
+        quietRender = wanted !== 'original' && audio.quiet === true;
+      }
     } catch (error) {
       if (request !== latest) return;
       job = null;
@@ -91,7 +97,7 @@ export function createController({
   }
 
   // A setup sound is not playback: it must not be paused, resumed or restarted as the program.
-  const active = () => job !== null || (!setup && player.state().playing);
+  const active = () => job?.play === true || (!setup && player.state().playing);
 
   // Also what Cancel does: whatever is playing or being prepared ends.
   function stop() {
@@ -112,9 +118,29 @@ export function createController({
     return { ...state, mode: state.playing ? state.mode : rendering() };
   }
 
+  // What was playing is over: a render still under way is finished and cached, but not played.
+  function ended() {
+    if (job) job.play = false;
+    onChange();
+  }
+
+  const duration = () => (source ? source.left.length / source.sampleRate : 0);
+
+  // A seek never starts or cancels a render: it moves the audio that is playing, or where the next one starts.
+  function seek(seconds) {
+    if (!source || setup || !Number.isFinite(seconds)) return;
+    if (seconds >= duration()) {
+      player.stop();
+      ended();
+      return;
+    }
+    player.seek(seconds);
+    onChange();
+  }
+
   // Ends whatever is playing. thenPlay: Play opened it, so passing it starts the sound.
   function openSetup(thenPlay = false) {
-    setup = { thenPlay };
+    setup = { thenPlay, position: setup ? setup.position : player.state().position };
     stop();
   }
 
@@ -136,9 +162,10 @@ export function createController({
   // passed: completed or skipped, rather than dismissed.
   function closeSetup(passed) {
     if (!setup) return;
-    const { thenPlay } = setup;
+    const { thenPlay, position } = setup;
     setup = null;
-    player.stop();
+    player.stop(); // a setup sound
+    player.seek(position);
     if (passed === true) ready = true;
     if (passed === true && thenPlay) togglePlay();
     else onChange();
@@ -207,6 +234,9 @@ export function createController({
     profile: () => current.profile,
     settings: () => current, // replaced, never changed in place, so identity tells whether it moved
     busy: () => job !== null,
+    duration,
+    position: () => (setup ? setup.position : player.state().position),
+    seek,
     quiet: () => quietRender && playback().playing && playback().mode !== 'original',
     togglePlay,
     openSetup: () => openSetup(),
@@ -231,6 +261,7 @@ export function createController({
     load(audio) {
       source = audio;
       cache.clear();
+      if (setup) setup.position = 0;
       stop();
     },
     // A noise step: other audio for the same sound. Position and playing or paused stay, and the old audio plays
@@ -303,10 +334,7 @@ export function createController({
       player.setVolume(next);
     },
     // The clip played to its end: there is no position left to resume at.
-    ended() {
-      abandon();
-      onChange();
-    },
+    ended,
     // window.__hearingSim: copies only, so nothing outside can change what is played.
     inspector: () => Object.freeze({
       getSettings: () => structuredClone(current),
