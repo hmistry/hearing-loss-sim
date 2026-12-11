@@ -127,3 +127,18 @@ cases:
   - T-033#AC-1
   status: todo
   title: Given the Overall slider, when shown, then each label is centred under the thumb position of its step and the slider is blue
+- id: TC-217
+  tier: med
+  type: unit
+  traces_to:
+  - T-045#AC-1
+  - T-045#AC-2
+  status: todo
+  title: Given step 1, when the Speech Banana Audiogram header is clicked or Enter/Space pressed, then the whole sound picture collapses and expands, starting expanded, with the presets still visible
+- id: TC-218
+  tier: med
+  type: unit
+  traces_to:
+  - T-045#AC-3
+  status: todo
+  title: Given the picture collapsed, when expanded again, then the chosen tab, count and chart are unchanged

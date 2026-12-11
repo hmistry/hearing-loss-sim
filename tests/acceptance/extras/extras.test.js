@@ -1,43 +1,41 @@
-// TC-029 TC-030 TC-031 TC-108 TC-109 TC-111 TC-112
+// TC-029 TC-106 TC-145 TC-030 TC-031 TC-108 TC-109 TC-111 TC-112
 import test from 'node:test';
 import {
-  assert, FS, audio, sine, rmsDb, load, src, toneDb, peakDb, source, settingsWith, decodeWav,
+  assert, FS, audio, sine, rmsDb, load, src, toneDb, peakDb, source, settingsWith, parseMp3,
 } from './extras-helpers.js';
 import { assertSafe } from '../simulation/audio-helpers.js';
 
-const LSB = 2 / 32768;
+const MP3_TOL = 0.05; // seconds: MP3 encoder delay and padding
 
 async function exportJoinsOriginalGapSimulated() {
   const { render } = await load.render();
-  const { encodeWav, joinWithGap } = await src('core/wav.js');
+  const { encodeMp3, joinWithGap } = await src('core/mp3.js');
   const src0 = source();
   for (const mode of ['loss', 'aided']) {
     const s = await settingsWith('moderate', { enabled: false }, mode === 'aided');
     const orig = await render(src0, s, 'original');
     const sim = await render(src0, s, mode);
-    const wav = decodeWav(encodeWav(joinWithGap(orig, sim, 3)));
-    assert.equal(wav.format, 1, 'PCM');
-    assert.equal(wav.channels, 2);
-    assert.equal(wav.bits, 16);
-    assert.equal(wav.sampleRate, 48000);
+    const joined = joinWithGap(orig, sim, 3);
+    assert.equal(joined.left.length, orig.left.length + 3 * 48000 + sim.left.length, `${mode} joined length`);
     const gap = 3 * 48000;
-    assert.equal(wav.left.length, orig.left.length + gap + sim.left.length, `${mode} length`);
-    const sections = [[orig, 0], [sim, orig.left.length + gap]];
-    for (const [a, off] of sections) {
-      for (let i = 0; i < a.left.length; i += 7) {
-        assert.ok(Math.abs(wav.left[off + i] - a.left[i]) <= LSB, `${mode} left[${off + i}]`);
-        assert.ok(Math.abs(wav.right[off + i] - a.right[i]) <= LSB, `${mode} right[${off + i}]`);
-      }
-    }
     for (let i = orig.left.length; i < orig.left.length + gap; i++) {
-      assert.ok(wav.left[i] === 0 && wav.right[i] === 0, `${mode} gap frame ${i} is zero`);
+      assert.ok(joined.left[i] === 0 && joined.right[i] === 0, `${mode} gap frame ${i} is zero`);
     }
+    const mp3 = parseMp3(await encodeMp3(joined));
+    assert.ok(mp3.frames > 0, 'has MPEG frames');
+    assert.deepEqual(mp3.kbps, [256], '256 kbps CBR');
+    assert.deepEqual(mp3.rates, [48000]);
+    assert.deepEqual(mp3.modes.filter((m) => m === 3), [], 'not mono (stereo, joint or dual)');
+    assert.ok(Math.abs(mp3.duration - joined.left.length / 48000) <= MP3_TOL, `${mode} duration ${mp3.duration}`);
   }
   const a = audio(new Float32Array(10), new Float32Array(10));
   const b = { left: new Float32Array(10), right: new Float32Array(10), sampleRate: 44100 };
   assert.throws(() => joinWithGap(a, b, 3), RangeError);
+  await assert.rejects(encodeMp3({ left: new Float32Array(10), right: new Float32Array(10), sampleRate: 0 }), RangeError);
 }
-test('TC-029 export WAV is original render, 3 s of silence, then simulated render (loss or aided), stereo 16-bit; mismatched rates throw RangeError', exportJoinsOriginalGapSimulated);
+test('TC-029 export MP3 is original render, 3 s of silence, then simulated render (loss or aided), 256 kbps stereo 48 kHz; mismatched rates throw RangeError', exportJoinsOriginalGapSimulated);
+test('TC-106 export of a selected mode is a 256 kbps stereo MP3 of its render output (T-014#AC-1)', exportJoinsOriginalGapSimulated);
+test('TC-145 export is original, 3 s of silence, then simulated, 256 kbps stereo MP3 (T-026#AC-1)', exportJoinsOriginalGapSimulated);
 
 async function tinnitusOnlyChosenEar() {
   const { render } = await load.render();

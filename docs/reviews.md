@@ -30,3 +30,5 @@
 | T-041 | med | 1 | 2 | approved after fix | 1 fixed (load finishing moved highlight back to Voice) |
 | T-042 | high | 1 | 1 | approved | N/A |
 | T-043 | high | 1 | 1 | approved | N/A |
+| T-045 | med | 1 | 1 | approved | N/A |
+| T-044 | med | 1 | 1 | approved after fix | 2 fixed (export re-entry, Cancel during encoding) |

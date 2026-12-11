@@ -63,3 +63,36 @@ export function decodeWav(buf) {
   }
   throw new Error('no data chunk');
 }
+
+// Parse MPEG audio frame headers (ArrayBuffer or Uint8Array). Skips an ID3v2 tag. No decoder needed.
+export function parseMp3(buf) {
+  const b = buf instanceof ArrayBuffer ? new Uint8Array(buf) : buf;
+  const BR = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+  const SR = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };
+  let o = 0;
+  if (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) o = 10 + ((b[6] << 21) | (b[7] << 14) | (b[8] << 7) | b[9]);
+  const kbps = new Set();
+  const rates = new Set();
+  const modes = new Set();
+  let frames = 0;
+  let samples = 0;
+  while (o + 4 <= b.length) {
+    if (b[o] !== 0xff || (b[o + 1] & 0xe0) !== 0xe0) { o++; continue; }
+    const version = (b[o + 1] >> 3) & 3;
+    const layer = (b[o + 1] >> 1) & 3;
+    const br = BR[b[o + 2] >> 4];
+    const sr = SR[version]?.[(b[o + 2] >> 2) & 3];
+    if (layer !== 1 || !br || !sr) { o++; continue; }
+    const pad = (b[o + 2] >> 1) & 1;
+    const size = Math.floor((version === 3 ? 144 : 72) * br * 1000 / sr) + pad;
+    if (size < 4) { o++; continue; }
+    kbps.add(br);
+    rates.add(sr);
+    modes.add(b[o + 3] >> 6); // 3 = mono
+    frames++;
+    samples += version === 3 ? 1152 : 576;
+    o += size;
+  }
+  const sampleRate = [...rates][0];
+  return { frames, kbps: [...kbps], rates: [...rates], modes: [...modes], sampleRate, duration: samples / sampleRate };
+}

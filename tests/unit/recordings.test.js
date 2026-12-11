@@ -44,7 +44,7 @@ const decoder = (channels, sampleRate = FS) => {
   return { decode, seen };
 };
 
-test('TC-183 T-037#AC-1 each recording is embedded once, and the page stays under 2 MB', async () => {
+test('TC-183 T-037#AC-1 each recording is embedded once, and the page stays under 3 MB', async () => {
   const html = await buildHtml();
   assert.doesNotThrow(() => checkSize(html));
   for (const name of NAMES) {

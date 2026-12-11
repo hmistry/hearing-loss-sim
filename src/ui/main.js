@@ -5,7 +5,7 @@ import { describeSource, loadAudioFile } from '../core/source.js';
 import { MAX_SECONDS, startRecording, stopOnPageHide } from '../core/recorder.js';
 import { clock, elapsedOf } from './clock.js';
 import { positionBar } from './position.js';
-import { encodeWav } from '../core/wav.js';
+import { encodeMp3 } from '../core/mp3.js';
 import { LOSS_SHARE } from '../dsp/render.js';
 import { createRenderer } from './renderer.js';
 import { createPlayer } from './player.js';
@@ -39,6 +39,7 @@ const amount = document.querySelector('[data-amount]');
 const profileName = find('profile-name');
 const profileDesc = find('profile-desc');
 const advanced = find('advanced');
+const pictureToggle = find('picture-toggle');
 const views = { speech: find('view-speech'), every: find('view-every') };
 const heardCount = find('heard-count');
 const chart = document.querySelector('[data-chart]');
@@ -282,6 +283,7 @@ function start() {
     drawAudiogram(controller.settings());
   });
   advanced.addEventListener('toggle', () => drawAudiogram(controller.settings()));
+  pictureToggle.addEventListener('toggle', drawPicture); // the width reads 0 while it is closed
 
   // The recordings are decoded once, at start. Until then, and if that fails, what needs them is disabled.
   let voice = null;
@@ -566,25 +568,46 @@ function start() {
   recordTile.addEventListener('click', guarded(openRecordPanel));
   for (const [name, button] of Object.entries(tiles)) button.addEventListener('click', guarded(() => loadSample(name)));
   play.addEventListener('click', guarded(() => controller.togglePlay()));
+  let encoding = null; // the AbortController of the export in flight (its render, then its MP3 encoding)
   find('export').addEventListener('click', guarded(async () => {
-    let audio;
+    if (encoding) return;
+    encoding = new AbortController();
+    const { signal } = encoding;
     try {
-      audio = await controller.exportAudio();
-    } catch (e) {
-      fail(exportCode(e));
-      return;
+      let audio;
+      try {
+        audio = await controller.exportAudio();
+      } catch (e) {
+        fail(exportCode(e));
+        return;
+      }
+      if (!audio || signal.aborted) return;
+      let mp3;
+      busy.hidden = false; // the encoding is not a render, so the controller does not show it
+      find('cancel').hidden = false;
+      progress.value = 0;
+      try {
+        mp3 = await encodeMp3(audio, (fraction) => { progress.value = fraction; }, signal);
+      } catch (e) {
+        if (e?.name !== 'AbortError') fail(exportCode(e));
+        return;
+      } finally {
+        showControls();
+      }
+      const url = URL.createObjectURL(new Blob([mp3], { type: 'audio/mpeg' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = copy.extras.download_name;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } finally {
+      encoding = null;
     }
-    if (!audio) return;
-    const url = URL.createObjectURL(new Blob([encodeWav(audio)], { type: 'audio/wav' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = copy.extras.download_name;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }));
   find('cancel').addEventListener('click', guarded(() => {
+    encoding?.abort();
     controller.stop();
     play.focus(); // the button that had focus is gone
   }));

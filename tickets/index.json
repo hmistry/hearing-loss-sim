@@ -3,16 +3,17 @@
   "feature": {
    "audio-input": 9,
    "audiogram": 5,
-   "extras": 6,
+   "extras": 7,
    "hearing-aid": 5,
-   "profiles": 5,
+   "profiles": 6,
    "simulation": 13
   },
   "status": {
-   "done": 43
+   "done": 43,
+   "stale": 2
   }
  },
- "generated": "2026-12-11T07:32:07Z",
+ "generated": "2026-12-11T18:22:51Z",
  "tickets": [
   {
    "depends_on": [],
@@ -177,7 +178,7 @@
    "id": "T-014",
    "path": "tickets/extras/T-014.yaml",
    "size": "S",
-   "status": "done",
+   "status": "stale",
    "tier": "med",
    "title": "Export WAV"
   },
@@ -321,7 +322,7 @@
    "id": "T-026",
    "path": "tickets/extras/T-026.yaml",
    "size": "S",
-   "status": "done",
+   "status": "stale",
    "tier": "med",
    "title": "Export original, 3 s gap and simulated sound"
   },
@@ -524,6 +525,30 @@
    "status": "done",
    "tier": "high",
    "title": "Make the file drop area usable from the keyboard"
+  },
+  {
+   "depends_on": [
+    "T-013"
+   ],
+   "feature": "extras",
+   "id": "T-044",
+   "path": "tickets/extras/T-044.yaml",
+   "size": "M",
+   "status": "done",
+   "tier": "med",
+   "title": "Export as 256 kbps MP3 instead of WAV"
+  },
+  {
+   "depends_on": [
+    "T-017"
+   ],
+   "feature": "profiles",
+   "id": "T-045",
+   "path": "tickets/profiles/T-045.yaml",
+   "size": "S",
+   "status": "done",
+   "tier": "med",
+   "title": "Collapse and expand the Speech Banana Audiogram"
   }
  ]
 }

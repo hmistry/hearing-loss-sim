@@ -5,7 +5,7 @@ tier: med
 size: S
 depends_on:
 - T-013
-status: done
+status: stale
 note: ''
 fr:
 - FR-10

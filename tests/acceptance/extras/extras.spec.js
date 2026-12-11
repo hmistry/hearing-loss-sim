@@ -1,8 +1,8 @@
-// TC-029 TC-030 TC-031 TC-108 TC-109 TC-111 TC-112 TC-122 TC-123 TC-165 TC-166
+// TC-029 TC-106 TC-145 TC-030 TC-031 TC-108 TC-109 TC-111 TC-112 TC-122 TC-123 TC-165 TC-166
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { copy, id, open, openAdvanced, startPlaying } from '../simulation/page-helpers.js';
-import { decodeWav } from './extras-helpers.js';
+import { parseMp3 } from './extras-helpers.js';
 
 const settings = (page) => page.evaluate(() => globalThis.__hearingSim.getSettings());
 
@@ -20,9 +20,21 @@ async function slide(page, testid, v) {
 async function pickEar(page, ear) {
   await id(page, `tinnitus-ear-${ear}`).click();
 }
+// Downloads the export; decodes it in the browser (decodeAudioData) and parses the MP3 frame headers.
 async function download(page) {
   const [d] = await Promise.all([page.waitForEvent('download'), id(page, 'export').click()]);
-  return decodeWav(readFileSync(await d.path()));
+  expect(d.suggestedFilename()).toBe(copy.extras.download_name);
+  const bytes = readFileSync(await d.path());
+  const mp3 = parseMp3(bytes);
+  const pcm = await page.evaluate(async (b64) => {
+    const raw = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+    const ctx = new AudioContext({ sampleRate: 48000 });
+    const buf = await ctx.decodeAudioData(raw.buffer);
+    await ctx.close();
+    return { channels: buf.numberOfChannels, sampleRate: buf.sampleRate,
+      left: Array.from(buf.getChannelData(0)), right: Array.from(buf.getChannelData(buf.numberOfChannels - 1)) };
+  }, bytes.toString('base64'));
+  return { ...pcm, mp3 };
 }
 async function renderedOf(page, mode) {
   await id(page, mode === 'original' ? 'mode-original' : 'mode-processed').click();
@@ -38,24 +50,37 @@ async function renderedOf(page, mode) {
   return get(mode);
 }
 
-test('TC-029 download is original, 3 s silence, then simulated render; same in both modes; unaffected by volume', async ({ page }) => {
+test('TC-029 download is a 256 kbps stereo MP3: original, 3 s silence, then simulated render; same in both modes; unaffected by volume', async ({ page }) => {
   test.setTimeout(180000);
-  const maxDiff = (a, b, off, step) => {
-    let m = 0;
-    for (let i = 0; i < b.length; i += step) m = Math.max(m, Math.abs(a[off + i] - b[i]));
-    return m;
+  const TOL = 0.05; // s: MP3 delay and padding
+  const rms = (x, from, to) => {
+    let e = 0;
+    for (let i = from; i < to; i++) e += x[i] * x[i];
+    return Math.sqrt(e / Math.max(1, to - from));
   };
-  const check = (wav, orig, sim) => {
-    const gap = 3 * wav.sampleRate;
-    expect(wav.channels).toBe(2);
-    expect(wav.bits).toBe(16);
-    expect(wav.left.length).toBe(orig.left.length + gap + sim.left.length);
-    expect(Math.max(maxDiff(wav.left, orig.left, 0, 13), maxDiff(wav.right, orig.right, 0, 13))).toBeLessThanOrEqual(2 / 32768);
+  const db = (v) => 20 * Math.log10(v + 1e-9);
+  const check = (f, orig, sim) => {
+    expect(f.mp3.kbps).toEqual([256]);
+    expect(f.mp3.rates).toEqual([48000]);
+    expect(f.mp3.modes).not.toContain(3);
+    expect(f.channels).toBe(2);
+    const sr = f.sampleRate;
+    const expected = (orig.left.length + sim.left.length) / sr + 3;
+    expect(Math.abs(f.mp3.duration - expected)).toBeLessThanOrEqual(TOL + 0.05);
+    expect(Math.abs(f.left.length / sr - expected)).toBeLessThanOrEqual(TOL + 0.05);
     const o = orig.left.length;
-    let nz = 0;
-    for (let i = 0; i < gap; i++) if (wav.left[o + i] !== 0 || wav.right[o + i] !== 0) nz++;
-    expect(nz).toBe(0);
-    expect(Math.max(maxDiff(wav.left, sim.left, o + gap, 13), maxDiff(wav.right, sim.right, o + gap, 13))).toBeLessThanOrEqual(2 / 32768);
+    const gap = 3 * sr;
+    const margin = Math.round(TOL * sr);
+    // Silence gap is near silent, away from its edges (MP3 ringing).
+    expect(db(rms(f.left, o + margin, o + gap - margin))).toBeLessThan(-70);
+    expect(db(rms(f.right, o + margin, o + gap - margin))).toBeLessThan(-70);
+    // Each part keeps its level (MP3 coding tolerance 1 dB), placed within the delay tolerance.
+    const sim0 = o + gap;
+    expect(Math.abs(db(rms(f.left, margin, o - margin)) - db(rms(orig.left, margin, o - margin)))).toBeLessThan(1);
+    expect(Math.abs(db(rms(f.left, sim0 + margin, sim0 + sim.left.length - margin))
+      - db(rms(sim.left, margin, sim.left.length - margin)))).toBeLessThan(1);
+    expect(Math.abs(db(rms(f.right, sim0 + margin, sim0 + sim.right.length - margin))
+      - db(rms(sim.right, margin, sim.right.length - margin)))).toBeLessThan(1);
   };
   await ready(page);
   await expect(id(page, 'export')).toContainText(copy.extras.export);
@@ -68,15 +93,32 @@ test('TC-029 download is original, 3 s silence, then simulated render; same in b
     for (const [btn, vol] of [['mode-original', '1'], ['mode-processed', '0.2'], ['mode-processed', '1']]) {
       await id(page, btn).click();
       await commit(id(page, 'volume'), vol);
-      const wav = await download(page);
-      check(wav, orig, sim);
-      files.push(wav);
+      const f = await download(page);
+      check(f, orig, sim);
+      files.push(f);
     }
     for (const f of files.slice(1)) {
-      expect(f.left.length).toBe(files[0].left.length);
-      expect(Math.max(maxDiff(f.left, files[0].left, 0, 13), maxDiff(f.right, files[0].right, 0, 13))).toBeLessThanOrEqual(2 / 32768);
+      expect(Math.abs(f.left.length - files[0].left.length)).toBeLessThanOrEqual(Math.round(0.05 * f.sampleRate));
+      const a = rms(f.left, 0, f.left.length);
+      const b = rms(files[0].left, 0, files[0].left.length);
+      expect(Math.abs(db(a) - db(b))).toBeLessThan(0.5);
     }
   }
+});
+test('TC-106 export button downloads hearing-loss-sim.mp3, audio/mpeg, 256 kbps stereo (T-014#AC-1)', async ({ page }) => {
+  await ready(page);
+  await expect(id(page, 'export')).toContainText(copy.extras.export);
+  const f = await download(page);
+  expect(f.mp3.kbps).toEqual([256]);
+  expect(f.mp3.modes).not.toContain(3);
+});
+test('TC-145 export is original, 3 s of silence, then simulated: duration is about two renders plus 3 s (T-026#AC-1)', async ({ page }) => {
+  await ready(page);
+  const orig = await renderedOf(page, 'original');
+  const sim = await renderedOf(page, 'loss');
+  const f = await download(page);
+  const expected = (orig.left.length + sim.left.length) / 48000 + 3;
+  expect(Math.abs(f.mp3.duration - expected)).toBeLessThanOrEqual(0.1);
 });
 
 async function tinnitusOn(page) {

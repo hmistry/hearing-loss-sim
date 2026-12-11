@@ -1,0 +1,27 @@
+id: T-044
+title: Export as 256 kbps MP3 instead of WAV
+feature: extras
+tier: med
+size: M
+depends_on:
+- T-013
+status: done
+note: "Hook blocked rm of scratch node_modules; not retried, scratch dir is in tools/cleanup"
+fr:
+- FR-10
+spec_ref: "prod_spec.md FR-10 AC-1; tech_spec.md §3 mp3.js"
+description: 'Replace the WAV download with a stereo 256 kbps MP3 (same original, 3 s gap, simulated join).
+  Add lamejs, bundle it with esbuild, remove wav.js, and update the export copy and file name.'
+acceptance:
+- id: AC-1
+  text: Given stereo audio, when encoded, then a valid 256 kbps stereo MP3 at the same sample rate and length
+    results and decodes close to the input
+- id: AC-2
+  text: Given a long export, when encoding, then progress is reported and the page stays responsive; the
+    download is audio/mpeg named hearing-loss-sim.mp3 and the button reads "Download audio (MP3)"
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: 'PRD change: FR-10 AC-1 (WAV to MP3). Locked extras acceptance tests (TC-029, TC-145) and
+  wav unit tests change via the acceptance agent: tools/tk unlock extras. Open: lamejs is LGPL-3.0 and
+  about 150 KB; the build fails above 2 MiB (about 245 KB spare). Move joinWithGap out of wav.js.'
+out_of_scope: N/A

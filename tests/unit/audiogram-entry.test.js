@@ -151,7 +151,7 @@ test('TC-083 TC-085 T-010#AC-1 T-010#AC-2 the controller applies edits, resumes 
 test('TC-083 TC-085 TC-087 T-010#AC-1 T-010#AC-2 T-010#AC-3 the page has the entry controls inside Advanced', async () => {
   const html = await buildHtml();
   const body = html.slice(html.indexOf('<body>'), html.indexOf('<script>'));
-  const advanced = body.slice(body.indexOf('data-testid="advanced"'), body.indexOf('</details>'));
+  const advanced = body.slice(body.indexOf('data-testid="advanced"'), body.lastIndexOf('</details>'));
   for (const hz of BANDS) {
     const input = advanced.match(new RegExp(`<input[^>]*data-testid="band-${hz}"[^>]*>`))?.[0];
     assert.ok(input, `band-${hz}`);

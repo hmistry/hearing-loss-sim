@@ -1,4 +1,4 @@
-// TC-008 TC-009 TC-068 TC-070 TC-113 TC-114 TC-115 TC-130 TC-132
+// TC-008 TC-009 TC-068 TC-070 TC-113 TC-114 TC-115 TC-130 TC-132 TC-217 TC-218
 import { test, expect } from '@playwright/test';
 import {
   copy, id, open, playback, waitPlaying, startPlaying, openAdvanced, settings, presets,
@@ -185,4 +185,50 @@ test('TC-132 heard and missed sounds are listed for screen readers; labels legib
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
   await expect(id(page, 'heard-count')).toBeVisible();
+});
+
+// TC-217 TC-218 (FR-13 AC-6, T-045): the sound picture collapses under a Speech Banana Audiogram header.
+const toggle = (page) => id(page, 'picture-toggle');
+const summary = (page) => toggle(page).locator('summary');
+const isOpen = (page) => toggle(page).evaluate((e) => e.open);
+
+test('TC-217 header collapses and expands the picture by click, Enter and Space; presets stay visible (T-045#AC-1, AC-2)', async ({ page }) => {
+  await open(page);
+  await expect(toggle(page)).toHaveJSProperty('open', true);
+  await expect(summary(page)).toContainText(copy.picture.title);
+  await expect(id(page, 'view-speech')).toBeVisible();
+  await expect(id(page, 'picture')).toBeVisible();
+  await id(page, 'kind-overall').click();
+  for (const how of ['click', 'Enter', 'Space']) {
+    if (how === 'click') await summary(page).click();
+    else { await summary(page).focus(); await page.keyboard.press(how === 'Space' ? 'Space' : 'Enter'); }
+    expect(await isOpen(page), `${how} collapses`).toBe(false);
+    await expect(id(page, 'picture')).toBeHidden();
+    await expect(id(page, 'view-speech')).toBeHidden();
+    await expect(id(page, 'view-every')).toBeHidden();
+    for (const kind of ['age', 'noise', 'overall', 'custom']) await expect(id(page, `kind-${kind}`)).toBeVisible();
+    await expect(id(page, 'severity')).toBeVisible();
+    await expect(id(page, 'profile-name')).toBeVisible();
+    await expect(id(page, 'profile-desc')).toBeVisible();
+    if (how === 'click') await summary(page).click();
+    else await page.keyboard.press(how === 'Space' ? 'Space' : 'Enter');
+    expect(await isOpen(page), `${how} expands`).toBe(true);
+    await expect(id(page, 'picture')).toBeVisible();
+  }
+});
+
+test('TC-218 after collapsing and expanding, the chosen tab, count and chart are unchanged (T-045#AC-3)', async ({ page }) => {
+  await open(page);
+  await id(page, 'kind-overall').click();
+  await id(page, 'severity').fill('2');
+  await id(page, 'view-every').click();
+  const count = await id(page, 'heard-count').innerText();
+  const states = await soundStates(page);
+  await summary(page).click();
+  await expect(id(page, 'picture')).toBeHidden();
+  await summary(page).click();
+  await expect(id(page, 'picture')).toBeVisible();
+  await expect(page.locator('[data-testid^="sound-"]:visible')).toHaveCount(13);
+  await expect(id(page, 'heard-count')).toHaveText(count);
+  expect(await soundStates(page)).toEqual(states);
 });

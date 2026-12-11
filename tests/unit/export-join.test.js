@@ -4,7 +4,7 @@
 // loss), whatever mode is selected, and returns them joined with a 3 s gap of silence.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { joinWithGap } from '../../src/core/wav.js';
+import { joinWithGap } from '../../src/core/mp3.js';
 import { initialSettings, setAidEnabled } from '../../src/core/state.js';
 import { createController } from '../../src/ui/controller.js';
 import { assertSameAudio } from './helpers/same-audio.js';

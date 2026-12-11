@@ -118,7 +118,7 @@ test('TC-110 T-015#AC-2 controller clamps out-of-range entries and leaves the se
 
 const html = await buildHtml();
 const body = html.slice(html.indexOf('<body>'), html.indexOf('<script>'));
-const advanced = body.slice(body.indexOf('data-testid="advanced"'), body.indexOf('</details>'));
+const advanced = body.slice(body.indexOf('data-testid="advanced"'), body.lastIndexOf('</details>'));
 const tag = (testid) => advanced.match(new RegExp(`<[^>]*data-testid="${testid}"[^>]*>`))?.[0];
 
 test('TC-121 T-015#AC-3 Advanced holds an unticked Add ringing checkbox and the note, pitch, level and ear controls', () => {

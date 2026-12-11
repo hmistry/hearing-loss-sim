@@ -1,6 +1,6 @@
 // Decides what is played. The player only ever receives what render or setupSound returned.
 import { setupSound } from '../dsp/render.js';
-import { joinWithGap } from '../core/wav.js';
+import { joinWithGap } from '../core/mp3.js';
 import {
   selectProfile, setThreshold, setLinkEars, setAidEnabled, setAidGain, setAidRatio, resetAid,
   setTinnitusEnabled, setTinnitusFreq, setTinnitusLevel, setTinnitusEar, resetTinnitus,
