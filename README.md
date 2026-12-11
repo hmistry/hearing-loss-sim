@@ -12,7 +12,7 @@ This is an educational illustration, not a medical or calibrated measurement or 
 - **The sound:** a recorded sentence, the same sentence in 4-talker babble (four noise steps), a tone sweep,
   your own audio file, or a recording from your microphone.
 - **Hearing aid:** an automatic NAL-R fit with adjustable gain and compression.
-- **Listen:** switch between the original and the simulated sound, seek, and download it as WAV.
+- **Listen:** switch between the original and the simulated sound, seek, and download it as MP3.
 - **Advanced:** scene loudness, separate left and right ears, tinnitus.
 
 ## Build and run
