@@ -1,0 +1,25 @@
+id: T-041
+title: Highlight Your file and Record as soon as they are chosen
+feature: audio-input
+tier: med
+size: S
+depends_on:
+- T-040
+status: doing
+note: ''
+fr:
+- FR-2
+- FR-3
+spec_ref: prod_spec.md FR-2 AC-5
+description: 'The built-in tiles highlight on click; Your file and Record only after a load. openFilePanel and
+  openRecordPanel set aria-pressed on their tile and clear the others. The source line keeps naming what is loaded.'
+acceptance:
+- id: AC-1
+  text: Given another sound is highlighted, when Your file or Record is chosen, then that tile alone is highlighted
+- id: AC-2
+  text: Given Your file or Record is highlighted, when a load fails or nothing is picked, then the source line
+    keeps the loaded sound and choosing a built-in tile highlights it
+test_requirements:
+- 'unit: each AC, tagged with its ticket AC id'
+technical_notes: N/A
+out_of_scope: Any change to what Play plays.

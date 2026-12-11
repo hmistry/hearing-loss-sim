@@ -364,3 +364,17 @@ cases:
   - T-040#AC-2
   status: todo
   title: Given the area is closed, when a file is dropped on the sound card, then it loads
+- id: TC-205
+  tier: med
+  type: unit
+  traces_to:
+  - T-041#AC-1
+  status: todo
+  title: 'Given another sound is highlighted, when Your file or Record is chosen, then that tile alone is highlighted'
+- id: TC-206
+  tier: med
+  type: unit
+  traces_to:
+  - T-041#AC-2
+  status: todo
+  title: 'Given Your file or Record is highlighted and nothing loads, then the source line stays and a built-in tile can be chosen'

@@ -1,7 +1,7 @@
 {
  "counts": {
   "feature": {
-   "audio-input": 7,
+   "audio-input": 8,
    "audiogram": 4,
    "extras": 6,
    "hearing-aid": 5,
@@ -9,11 +9,11 @@
    "simulation": 13
   },
   "status": {
-   "done": 39,
-   "review": 1
+   "doing": 1,
+   "done": 40
   }
  },
- "generated": "2026-12-11T02:11:18Z",
+ "generated": "2026-12-11T02:12:50Z",
  "tickets": [
   {
    "depends_on": [],
@@ -476,7 +476,7 @@
    "id": "T-039",
    "path": "tickets/simulation/T-039.yaml",
    "size": "M",
-   "status": "review",
+   "status": "done",
    "tier": "high",
    "title": "Add the progress bar with seek to Listen"
   },
@@ -489,6 +489,18 @@
    "status": "done",
    "tier": "med",
    "title": "Close the file drop area when another sound is chosen"
+  },
+  {
+   "depends_on": [
+    "T-040"
+   ],
+   "feature": "audio-input",
+   "id": "T-041",
+   "path": "tickets/audio-input/T-041.yaml",
+   "size": "S",
+   "status": "doing",
+   "tier": "med",
+   "title": "Highlight Your file and Record as soon as they are chosen"
   }
  ]
 }

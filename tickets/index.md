@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-11T02:11:18Z
+Generated: 2026-12-11T02:12:50Z
 
 ## audio-input
 
@@ -13,6 +13,7 @@ Generated: 2026-12-11T02:11:18Z
 | T-037 | Load the recorded Voice sample and 10 s sweep | high | M | done | N/A |
 | T-038 | Voice in noise with four noise steps | high | M | done | T-037 |
 | T-040 | Close the file drop area when another sound is chosen | med | S | done | N/A |
+| T-041 | Highlight Your file and Record as soon as they are chosen | med | S | doing | T-040 |
 
 ## audiogram
 
@@ -70,4 +71,4 @@ Generated: 2026-12-11T02:11:18Z
 | T-027 | Fix silent audio in sound setup and playback | high | M | done | T-018 |
 | T-028 | Listen card layout like mockup v5 | med | S | done | T-025 |
 | T-036 | Scene loudness note | low | S | done | T-028 |
-| T-039 | Add the progress bar with seek to Listen | high | M | review | T-037 |
+| T-039 | Add the progress bar with seek to Listen | high | M | done | T-037 |

@@ -37,3 +37,4 @@
 {"ts":"2026-12-11T01:22:56+00:00","ticket":"T-037","feature":"audio-input","tier":"high","size":"M","model":"sonnet","effort":"high","usage_pct":26,"retries":0,"review_cycles":1}
 {"ts":"2026-12-11T01:41:29+00:00","ticket":"T-038","feature":"audio-input","tier":"high","size":"M","model":"sonnet","effort":"high","usage_pct":33,"retries":0,"review_cycles":1}
 {"ts":"2026-12-11T01:43:45+00:00","ticket":"T-040","feature":"audio-input","tier":"med","size":"S","model":"haiku","effort":"low","usage_pct":34,"retries":0,"review_cycles":1}
+{"ts":"2026-12-11T02:12:49+00:00","ticket":"T-039","feature":"simulation","tier":"high","size":"M","model":"sonnet","effort":"high","usage_pct":43,"retries":0,"review_cycles":1}

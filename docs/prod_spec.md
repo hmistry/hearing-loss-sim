@@ -50,6 +50,7 @@ Audiogram bands: 125, 250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000 Hz
   - AC-2: Given an unreadable or over-long file, when chosen, then a message says why and what to do, and
     the previously loaded audio stays.
   - AC-4: The drop area closes when another sound tile is chosen; a file dropped on the card still loads.
+  - AC-5: The chosen tile is highlighted at once, also Your file and Record before anything is loaded.
 
 ### FR-3: Record from the microphone
 - Priority: P0 | Tier: critical | Feature: audio-input
