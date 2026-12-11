@@ -14,7 +14,7 @@ tags: [ui, audio]
 - Unit: by Dev, test-first (red check), `tests/unit/`, `node --test`, per ticket `test_requirements`.
 - Acceptance: separate agent per feature, from PRD Given/When/Then + `<api_design>`; locked during Dev.
   DSP and state rules: `tests/acceptance/{feature}/*.test.js` (Node). UI rules:
-  `tests/acceptance/{feature}/*.spec.js` (Playwright against `dist/hearing-sim.html`).
+  `tests/acceptance/{feature}/*.spec.js` (Playwright against `dist/hearing-loss-simulator.html`).
 - Depth by tier: see flow.config.yaml `tests.depth_by_tier`.
 - Smoke: `npm run build`, open the file, pick the Voice sample, press play.
 

@@ -11,7 +11,7 @@ import {
 } from './recording-helpers.js';
 
 const FS = 48000;
-const html = new URL('../../../dist/hearing-sim.html', import.meta.url);
+const html = new URL('../../../dist/hearing-loss-simulator.html', import.meta.url);
 
 // Normalised correlation of the current source with the decoded voice recording.
 async function likeRecording(page) {

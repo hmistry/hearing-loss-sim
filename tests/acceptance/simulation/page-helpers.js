@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 
 export const copy = parse(readFileSync(new URL('../../../docs/copy.yaml', import.meta.url), 'utf8'));
-const url = new URL('../../../dist/hearing-sim.html', import.meta.url).href;
+const url = new URL('../../../dist/hearing-loss-simulator.html', import.meta.url).href;
 
 function spy() {
   const g = globalThis;

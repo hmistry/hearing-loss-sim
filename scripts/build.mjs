@@ -1,4 +1,4 @@
-// Builds dist/hearing-sim.html: one file, with the JS, worker, CSS, copy, fonts, icons and recordings inlined.
+// Builds dist/hearing-loss-simulator.html: one file, with the JS, worker, CSS, copy, fonts, icons and recordings inlined.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
@@ -107,6 +107,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const html = await buildHtml();
   checkSize(html);
   mkdirSync(path('dist'), { recursive: true });
-  writeFileSync(path('dist/hearing-sim.html'), html);
-  console.log(`dist/hearing-sim.html ${Buffer.byteLength(html)} bytes`);
+  writeFileSync(path('dist/hearing-loss-simulator.html'), html);
+  console.log(`dist/hearing-loss-simulator.html ${Buffer.byteLength(html)} bytes`);
 }

@@ -14,7 +14,7 @@ tags: [ui, audio]
 | Choice | Why | Alternatives considered |
 |---|---|---|
 | Vanilla JS ES modules, no runtime deps | Small single file, nothing to fetch | React/Svelte: no benefit at this size |
-| esbuild + `scripts/build.mjs` → `dist/hearing-sim.html` | Inlines JS, worker, CSS, copy | Hand-written one file: untestable DSP |
+| esbuild + `scripts/build.mjs` → `dist/hearing-loss-simulator.html` | Inlines JS, worker, CSS, copy | Hand-written one file: untestable DSP |
 | Offline DSP in a Blob-URL Worker | Deterministic, testable in Node | Web Audio nodes: browser-dependent |
 | `node --test`; Playwright for browser tests; ESLint | Little tooling | Vitest/Jest |
 | devDependencies: esbuild, eslint, @playwright/test, yaml, lucide-static, @fontsource-variable/{figtree,newsreader} | Lockfile `package-lock.json` | N/A |

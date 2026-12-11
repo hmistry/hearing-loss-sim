@@ -4,7 +4,7 @@
 Hearing Loss Simulator: offline single-file page that simulates hearing loss and hearing aids. Built with the sw-flow idea-to-build flow: run `/sw-run` to start or resume.
 
 ## Stack
-Vanilla JS ES modules in `src/` (`dsp/`, `core/` pure), built by `npm run build` to `dist/hearing-sim.html`.
+Vanilla JS ES modules in `src/` (`dsp/`, `core/` pure), built by `npm run build` to `dist/hearing-loss-simulator.html`.
 Lint `npx eslint .`; test `node --test "tests/unit/**/*.test.js"`; browser `npx playwright test`.
 Mirror lint and test in `flow.config.yaml` `commands:` so the commit hook runs them.
 

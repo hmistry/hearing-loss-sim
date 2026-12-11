@@ -6,7 +6,7 @@ import { readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
-const file = `${root}dist/hearing-sim.html`;
+const file = `${root}dist/hearing-loss-simulator.html`;
 const build = () => execSync('npm run build', { cwd: root, stdio: 'pipe' });
 const CSP = [
   "default-src 'none'", "script-src 'unsafe-inline' blob:", 'worker-src blob:',

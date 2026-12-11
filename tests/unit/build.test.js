@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const file = `${root}dist/hearing-sim.html`;
+const file = `${root}dist/hearing-loss-simulator.html`;
 const CSP = "default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; "
   + "style-src 'unsafe-inline'; media-src blob:; font-src data:";
 const script = () => import('../../scripts/build.mjs');
@@ -14,7 +14,7 @@ const build = () => execFileSync(process.execPath, ['scripts/build.mjs'], { cwd:
 
 test('TC-046 T-003#AC-1 build writes one HTML file of at most 2 MB with the CSP', () => {
   build();
-  assert.deepEqual(readdirSync(`${root}dist`).filter((f) => f.endsWith('.html')), ['hearing-sim.html']);
+  assert.deepEqual(readdirSync(`${root}dist`).filter((f) => f.endsWith('.html')), ['hearing-loss-simulator.html']);
   assert.ok(statSync(file).size <= 2 * 1024 * 1024);
   const html = readFileSync(file, 'utf8');
   assert.ok(html.startsWith('<!doctype html>'));

@@ -44,3 +44,4 @@
 {"id":"D-044","ts":"2026-12-11T04:38","feature":"N/A","step":"build","tier":"high","tags":["spec"],"decision":"Gate 3 approved. FR-8 AC-5: ticking Same for both ears copies the selected ear (T-042); keyboard drop area (T-043)","why":"User request at Gate 3"}
 {"id":"D-045","ts":"2026-12-11T04:38","feature":"N/A","step":"build","tier":"low","tags":["copy"],"decision":"recordings_failed wording updated per copy review","why":"User approved"}
 {"id":"D-046","ts":"2026-12-11T04:38","feature":"N/A","step":"build","tier":"high","tags":["lock"],"decision":"Unlocked audiogram and audio-input acceptance tests to add T-042 and T-043 cases","why":"Follow-ups the user chose at Gate 3"}
+{"id":"D-047","ts":"2026-12-11T07:46","feature":"N/A","step":"build","tier":"low","tags":[],"decision":"Page renamed to dist/hearing-loss-simulator.html","why":"User request; locked tests updated by acceptance agent"}
