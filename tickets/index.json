@@ -9,12 +9,11 @@
    "simulation": 13
   },
   "status": {
-   "done": 36,
-   "review": 1,
+   "done": 37,
    "todo": 3
   }
  },
- "generated": "2026-12-11T01:21:23Z",
+ "generated": "2026-12-11T01:22:56Z",
  "tickets": [
   {
    "depends_on": [],
@@ -453,7 +452,7 @@
    "id": "T-037",
    "path": "tickets/audio-input/T-037.yaml",
    "size": "M",
-   "status": "review",
+   "status": "done",
    "tier": "high",
    "title": "Load the recorded Voice sample and 10 s sweep"
   },
