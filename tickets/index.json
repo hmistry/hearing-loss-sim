@@ -9,12 +9,11 @@
    "simulation": 13
   },
   "status": {
-   "done": 37,
-   "review": 1,
+   "done": 38,
    "todo": 2
   }
  },
- "generated": "2026-12-11T01:40:23Z",
+ "generated": "2026-12-11T01:41:29Z",
  "tickets": [
   {
    "depends_on": [],
@@ -465,7 +464,7 @@
    "id": "T-038",
    "path": "tickets/audio-input/T-038.yaml",
    "size": "M",
-   "status": "review",
+   "status": "done",
    "tier": "high",
    "title": "Voice in noise with four noise steps"
   },
