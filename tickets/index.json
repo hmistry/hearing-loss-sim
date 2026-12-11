@@ -10,10 +10,11 @@
   },
   "status": {
    "done": 38,
-   "todo": 2
+   "review": 1,
+   "todo": 1
   }
  },
- "generated": "2026-12-11T01:41:29Z",
+ "generated": "2026-12-11T01:42:52Z",
  "tickets": [
   {
    "depends_on": [],
@@ -486,7 +487,7 @@
    "id": "T-040",
    "path": "tickets/audio-input/T-040.yaml",
    "size": "S",
-   "status": "todo",
+   "status": "review",
    "tier": "med",
    "title": "Close the file drop area when another sound is chosen"
   }

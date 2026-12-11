@@ -385,6 +385,7 @@ function start() {
   const samples = { voice: () => voice, noise: noiseMix, sweep: () => makeSample('sweep') };
   const loadSample = (name) => {
     leaveRecording();
+    filePanel.hidden = true;
     loading++;
     showSource(copy.input[name], samples[name](), name);
   };
@@ -415,6 +416,7 @@ function start() {
     if (filePanel.firstChild) return;
     const zone = document.createElement('label');
     zone.className = 'drop';
+    zone.dataset.testid = 'file-area';
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = 'audio/*,.wav,.mp3,.m4a';
