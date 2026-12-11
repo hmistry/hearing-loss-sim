@@ -49,3 +49,4 @@
 {"id":"D-049","ts":"2026-12-11T17:43","feature":"profiles","step":"spec_change","tier":"med","tags":["spec","ui"],"decision":"FR-13 AC-6: Speech Banana Audiogram collapsible header, starts open","why":"User request"}
 {"id":"D-050","ts":"2026-12-11T17:43","feature":"extras","step":"spec_change","tier":"med","tags":["stale"],"decision":"T-014, T-026 marked stale, replaced by T-044; T-045 added","why":"Spec changes rule"}
 {"id":"D-051","ts":"2026-12-11T17:53","feature":"N/A","step":"spec_tests","tier":"low","tags":[],"decision":"Gate 2 re-approved for FR-10 MP3 and FR-13 AC-6; 2 MiB limit may be exceeded; use wasm-media-encoders","why":"User"}
+{"id":"D-052","ts":"2026-12-11T18:23","feature":"extras","step":"build","tier":"low","tags":["size","csp"],"decision":"MAX_BYTES 2->3 MiB; CSP adds wasm-unsafe-eval; wasm-media-encoders instead of lamejs","why":"User allowed >2 MB and chose the library"}

@@ -9,12 +9,11 @@
    "simulation": 13
   },
   "status": {
-   "doing": 1,
-   "done": 42,
+   "done": 43,
    "stale": 2
   }
  },
- "generated": "2026-12-11T18:00:31Z",
+ "generated": "2026-12-11T18:22:51Z",
  "tickets": [
   {
    "depends_on": [],
@@ -535,7 +534,7 @@
    "id": "T-044",
    "path": "tickets/extras/T-044.yaml",
    "size": "M",
-   "status": "doing",
+   "status": "done",
    "tier": "med",
    "title": "Export as 256 kbps MP3 instead of WAV"
   },

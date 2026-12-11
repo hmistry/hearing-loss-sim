@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-11T18:00:31Z
+Generated: 2026-12-11T18:22:51Z
 
 ## audio-input
 
@@ -36,7 +36,7 @@ Generated: 2026-12-11T18:00:31Z
 | T-026 | Export original, 3 s gap and simulated sound | med | S | stale | T-014 |
 | T-034 | Tinnitus sliders and ear selector like mockup v5 | high | M | done | T-031 |
 | T-035 | Tinnitus reset button | med | S | done | T-034 |
-| T-044 | Export as 256 kbps MP3 instead of WAV | med | M | doing | T-013 |
+| T-044 | Export as 256 kbps MP3 instead of WAV | med | M | done | T-013 |
 
 ## hearing-aid
 
