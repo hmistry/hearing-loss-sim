@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-11T17:55:20Z
+Generated: 2026-12-11T18:00:31Z
 
 ## audio-input
 
@@ -36,7 +36,7 @@ Generated: 2026-12-11T17:55:20Z
 | T-026 | Export original, 3 s gap and simulated sound | med | S | stale | T-014 |
 | T-034 | Tinnitus sliders and ear selector like mockup v5 | high | M | done | T-031 |
 | T-035 | Tinnitus reset button | med | S | done | T-034 |
-| T-044 | Export as 256 kbps MP3 instead of WAV | med | M | todo | T-013 |
+| T-044 | Export as 256 kbps MP3 instead of WAV | med | M | doing | T-013 |
 
 ## hearing-aid
 
@@ -57,7 +57,7 @@ Generated: 2026-12-11T17:55:20Z
 | T-017 | Draw the sound picture | high | M | done | T-016 |
 | T-020 | Apply profiles copy review fixes | med | S | done | T-017 |
 | T-033 | Overall slider labels aligned and blue like mockup v5 | med | S | done | T-025 |
-| T-045 | Collapse and expand the Speech Banana Audiogram | med | S | doing | T-017 |
+| T-045 | Collapse and expand the Speech Banana Audiogram | med | S | done | T-017 |
 
 ## simulation
 

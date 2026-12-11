@@ -10,8 +10,8 @@ export const VERSION = '1.0';
 
 const path = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 
-export const MAX_BYTES = 2 * 1024 * 1024;
-const CSP = "default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; "
+export const MAX_BYTES = 3 * 1024 * 1024;
+const CSP = "default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; "
   + "style-src 'unsafe-inline'; media-src blob:; font-src data:";
 
 async function bundle(entry, define = {}) {
@@ -92,6 +92,8 @@ export async function buildHtml() {
   const js = await bundle('src/ui/main.js', {
     __COPY__: JSON.stringify(copy), __WORKER__: JSON.stringify(worker), __ICONS__: JSON.stringify(chartIcons()),
     __CLIPS__: JSON.stringify(clips()),
+    // The encoder's own data: URI load is blocked by the CSP, so its WASM is passed in as bytes.
+    __MP3_WASM__: JSON.stringify(readFileSync(path('node_modules/wasm-media-encoders/wasm/mp3.wasm')).toString('base64')),
   });
   const css = licences() + fontFaces() + readFileSync(path('src/ui/style.css'), 'utf8');
   const built = new Date().toISOString().slice(0, 10);

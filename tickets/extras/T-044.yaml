@@ -5,7 +5,7 @@ tier: med
 size: M
 depends_on:
 - T-013
-status: todo
+status: doing
 note: "Hook blocked rm of scratch node_modules; not retried, scratch dir is in tools/cleanup"
 fr:
 - FR-10

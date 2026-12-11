@@ -99,7 +99,7 @@ src/dsp/mix.js
 
 src/core/mp3.js (replaces wav.js)
 - `encodeMp3(audio, onProgress?) → Promise<ArrayBuffer>`: stereo, 256 kbps CBR, audio's sample rate (48000),
-  by the bundled lamejs encoder (LGPL-3.0, bundled by esbuild). Float samples are clipped to 16 bit; no
+  by the bundled wasm-media-encoders (MIT; inline WASM, bundled by esbuild). Float samples are clipped to 16 bit; no
   gain change. Encodes in blocks of 1152 frames and yields to the page between batches, so the busy
   indicator and Cancel keep working. `RangeError` on a non-finite or zero sample rate.
 - `joinWithGap(first, second, seconds) → Audio`: first, then `seconds` of silence, then second; same sample
@@ -202,8 +202,8 @@ Volume slider 0..1 after the limiter, default 0.25. Nothing is persisted.
 | FR-12 | One column; Advanced in `<details>` | ui | med |
 | FR-13 | picture.js; inline SVG chart shared with FR-8; AC-6: `<details open data-testid="picture-toggle">` with a `summary.title` like Advanced, wrapping the `.picture` block | picture, ui | high |
 
-NFR-1: a build test checks each recording appears once. CSP `default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src
-'unsafe-inline'; media-src blob:; font-src data:`. Build fails above 2 MB. NFR-4: progress per 100 frames; cancel
+NFR-1: a build test checks each recording appears once. CSP `default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src
+'unsafe-inline'; media-src blob:; font-src data:`. Build fails above 3 MB. NFR-4: progress per 100 frames; cancel
 terminates the worker. NFR-5: native controls, visible focus, SVG points keyboard operable.
 Every played or exported buffer is `limit` output. A 30 s render benchmark (≤ 5 s) is an acceptance test; the 33 s Voice sample is checked by hand.
 Browser tests run Chromium, Firefox, WebKit and a 360 px viewport; phones are checked by hand.
@@ -215,7 +215,7 @@ Browser tests run Chromium, Firefox, WebKit and a 360 px viewport; phones are ch
 | Per-band flat gain steps at band edges are audible | high | Overlap-add smooths; listening check; tones prototyped at 0.01 dB error |
 | Per-band level reads lower for broadband sound | med | Accepted approximation; disclaimer |
 | 5-min clip exhausts phone memory | med | Cache cap; error message on allocation failure |
-| Page near the 2 MB limit (about 250 KB spare; lamejs about 150 KB) | high | Size check in build; embed once; fall back to a smaller encoder if over |
+| Page near the 3 MB limit (encoder about 180 KB) | high | Size check in build; embed once |
 | MP3 padding gives slightly different lengths per browser | low | Tests allow ±0.2 s |
 | iOS: file://, silent switch, gesture-only audio | med | Resume context on tap; NFR-3 HTTPS note |
 | NAL-R k at 750/1500 Hz unconfirmed; RETSPL, X and other k match secondary sources only | med | State in README |

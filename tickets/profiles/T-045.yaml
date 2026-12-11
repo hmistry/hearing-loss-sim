@@ -5,7 +5,7 @@ tier: med
 size: S
 depends_on:
 - T-017
-status: doing
+status: done
 note: "Hook blocked rm of a scratch file (dev agent); not retried, no delete needed"
 fr:
 - FR-13

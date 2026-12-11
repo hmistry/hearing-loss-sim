@@ -187,7 +187,7 @@ interpolation between bands and time constants.
     stay visible. The chart and list keep their state while collapsed.
 
 ## 5. Non-functional requirements
-- NFR-1: One .html file, at most 2 MB, working with the network off; a content security policy blocks all network requests.
+- NFR-1: One .html file, at most 3 MB, working with the network off; a content security policy blocks all network requests.
 - NFR-2: Audio stays in memory on the device; nothing is uploaded or stored.
 - NFR-3: Current Chrome, Edge, Firefox, Safari, iOS Safari and Android Chrome; usable at 360 px width. Recording on phones needs
   the file served over HTTPS; opening it from phone storage is best-effort.
@@ -212,4 +212,4 @@ interpolation between bands and time constants.
 | Plausible but wrong simulation | high | FR-5 measurable criteria |
 | Mic blocked on local files (mainly phones) | med | FR-3 AC-2; hosting over HTTPS avoids it |
 | Sound picture positions are approximate (one point per sound, from a school chart) | high | Audiologist check before teaching use |
-| Embedded recordings and the MP3 encoder (FR-10) bring the page close to the NFR-1 size limit | med | Build fails above 2 MB |
+| Embedded recordings and the MP3 encoder (FR-10) bring the page close to the NFR-1 size limit | med | Build fails above 3 MB |

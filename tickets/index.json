@@ -10,12 +10,11 @@
   },
   "status": {
    "doing": 1,
-   "done": 41,
-   "stale": 2,
-   "todo": 1
+   "done": 42,
+   "stale": 2
   }
  },
- "generated": "2026-12-11T17:55:20Z",
+ "generated": "2026-12-11T18:00:31Z",
  "tickets": [
   {
    "depends_on": [],
@@ -536,7 +535,7 @@
    "id": "T-044",
    "path": "tickets/extras/T-044.yaml",
    "size": "M",
-   "status": "todo",
+   "status": "doing",
    "tier": "med",
    "title": "Export as 256 kbps MP3 instead of WAV"
   },
@@ -548,7 +547,7 @@
    "id": "T-045",
    "path": "tickets/profiles/T-045.yaml",
    "size": "S",
-   "status": "doing",
+   "status": "done",
    "tier": "med",
    "title": "Collapse and expand the Speech Banana Audiogram"
   }
