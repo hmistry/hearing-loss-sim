@@ -16,7 +16,8 @@ const toggle = html.match(/<details class="picture-toggle" open data-testid="pic
 
 test('TC-217 T-045#AC-1: the picture toggle starts open with the picture title as its summary', () => {
   assert.ok(toggle, 'picture-toggle details is present and open');
-  assert.match(toggle, new RegExp(`<summary class="title">[\\s\\S]*?${copy.picture.title}`));
+  assert.match(toggle, new RegExp(`<summary class="sub"><h3>${copy.picture.title}</h3></summary>`));
+  assert.doesNotMatch(toggle.slice(0, toggle.indexOf('</summary>')), /<svg|data-icon/, 'no icon next to the header');
   assert.match(toggle, /data-testid="picture"/);
 });
 
@@ -34,9 +35,10 @@ test('TC-218 T-045#AC-3: the toggle wraps the view tabs and the picture block', 
   assert.match(toggle, /data-chart/);
 });
 
-test('TC-217 T-045#AC-2: summary styling extends the Advanced selectors to the picture toggle', () => {
+test('TC-217 T-045#AC-2: the header is an h3 sub-header with the Advanced chevron', () => {
   assert.match(css, /\.picture-toggle > \.view \{/);
-  assert.match(toggle, /<summary class="title">/);
+  assert.match(css, /summary\.sub::after \{ content: "▾"/);
+  assert.match(css, /details\[open\] > summary\.sub::after \{ content: "▴"/);
 });
 
 test('TC-218 T-045#AC-3: main.js redraws the picture on the picture toggle toggle event', () => {

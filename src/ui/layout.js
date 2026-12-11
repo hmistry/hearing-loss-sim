@@ -36,7 +36,7 @@ export function layout(copy, icon, meta = { version: '1.0', built: '' }) {
 <p class="pname" data-testid="profile-name" role="status"></p>
 <p class="pdesc" data-testid="profile-desc"></p>
 <details class="picture-toggle" open data-testid="picture-toggle">
-<summary class="title">${title(icon('activity', 16), copy.picture.title)}</summary>
+<summary class="sub"><h3>${t(copy.picture.title)}</h3></summary>
 <div class="seg view" role="group">${button('view-speech', copy.picture.speech)}${button('view-every', copy.picture.every)}</div>
 <div class="picture" data-testid="picture">
 <p class="count" data-testid="heard-count" aria-live="polite"></p>
