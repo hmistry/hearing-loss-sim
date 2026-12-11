@@ -4,7 +4,7 @@ feature: audio-input
 tier: med
 size: S
 depends_on: []
-status: review
+status: done
 note: ''
 fr:
 - FR-2

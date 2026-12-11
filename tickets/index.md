@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-11T01:42:52Z
+Generated: 2026-12-11T01:43:45Z
 
 ## audio-input
 
@@ -12,7 +12,7 @@ Generated: 2026-12-11T01:42:52Z
 | T-029 | File drop area and recorder like mockup v5 | med | M | done | T-025 |
 | T-037 | Load the recorded Voice sample and 10 s sweep | high | M | done | N/A |
 | T-038 | Voice in noise with four noise steps | high | M | done | T-037 |
-| T-040 | Close the file drop area when another sound is chosen | med | S | review | N/A |
+| T-040 | Close the file drop area when another sound is chosen | med | S | done | N/A |
 
 ## audiogram
 
