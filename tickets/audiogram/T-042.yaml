@@ -5,7 +5,7 @@ tier: high
 size: S
 depends_on:
 - T-031
-status: review
+status: done
 note: ''
 fr:
 - FR-8

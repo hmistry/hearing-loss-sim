@@ -77,7 +77,8 @@ details[open] > summary.title::after { content: "▴"; }
 .file:empty, .record:empty { display: none; }
 .drop { display: block; margin-top: 12px; padding: 14px; border: 2px dashed var(--line); border-radius: 14px; background: var(--card); color: var(--mute); font-size: var(--t4); text-align: center; cursor: pointer; }
 .drop.over { border-color: var(--turq); }
-.drop input { display: none; }
+.drop:focus-within { outline: 3px solid var(--turq); outline-offset: 2px; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .drop svg { display: block; margin: 0 auto 4px; color: var(--accent); }
 .drop small { display: block; }
 .drop b { display: block; color: var(--ink); font-size: var(--t3); }

@@ -9,12 +9,11 @@
    "simulation": 13
   },
   "status": {
-   "done": 41,
-   "review": 1,
-   "todo": 1
+   "done": 42,
+   "review": 1
   }
  },
- "generated": "2026-12-11T04:42:56Z",
+ "generated": "2026-12-11T04:45:24Z",
  "tickets": [
   {
    "depends_on": [],
@@ -511,7 +510,7 @@
    "id": "T-042",
    "path": "tickets/audiogram/T-042.yaml",
    "size": "S",
-   "status": "review",
+   "status": "done",
    "tier": "high",
    "title": "Copy the selected ear to both when Same for both ears is ticked"
   },
@@ -523,7 +522,7 @@
    "id": "T-043",
    "path": "tickets/audio-input/T-043.yaml",
    "size": "S",
-   "status": "todo",
+   "status": "review",
    "tier": "high",
    "title": "Make the file drop area usable from the keyboard"
   }

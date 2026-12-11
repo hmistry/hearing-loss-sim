@@ -22,7 +22,7 @@ test('TC-151 T-029#AC-1 the page carries the upload icon for the drop area', () 
 
 test('TC-151 T-029#AC-1 the drop area is a dashed label with a hidden native input, prompt and limit', () => {
   assert.match(rule('.drop'), /border: 2px dashed var\(--line\)[^}]*text-align: center[^}]*cursor: pointer/);
-  assert.match(rule('.drop input'), /display: none/);
+  assert.match(rule('.drop input'), /opacity: 0/); // visually hidden, still focusable (T-043)
   assert.match(rule('.drop b'), /font-size: var\(--t3\)/);
   assert.match(main, /createElement\('label'\)/);
   assert.match(main, /dataset\.testid = 'file-input'/);
