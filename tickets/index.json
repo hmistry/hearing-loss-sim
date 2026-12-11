@@ -9,11 +9,10 @@
    "simulation": 13
   },
   "status": {
-   "done": 42,
-   "review": 1
+   "done": 43
   }
  },
- "generated": "2026-12-11T04:45:24Z",
+ "generated": "2026-12-11T04:52:02Z",
  "tickets": [
   {
    "depends_on": [],
@@ -522,7 +521,7 @@
    "id": "T-043",
    "path": "tickets/audio-input/T-043.yaml",
    "size": "S",
-   "status": "review",
+   "status": "done",
    "tier": "high",
    "title": "Make the file drop area usable from the keyboard"
   }

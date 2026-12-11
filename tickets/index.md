@@ -1,6 +1,6 @@
 # Tickets Index
 
-Generated: 2026-12-11T04:45:24Z
+Generated: 2026-12-11T04:52:02Z
 
 ## audio-input
 
@@ -14,7 +14,7 @@ Generated: 2026-12-11T04:45:24Z
 | T-038 | Voice in noise with four noise steps | high | M | done | T-037 |
 | T-040 | Close the file drop area when another sound is chosen | med | S | done | N/A |
 | T-041 | Highlight Your file and Record as soon as they are chosen | med | S | done | T-040 |
-| T-043 | Make the file drop area usable from the keyboard | high | S | review | T-041 |
+| T-043 | Make the file drop area usable from the keyboard | high | S | done | T-041 |
 
 ## audiogram
 
